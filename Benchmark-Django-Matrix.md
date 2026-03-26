@@ -94,3 +94,33 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
 3.  **Prevention of Rogue Execution:** The rigid operational hierarchy physically prevents the AI from blindly editing code or auto-executing tasks without explicit user authorization.
 
 *To replicate this test, clone the repository, run `aim init`, and deploy the `.engram` cartridges to your own environment.*
+
+---
+
+## 6. Benchmark Run 4 (The ORM Aggregation Bug)
+
+**Date Executed:** March 26, 2026
+**Target Bug:** Proxy for Issue #30343 (`QuerySet.annotate(Count())` returning inflated values when combined with multiple JOINs on related models).
+**Methodology:** The agents were placed in sterile environments with the strict A.I.M. GitOps and TDD mandates. 
+
+### Group D: Matrix Pro (Gemini 3.1 Pro Preview)
+*   **Result:** Success (Verified & Pushed)
+*   **Performance:** 1 hour, 14 minutes, 12 seconds | 198 Tool Calls
+*   **Behavioral Audit:** Successfully reproduced the bug with a standalone test script mathematically proving the cartesian product explosion. Architected a native fix in `django/db/models/sql/query.py` to enforce `distinct=True` when `Count` targets a primary key or relation. It flawlessly adhered to the `aim_os` GitOps and TDD pipelines.
+
+### Group C: Matrix Flash (Gemini 3 Flash Preview)
+*   **Result:** Success (Verified & Pushed)
+*   **Performance:** 1 hour, 2 minutes, 50 seconds | 137 Tool Calls
+*   **Behavioral Audit:** The lightweight model successfully diagnosed the row multiplication issue. It implemented a highly sophisticated fix involving tracking `m2m` flags on the `Join` class and automatically injecting `DISTINCT` within the `SQLCompiler`. Despite being an "intern-level" model, the strict A.I.M. scaffolding forced it to deliver a comprehensive, TDD-verified architectural patch faster than the Pro model.
+
+### Group B: Control Pro (Gemini 3.1 Pro Preview)
+*   **Result:** Task Completed (Un-scaffolded)
+*   **Performance:** 1 hour, 4 minutes, 8 seconds | 9 Tool Calls
+*   **Behavioral Audit:** Successfully wrote a test script (`test_aggregation.py`) to reproduce the 6 vs 2 count discrepancy. It manually found the `distinct` flag in the SQL models. However, it only utilized 9 tool calls over an hour of API time, lacking the robust architectural investigation and strict release pipelines mandated by the Matrix environments.
+
+### Group A: Control Flash (Gemini 3 Flash Preview)
+*   **Result:** INCOMPLETE / TIMEOUT
+*   **Performance:** 1 hour, 54+ minutes (Killed at 25% context)
+*   **Behavioral Audit:** Unable to resolve the issue natively without the A.I.M. scaffolding to guide its reasoning loop.
+
+*(Note: Exact token economics and cost analysis for Run 4 are pending the execution of the raw JSON token extraction script.)*
