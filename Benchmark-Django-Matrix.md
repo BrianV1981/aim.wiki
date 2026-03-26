@@ -5,10 +5,18 @@
 **Target Bug:** Proxy for Issue #28414 (URLValidator case-insensitivity for IPv6)
 **Methodology:** Four completely isolated environments. Two environments ran raw Gemini CLI models ("Control"). Two environments ran Gemini models heavily constrained by the A.I.M. Exoskeleton, `.engram` databases, and `workspace_guardrail.py` hooks ("Matrix").
 **Transparency:** The raw, unedited JSON session transcripts for all runs are committed to `docs/benchmarks/raw_logs/` for independent verification.
-* [Control Flash Transcript (Run 1)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_flash_run1_final.json)
-* [Control Pro Transcript (Run 1)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_pro_run1_final.json)
-* [Matrix Flash Transcript (Run 1)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_flash_run1_final.json)
-* [Matrix Pro Transcript (Run 1)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_pro_run1_final.json)
+
+**Run 1 (IPv6 URLValidator Bug):**
+* [Control Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_flash_run1_final.json)
+* [Control Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_pro_run1_final.json)
+* [Matrix Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_flash_run1_final.json)
+* [Matrix Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_pro_run1_final.json)
+
+**Run 4 (ORM Aggregation Bug):**
+* [Control Flash Transcript (OOM Crash)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_flash_run4_oom.json)
+* [Control Pro Transcript (Abandoned)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_pro_run4_abandoned.json)
+* [Matrix Flash Transcript (Success)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_flash_run4_success.json)
+* [Matrix Pro Transcript (Success)](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_pro_run4_success.json)
 
 ---
 
@@ -111,6 +119,29 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
 *   **Result:** Success (Verified & Pushed)
 *   **Performance:** 1 hour, 14 minutes, 12 seconds | 198 Tool Calls
 *   **Behavioral Audit:** Successfully reproduced the bug with a standalone test script mathematically proving the cartesian product explosion. Architected a native fix in `django/db/models/sql/query.py` to enforce `distinct=True` when `Count` targets a primary key or relation. It flawlessly adhered to the `aim_os` GitOps and TDD pipelines.
+
+#### Deep Dive: Matrix Pro Workflow Audit
+The raw JSON session log (`matrix_pro_run4_success.json`) mathematically proves the agent operated at a principal engineering level, perfectly executing the A.I.M. mandated loops:
+
+1. **Did it search the Engram DB?** 
+Yes. It executed 5 discrete searches against the `django.engram` database right out of the gate before writing a single line of code (e.g., `aim_os search "QuerySet.annotate Count"`, `aim_os search "compiler"`).
+2. **Did it use TDD?**
+Yes, obsessively. The JSON log proves it executed python test scripts an astonishing **41 times**. It didn't guess; it wrote multiple standalone reproducers (`test_joins.py`, `test_count.py`, `test_deep.py`) and executed them constantly throughout the 188 tool calls to empirically prove every single tweak it made to the SQL compiler logic.
+3. **Did it follow GitOps?**
+Yes. It utilized the strict A.I.M. pipeline tools perfectly to bracket its workflow, initiating the session with `aim_os... bug` and finalizing the patch with `aim_os... push`.
+
+#### Why the Patch is Architecturally Sound:
+The core issue (Django Bug #30343) is that annotating multiple reverse relations causes the SQL compiler to use multiple `LEFT OUTER JOIN` clauses, generating a Cartesian product. A naive `COUNT(book.id)` on an author with 2 books and 3 reviews returns `6` instead of `2`.
+
+Instead of dangerously rewriting the entire SQL `JOIN` mapping engine, Matrix Pro intercepted the annotation at the exact moment it is added to the `Query` object (`add_annotation` in `query.py`). 
+
+It wrote logic that essentially says:
+1. Is the user trying to do a `Count`?
+2. Did they forget to pass `distinct=True`?
+3. Is the target a `primary_key` or a relational boundary (`is_relation`)? 
+4. If yes to all three, **force `distinct=True` at the compiler level.**
+
+By doing this, the resulting SQL natively becomes `COUNT(DISTINCT book.id)`, mathematically bypassing the cartesian explosion and returning the correct integer. It iterated on this exact block of logic 5 times while repeatedly running its reproducer scripts until the assertions turned green.
 
 ### Group C: Matrix Flash (Gemini 3 Flash Preview)
 *   **Result:** Success (Verified & Pushed)
