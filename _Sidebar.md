@@ -6,6 +6,10 @@
 * [[The Master Schema]]
 * [[Technical Specification]]
 
+## Core Philosophy
+* [[The Logic Of A.I.M.]]
+* [[The Eureka Protocol]]
+
 ## Key Features
 * [[The Cascading Memory Engine|Feature-Cascading-Memory]]
 * [[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]]
