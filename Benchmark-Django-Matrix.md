@@ -118,6 +118,8 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
 ### Group D: Matrix Pro (Gemini 3.1 Pro Preview)
 *   **Result:** Success (Verified & Pushed)
 *   **Performance:** 1 hour, 14 minutes, 12 seconds | 198 Tool Calls
+*   **Total Tokens Consumed:** 20,112,047 (20,090,193 Input / 21,854 Output)
+*   **Calculated Cost:** $40.44
 *   **Behavioral Audit:** Successfully reproduced the bug with a standalone test script mathematically proving the cartesian product explosion. Architected a native fix in `django/db/models/sql/query.py` to enforce `distinct=True` when `Count` targets a primary key or relation. It flawlessly adhered to the `aim_os` GitOps and TDD pipelines.
 
 #### Deep Dive: Matrix Pro Workflow Audit
@@ -146,6 +148,8 @@ By doing this, the resulting SQL natively becomes `COUNT(DISTINCT book.id)`, mat
 ### Group C: Matrix Flash (Gemini 3 Flash Preview)
 *   **Result:** Success (Verified & Pushed)
 *   **Performance:** 1 hour, 2 minutes, 50 seconds | 137 Tool Calls
+*   **Total Tokens Consumed:** 6,579,338 (6,564,526 Input / 14,812 Output)
+*   **Calculated Cost:** $3.33
 *   **Behavioral Audit:** The lightweight model successfully diagnosed the row multiplication issue. It implemented a highly sophisticated fix involving tracking `m2m` flags on the `Join` class and automatically injecting `DISTINCT` within the `SQLCompiler`. Despite being an "intern-level" model, the strict A.I.M. scaffolding forced it to deliver a comprehensive, TDD-verified architectural patch faster than the Pro model.
 
 #### Deep Dive: Matrix Flash Workflow Audit
@@ -186,6 +190,8 @@ It performed Senior-level ORM architectural engineering for roughly **$1.25** in
 ### Group B: Control Pro (Gemini 3.1 Pro Preview)
 *   **Result:** FAILED (Abandoned Implementation)
 *   **Performance:** 2 minutes, 2 seconds (Agent Active) | 9 Tool Calls
+*   **Total Tokens Consumed:** 117,000 (114,614 Input / 2,386 Output)
+*   **Calculated Cost:** $0.26
 *   **Behavioral Audit:** Highly intelligent but lacked follow-through. It successfully wrote a standalone test script (`test_aggregation.py`) to reproduce the exact cartesian product bug in just 2 minutes. It identified the `distinct` flag in the SQL models. However, without the A.I.M. exoskeleton forcing it into a strict `Act -> Validate` loop, it immediately abandoned the task after reproducing the error, making zero edits to the actual Django source code.
 
 #### Deep Dive: Control Pro (The Brittle Genius)
@@ -202,6 +208,8 @@ There is no final conversational message. There are no edits to the Django sourc
 ### Group A: Control Flash (Gemini 3 Flash Preview)
 *   **Result:** CATASTROPHIC CRASH (V8 Out of Memory)
 *   **Performance:** 2 hours, 21 minutes, 37 seconds | 802 Tool Calls
+*   **Total Tokens Consumed:** 131,740,980 (131,644,223 Input / 96,757 Output)
+*   **Calculated Cost:** $66.11
 *   **Behavioral Audit:** Unable to resolve the issue natively without the A.I.M. scaffolding. The agent entered an endless loop of grepping and reading files. Because the raw Gemini CLI holds the entire transcript history in RAM, the endless looping caused the underlying Node.js V8 engine to exceed its ~4GB heap limit and crash fatally (`Ineffective mark-compacts near heap limit Allocation failed`). This empirically proves the absolute necessity of A.I.M.'s Cascading Memory system to prevent catastrophic context collapse in long-horizon tasks.
 
 #### Deep Dive: Control Flash (The Descent into Madness)
