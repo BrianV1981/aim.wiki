@@ -8,7 +8,6 @@
 
 ## Core Philosophy
 * [[The Logic Of A.I.M.]]
-* [[The Eureka Protocol]]
 
 ## Key Features
 * [[The Cascading Memory Engine|Feature-Cascading-Memory]]
