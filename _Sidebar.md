@@ -3,11 +3,16 @@
 * [[Installation Guide]]
 
 ## Core Architecture
+* [[The A.I.M. Handbook]] (Operator's Manual)
 * [[The Master Schema]]
 * [[Technical Specification]]
 
 ## Core Philosophy
+* [[Origin Story]]
 * [[The Logic Of A.I.M.]]
+
+## Architectural Concepts
+* [[The Eureka Protocol]] (Concept: Live Context Pruning)
 
 ## Key Features
 * [[The Cascading Memory Engine|Feature-Cascading-Memory]]
