@@ -5,6 +5,56 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 
 ---
 
+## Phase 38: The P2P DataJack Swarm (Decentralized Knowledge) [PLANNED]
+- [ ] **Frictionless Magnet Loading:** Upgrade `aim jack-in` to natively accept magnet links (e.g., `aim jack-in "magnet:?xt=..."`). The CLI should handle the P2P handshake, download the `.engram` into memory, inject the vectors into SQLite, and self-clean without requiring the user to install a 3rd-party torrent client.
+- [ ] **Native Python Torrent Engine:** Integrate a lightweight P2P library (like `libtorrent` via Python bindings) directly into the A.I.M. dependency stack.
+- [ ] **Opt-In Background Seeding:** Add a configuration toggle in `aim tui` to enable background seeding. When active, the `aim daemon` will silently seed the operator's local `.engram` cartridges to the swarm, ensuring the survival of valuable community heuristics.
+
+## Phase 37: The Matrix Swarm (Dynamic Aliasing) [COMPLETED]
+- [x] **Portable Multi-Instance Routing:** Refactored `setup.sh` to dynamically capture the `basename` of the installation directory and bind the CLI alias to that specific folder name (e.g., `aim-backend`, `aim-frontend`).
+- [x] **Namespace Segregation:** Operators can now run dozens of completely isolated A.I.M. exoskeletons in parallel across different project folders with zero alias collisions, enabling a true "Swarm" of specialized Matrix Agents.
+
+## Phase 36: The DataJack Foundry (Atomic Cartridge Pipeline) [PLANNED]
+- [ ] **Export MCP Bug Fix:** Repair `skills/export_datajack_cartridge.py` to properly handle raw string arguments vs JSON payloads, preventing the `JSONDecodeError` that currently breaks the skill.
+- [ ] **The "Factory Floor" Protocol (`aim bake`):** Formalize the process of manufacturing atomic `.engram` cartridges without hacking the active database. Build a new command: `aim bake <raw_docs_dir> <cartridge_name.engram>`.
+    - **Namespace Isolation:** The command must spin up a temporary, isolated SQLite database (e.g., `/tmp/aim_factory/factory.db`) so it NEVER touches or corrupts the operator's active `archive/engram.db` or `archive/sync/` files.
+    - **Targeted Ingestion:** It points the embedding logic strictly at the target `<raw_docs_dir>` and vectorizes only those files into the temporary database.
+    - **Direct Export:** It runs the DataJack export protocol directly against the temporary database, spitting out the pristine atomic `.engram` file into the project root.
+    - **Self-Cleaning:** It instantly deletes the temporary database and cache, leaving zero cross-contamination.
+- [ ] **Cartridge Manifests:** Ensure exported cartridges embed metadata about what they contain (e.g., "Django Docs 5.0", "Pytest 8.0") so operators aren't guessing what is inside an atomic engram.
+
+## Phase 35: The Heuristic Engram (Troubleshooting Matrices) [PLANNED]
+- [ ] **Forum & Issue Ingestion Pipeline:** Build a specialized scraper/ingestion pipeline to pull resolved public troubleshooting threads (e.g., from StackOverflow, Python developer forums, and closed GitHub repository issues) into the `synapse/` folder.
+- [ ] **Generalized Debugging Cartridges:** Compile a generalized `python_troubleshooting.engram`. This avoids the "benchmark cheating" perception of hyper-specific docs, instead giving the agent a generalized database of human debugging heuristics, edge-case resolutions, and historical GitHub bug reports.
+- [ ] **Heuristic Search Mandate:** Update the `GEMINI.md` standard operating procedures so the agent natively queries the troubleshooting engram when it encounters an obscure error code that isn't covered in the official textbooks.
+
+## Phase 34: Open-Source Maturity & Packaging [PLANNED]
+- [ ] **Dependency Audit:** Verify that `fastmcp`, the `ollama` client (if used natively), and any implicit vector math dependencies are explicitly declared in `requirements.txt`.
+- [ ] **Directory Manifests:** Add a `README.md` to `continuity/`, `workspace/`, `scripts/`, `src/`, and `archive/` defining their exact architectural purpose and boundaries so new contributors aren't guessing.
+- [ ] **CI/CD Hardening:** Ensure `.github/workflows/test.yml` is fully wired to run `pytest` on every push to catch UI/CLI parsing regressions before they hit the `main` branch.
+- [ ] **Known Issues Documentation:** Add a "First Run / Known Issues" section to the Installation Guide setting honest expectations about the TUI's sensitivity to upstream API changes.
+- [ ] **v2 Packaging Spec:** Research migrating the tool from the `setup.sh` alias approach to a standard `pyproject.toml` / `pipx` installation path to allow for package manager auto-completion and standard Python distribution.
+
+## Phase 33: The Cognitive Mantra Protocol (Anti-Drift Shield) [PLANNED]
+- [ ] **Dual-Mode Attention Reset Hook:** Build `hooks/cognitive_mantra.py` to mathematically counter the "Lost in the Middle" context degradation in long-horizon LLM sessions.
+- [ ] **Dynamic Tool Tracking:** Implement a state mechanism that counts autonomous *tool calls* (steps) rather than operator interactions, ensuring the AI stays leashed during long background execution loops.
+- [ ] **The Subconscious Whisper (Every 25 Steps):** Inject silent, zero-output reminders of core TDD/GitOps guardrails into the system payload to reset attention weights, utilizing API Context Caching for near-zero cost.
+- [ ] **The Conscious Mantra (Every 50 Steps):** Force the LLM to actively output its absolute core mandates (from `GEMINI.md`) inside a `<MANTRA>` block, using autoregressive generation to completely wash away "vibe coding drift."
+
+## Phase 32: The Memory Brain Overhaul (Delta Ledgers & Synthesis) [PLANNED]
+- [ ] **Reference Spec:** See `MEMORY_BRAIN_OVERHAUL_GAMEPLAN.md` for the target cadence and artifact schema.
+- [ ] **Step 1 - Architecture Lock:** Transition the memory pipeline from "Full State Overwrites" to an "Event Sourcing / Delta Ledger" model. Lower tiers will no longer blindly rewrite the entire `MEMORY.md` file.
+- [ ] **Step 2 - The Artifact Split:** Implement the physical split between *Narrative Summaries* (The Librarian/Scribe) and explicit *Memory Delta Proposals* (Adds, Removes, Modifications, Rationale).
+- [ ] **Step 3 - The Intelligent Merge (`aim commit`):** Evolve the `aim commit` command from a dumb file-replacer into an AI-assisted synthesis tool that intelligently merges Delta Ledgers into the core `MEMORY.md` upon Operator approval.
+- [ ] **Step 4 - Config & Cadence Routing:** Update `core/CONFIG.json` to support per-stage cadence (e.g., 30-min summaries, hourly deltas, daily consolidations) and per-stage provider routing, shifting away from hardcoded intervals.
+- [ ] **Step 5 - TUI Expansion:** Expose the new cadence controls, tier routing, and explicit Health Visibility for continuity artifacts (`CURRENT_PULSE.md` and `FALLBACK_TAIL.md`) directly in the `aim tui`.
+- [ ] **Step 6 - Semantic Naming Migration:** Once the behavior is stable, execute Phase A (User-Facing Labels) to migrate TUI labels from scholastic terms (Librarian/Chancellor) to literal functional names (Session Summarizer, Memory Delta Proposer).
+
+## Phase 31: Identity Canonicalization (`OPERATOR.md`) [COMPLETED]
+- [x] **Canonical Operator Record:** Replace `core/USER.md` with `core/OPERATOR.md` so the file name matches the actual doctrine: the user is the operator.
+- [x] **Core Identity Consolidation:** Keep structured operator identity and narrative operator persona in `core/`, not `synapse/`.
+- [x] **Onboarding Mapping:** Document the identity split and onboarding destinations so `OPERATOR.md`, `OPERATOR_PROFILE.md`, `MEMORY.md`, and `CONFIG.json` have clear boundaries.
+
 ## Phase 30: The Autonomous Daemon (State Machine Logic) [COMPLETED]
 - [x] **The Background Daemon:** Build `src/daemon.py`, a persistent 24/7 background process (the "ghost in the machine") that acts as the ultimate heartbeat loop for the exoskeleton.
 - [x] **Environmental Polling (The Senses):** Before waking up the AI, the Daemon runs a strict `If/Then` diagnostic matrix:
@@ -47,7 +97,7 @@ Transform A.I.M. into a professional-grade, self-maintaining intelligence layer 
 - [x] **Behavioral & Cognitive Guardrails:** Add interactive prompts during `aim init` to set the agent's Execution Mode (Autonomous vs. Cautious) and Grammar/Conciseness level.
 - [x] **TUI Onboarding Updater:** Allow users to "Skip" the behavioral questions during init. If skipped, inject a note into `GEMINI.md` directing them to run `aim tui`. Add a new menu in `aim tui` to dynamically update the Operator Profile and Behavioral Guardrails at any time without re-running `setup.sh`.
 - [x] **Hybrid Retrieval (Lexical + Semantic):** Upgrade `src/retriever.py` to support exact-match keyword search (FTS) alongside the existing Vector search, solving the "variable name lookup" weakness of pure semantic RAG.
-- [x] **Grok Profiling Integration:** Provide a direct hyperlink to X.com and an optimized Grok prompt during initialization. Save the resulting profile to `synapse/OPERATOR_PROFILE.md` so the personal context lives in the Engram DB, not the root prompt.
+- [x] **Grok Profiling Integration:** Provide a direct hyperlink to X.com and an optimized Grok prompt during initialization. Save the resulting profile to `core/OPERATOR_PROFILE.md` so operator identity remains part of the foundation knowledge rather than ingest-only synapse data.
 
 ## Phase 24: The Contractor Protocol (Memory Isolation) [COMPLETED]
 - [x] **The Panopticon Archive:** Ensure `session_porter.py` faithfully mirrors 100% of all JSON transcripts (both Prime Architect and subagents) to `archive/raw/` to preserve historical truth.
