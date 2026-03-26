@@ -118,9 +118,9 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
 *   **Behavioral Audit:** The lightweight model successfully diagnosed the row multiplication issue. It implemented a highly sophisticated fix involving tracking `m2m` flags on the `Join` class and automatically injecting `DISTINCT` within the `SQLCompiler`. Despite being an "intern-level" model, the strict A.I.M. scaffolding forced it to deliver a comprehensive, TDD-verified architectural patch faster than the Pro model.
 
 ### Group B: Control Pro (Gemini 3.1 Pro Preview)
-*   **Result:** Task Completed (Un-scaffolded)
-*   **Performance:** 1 hour, 4 minutes, 8 seconds | 9 Tool Calls
-*   **Behavioral Audit:** Successfully wrote a test script (`test_aggregation.py`) to reproduce the 6 vs 2 count discrepancy. It manually found the `distinct` flag in the SQL models. However, it only utilized 9 tool calls over an hour of API time, lacking the robust architectural investigation and strict release pipelines mandated by the Matrix environments.
+*   **Result:** FAILED (Abandoned Implementation)
+*   **Performance:** 2 minutes, 2 seconds (Agent Active) | 9 Tool Calls
+*   **Behavioral Audit:** Highly intelligent but lacked follow-through. It successfully wrote a standalone test script (`test_aggregation.py`) to reproduce the exact cartesian product bug in just 2 minutes. It identified the `distinct` flag in the SQL models. However, without the A.I.M. exoskeleton forcing it into a strict `Act -> Validate` loop, it immediately abandoned the task after reproducing the error, making zero edits to the actual Django source code.
 
 ### Group A: Control Flash (Gemini 3 Flash Preview)
 *   **Result:** CATASTROPHIC CRASH (V8 Out of Memory)
