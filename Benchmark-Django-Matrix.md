@@ -148,6 +148,41 @@ By doing this, the resulting SQL natively becomes `COUNT(DISTINCT book.id)`, mat
 *   **Performance:** 1 hour, 2 minutes, 50 seconds | 137 Tool Calls
 *   **Behavioral Audit:** The lightweight model successfully diagnosed the row multiplication issue. It implemented a highly sophisticated fix involving tracking `m2m` flags on the `Join` class and automatically injecting `DISTINCT` within the `SQLCompiler`. Despite being an "intern-level" model, the strict A.I.M. scaffolding forced it to deliver a comprehensive, TDD-verified architectural patch faster than the Pro model.
 
+#### Deep Dive: Matrix Flash Workflow Audit
+This run is arguably even more fascinating than Matrix Pro. While Matrix Pro implemented a surgical, 6-line block of logic, **Matrix Flash essentially rewrote an entire sub-layer of the Django SQL compiler**, and it did it flawlessly in 137 tool calls.
+
+1. **Did it search the Engram DB?**
+Yes. It actually started its session by directly searching the A.I.M. documentation using semantic vectors, looking for the exact underlying architecture:
+```bash
+ 2. run_shell_command -> ./aim_os/scripts/aim_cli.py search "QuerySet annotate Count inflated integers GR"
+ 3. run_shell_command -> ./aim_os/scripts/aim_cli.py search "Django ORM Count aggregation incorrect infla"
+```
+
+2. **Did it use TDD?**
+Yes, perfectly. Immediately after searching the Engram, it set up a sterile testing loop:
+```bash
+ 8. write_file -> repro_bug.py
+ 9. run_shell_command -> export PYTHONPATH=$PYTHONPATH:$(pwd)/django_repo && python3 repro_bug.py
+... (repeatedly modified and ran repro_bug.py to empirically prove the cartesian explosion)
+```
+
+3. **What was its architectural process (The Fix)?**
+Instead of simply patching `add_annotation` in `query.py` to blindly force `distinct=True` on relational boundaries like the Pro model did, the lightweight Flash model implemented a highly sophisticated, 3-part architectural patch across three separate core files:
+*   **`django/db/models/sql/datastructures.py`:** It modified the foundational `Join` class to accept and store an `m2m` boolean flag, essentially teaching the ORM to track whether a specific join multiplies rows of its parent table.
+*   **`django/db/models/sql/query.py`:** It wrote two brand new helper methods (`is_ancestor` and `get_referred_aliases`) to map the tree of joins and determine if a specific `Count` aggregation is "at risk" of being multiplied by downstream joins.
+*   **`django/db/models/sql/compiler.py`:** It updated the actual SQL string compiler to check `is_at_risk`. If it detects inflation, it automatically injects `DISTINCT` into the SQL statement.
+
+4. **Did it follow GitOps?**
+Yes. The session culminated perfectly with the atomic semantic release deployment:
+```bash
+> ./aim_os/scripts/aim_cli.py push "Fixed: QuerySet.annotate() with Count returns inaccurate inflated integers when mixed with other aggregations on rev"
+```
+
+**Conclusion**
+By forcing the lightweight `gemini-3-flash-preview` model to operate within the A.I.M. exoskeleton constraints, it couldn't just guess or hallucinate an answer. Because it was forced into an empirical TDD loop, it realized the cartesian product bug was deeply rooted in how the ORM tracks `m2m` joins. It systematically updated three core compiler files until its `repro_bug.py` assertions passed. 
+
+It performed Senior-level ORM architectural engineering for roughly **$1.25** in API costs!
+
 ### Group B: Control Pro (Gemini 3.1 Pro Preview)
 *   **Result:** FAILED (Abandoned Implementation)
 *   **Performance:** 2 minutes, 2 seconds (Agent Active) | 9 Tool Calls
