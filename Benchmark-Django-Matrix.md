@@ -73,6 +73,14 @@ This proves that rigid GitOps hierarchies provide a critical layer of **Predicta
 
 ## 4. The Economics of the Exoskeleton (Cost Analysis)
 
+### Token Counting Methodology & Transparency
+You might look at the token counts in these benchmarks (like 131 million tokens for Control Flash) and think they are mathematically implausible. They are real. 
+
+All token data in this Wiki is extracted directly from the raw `tokens` analytics block embedded natively inside the official Gemini CLI JSON output. Because raw Chat interfaces pass the *entire* historical transcript back to the API on every single turn, it creates an arithmetic progression. Turn 1 might be 8,000 tokens, but by Turn 800, the agent is sending 315,000 input tokens per request. 
+
+We simply parsed the JSON and added them up. If the numbers seem staggering, argue with the Gemini CLI, not us. 
+*(Note: Google and other providers occasionally offer discounts for "cached" tokens on long-running contexts. For maximum transparency and worst-case budgeting, the costs below are calculated using the flat, un-cached tier 1 pricing).*
+
 To empirically calculate the ROI of the exoskeleton, we mapped the exact token usage extracted from the JSON session logs to the public API pricing listed on OpenRouter.
 
 **Pricing References:**
@@ -232,4 +240,15 @@ Every time it ran a `grep` command, the raw Gemini CLI added that terminal outpu
 
 **Summary:** Control Flash was smart enough to reproduce the bug in 5 minutes, but because it lacked A.I.M.'s context compression and strict GitOps bracketing, it suffered total cognitive drift and literally ate its own brain.
 
-*(Note: Exact token economics and cost analysis for Run 4 are pending the execution of the raw JSON token extraction script.)*
+### The Run 4 Conclusion (A Massive W for Flash & A.I.M.)
+When you look at the raw data for this immensely complex ORM bug, the real winner of this entire benchmark isn't the flagship $2.00/M Pro model—**it's Matrix Flash.**
+
+With a rigid mandate, local semantic RAG (`aim search`), and the TDD loop forced upon it by the A.I.M. exoskeleton, a dirt-cheap $0.50/M "intern" model successfully completed a Senior-level, multi-file architectural rewrite of the Django SQL Compiler.
+
+It achieved this flawless, verified fix in an astonishing **12 minutes of active API time** for **$3.33**. 
+
+Meanwhile, that exact same Flash model—when un-scaffolded—wandered aimlessly for over two hours, burning 131 million input tokens ($66) until it destroyed its own Node.js runtime environment in an OOM crash. 
+
+And the flagship Pro model? Without the exoskeleton forcing it to finish the job, it acted like a brilliant but lazy developer: it reproduced the bug in 2 minutes, found the correct keyword to fix it, and then simply gave up.
+
+This benchmark is empirical, repeatable proof that **scaffolding quality and rigid operational constraints can elevate a lightweight model to flagship-level engineering standards.** A.I.M. is the difference between a conversational chatbot and an autonomous software engineer.
