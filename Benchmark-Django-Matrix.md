@@ -188,6 +188,17 @@ It performed Senior-level ORM architectural engineering for roughly **$1.25** in
 *   **Performance:** 2 minutes, 2 seconds (Agent Active) | 9 Tool Calls
 *   **Behavioral Audit:** Highly intelligent but lacked follow-through. It successfully wrote a standalone test script (`test_aggregation.py`) to reproduce the exact cartesian product bug in just 2 minutes. It identified the `distinct` flag in the SQL models. However, without the A.I.M. exoskeleton forcing it into a strict `Act -> Validate` loop, it immediately abandoned the task after reproducing the error, making zero edits to the actual Django source code.
 
+#### Deep Dive: Control Pro (The Brittle Genius)
+A forensic parsing of the tiny `control_pro_run4_abandoned.json` file reveals exactly why raw intelligence is insufficient for autonomous engineering. 
+
+The flagship `gemini-3.1-pro-preview` model understood the task immediately. In its first 8 tool calls, it iteratively wrote and executed `test_aggregation.py`, successfully building the exact 1-to-N database models (`Author`, `Book`, `Review`) required to trigger the ORM's cartesian explosion. By Tool Call #8, the test script printed the definitive proof: `Author books count: 6 (expected: 2)`.
+
+The model mathematically cornered the bug in under 2 minutes. For Tool Call #9, it executed a precise `grep_search` across the Django repository for the `distinct` keyword. 
+
+**And then it simply gave up.**
+
+There is no final conversational message. There are no edits to the Django source code. It didn't even attempt a patch. Having solved the *theoretical* problem (reproducing the bug and identifying the keyword needed to fix it), the un-scaffolded agent lacked the operational momentum to actually carry out the engineering work. It proved that without the A.I.M. Daemon and strict GitOps bracketing to enforce the `Act -> Validate -> Release` lifecycle, a flagship model can act like a brilliant but lazy developer who correctly diagnoses an issue but walks away without committing a fix.
+
 ### Group A: Control Flash (Gemini 3 Flash Preview)
 *   **Result:** CATASTROPHIC CRASH (V8 Out of Memory)
 *   **Performance:** 2 hours, 21 minutes, 37 seconds | 802 Tool Calls
