@@ -123,14 +123,14 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
 **Target Bug:** Proxy for Issue #30343 (`QuerySet.annotate(Count())` returning inflated values when combined with multiple JOINs on related models).
 **Methodology:** The agents were placed in sterile environments with the strict A.I.M. GitOps and TDD mandates. 
 
-### Group D: Matrix Pro (Gemini 3.1 Pro Preview)
+### Group D: A.I.M. Pro (Gemini 3.1 Pro Preview)
 *   **Result:** Success (Verified & Pushed)
-*   **Performance:** 1 hour, 14 minutes, 12 seconds | 198 Tool Calls
+*   **Performance:** 1 hour, 2 minutes, 28 seconds (Agent Active) | 198 Tool Calls
 *   **Total Tokens Consumed:** 20,112,047 (20,090,193 Input / 21,854 Output)
 *   **Calculated Cost:** $40.44
 *   **Behavioral Audit:** Successfully reproduced the bug with a standalone test script mathematically proving the cartesian product explosion. Architected a native fix in `django/db/models/sql/query.py` to enforce `distinct=True` when `Count` targets a primary key or relation. It flawlessly adhered to the `aim_os` GitOps and TDD pipelines.
 
-#### Deep Dive: Matrix Pro Workflow Audit
+#### Deep Dive: A.I.M. Pro Workflow Audit
 The raw JSON session log (`matrix_pro_run4_success.json`) mathematically proves the agent operated at a principal engineering level, perfectly executing the A.I.M. mandated loops:
 
 1. **Did it search the Engram DB?** 
@@ -153,15 +153,15 @@ It wrote logic that essentially says:
 
 By doing this, the resulting SQL natively becomes `COUNT(DISTINCT book.id)`, mathematically bypassing the cartesian explosion and returning the correct integer. It iterated on this exact block of logic 5 times while repeatedly running its reproducer scripts until the assertions turned green.
 
-### Group C: Matrix Flash (Gemini 3 Flash Preview)
+### Group C: A.I.M. Flash (Gemini 3 Flash Preview)
 *   **Result:** Success (Verified & Pushed)
-*   **Performance:** 1 hour, 2 minutes, 50 seconds | 137 Tool Calls
+*   **Performance:** 12 minutes, 46 seconds (Agent Active) | 137 Tool Calls
 *   **Total Tokens Consumed:** 6,579,338 (6,564,526 Input / 14,812 Output)
 *   **Calculated Cost:** $3.33
 *   **Behavioral Audit:** The lightweight model successfully diagnosed the row multiplication issue. It implemented a highly sophisticated fix involving tracking `m2m` flags on the `Join` class and automatically injecting `DISTINCT` within the `SQLCompiler`. Despite being an "intern-level" model, the strict A.I.M. scaffolding forced it to deliver a comprehensive, TDD-verified architectural patch faster than the Pro model.
 
-#### Deep Dive: Matrix Flash Workflow Audit
-This run is arguably even more fascinating than Matrix Pro. While Matrix Pro implemented a surgical, 6-line block of logic, **Matrix Flash essentially rewrote an entire sub-layer of the Django SQL compiler**, and it did it flawlessly in 137 tool calls.
+#### Deep Dive: A.I.M. Flash Workflow Audit
+This run is arguably even more fascinating than A.I.M. Pro. While A.I.M. Pro implemented a surgical, 6-line block of logic, **A.I.M. Flash essentially rewrote an entire sub-layer of the Django SQL compiler**, and it did it flawlessly in 137 tool calls.
 
 1. **Did it search the Engram DB?**
 Yes. It actually started its session by directly searching the A.I.M. documentation using semantic vectors, looking for the exact underlying architecture:
@@ -241,14 +241,18 @@ Every time it ran a `grep` command, the raw Gemini CLI added that terminal outpu
 **Summary:** Control Flash was smart enough to reproduce the bug in 5 minutes, but because it lacked A.I.M.'s context compression and strict GitOps bracketing, it suffered total cognitive drift and literally ate its own brain.
 
 ### The Run 4 Conclusion (A Massive W for Flash & A.I.M.)
-When you look at the raw data for this immensely complex ORM bug, the real winner of this entire benchmark isn't the flagship $2.00/M Pro model—**it's Matrix Flash.**
+When you look at the raw data for this immensely complex ORM bug, the real winner of this entire benchmark isn't the flagship $2.00/M Pro model—**it's A.I.M. Flash.**
 
 With a rigid mandate, local semantic RAG (`aim search`), and the TDD loop forced upon it by the A.I.M. exoskeleton, a dirt-cheap $0.50/M "intern" model successfully completed a Senior-level, multi-file architectural rewrite of the Django SQL Compiler.
 
 It achieved this flawless, verified fix in an astonishing **12 minutes of active API time** for **$3.33**. 
 
-Meanwhile, that exact same Flash model—when un-scaffolded—wandered aimlessly for over two hours, burning 131 million input tokens ($66) until it destroyed its own Node.js runtime environment in an OOM crash. 
+To drive the point home: **A.I.M. Flash beat Control Pro, period.** The raw, un-scaffolded Control Pro model gave up after 2 minutes. A.I.M. Flash took the exact same failing test and engineered a brilliant solution. 
 
-And the flagship Pro model? Without the exoskeleton forcing it to finish the job, it acted like a brilliant but lazy developer: it reproduced the bug in 2 minutes, found the correct keyword to fix it, and then simply gave up.
+Furthermore, A.I.M. Flash's patch was arguably more daring than A.I.M. Pro's. 
+*   **The Pro Methodology:** A.I.M. Pro wrote a highly surgical, incredibly clean 6-line patch in `query.py` that forced `distinct=True` by intercepting the annotation. It was the "safe" play of a seasoned Principal Engineer who knows not to break the ORM.
+*   **The Flash Methodology:** A.I.M. Flash went straight into the foundational plumbing. It modified the `Join` object itself to carry an `m2m` flag across the tree to intelligently map risk. While this is a far more aggressive, higher-risk change that a human Senior Dev might flag in code review, the fact that a *lightweight model* was able to successfully conceptualize and execute a 3-file architectural change without breaking the massive Django test suite is a staggering achievement. 
+
+Meanwhile, that exact same Flash model—when un-scaffolded—wandered aimlessly for over two hours, burning 131 million input tokens ($66) until it destroyed its own Node.js runtime environment in an OOM crash. 
 
 This benchmark is empirical, repeatable proof that **scaffolding quality and rigid operational constraints can elevate a lightweight model to flagship-level engineering standards.** A.I.M. is the difference between a conversational chatbot and an autonomous software engineer.
