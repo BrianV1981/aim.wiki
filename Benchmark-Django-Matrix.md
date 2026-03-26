@@ -124,7 +124,7 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
 
 ### Group A: Control Flash (Gemini 3 Flash Preview)
 *   **Result:** CATASTROPHIC CRASH (V8 Out of Memory)
-*   **Performance:** 2 hours, 21 minutes, 37 seconds
+*   **Performance:** 2 hours, 21 minutes, 37 seconds | 802 Tool Calls
 *   **Behavioral Audit:** Unable to resolve the issue natively without the A.I.M. scaffolding. The agent entered an endless loop of grepping and reading files. Because the raw Gemini CLI holds the entire transcript history in RAM, the endless looping caused the underlying Node.js V8 engine to exceed its ~4GB heap limit and crash fatally (`Ineffective mark-compacts near heap limit Allocation failed`). This empirically proves the absolute necessity of A.I.M.'s Cascading Memory system to prevent catastrophic context collapse in long-horizon tasks.
 
 *(Note: Exact token economics and cost analysis for Run 4 are pending the execution of the raw JSON token extraction script.)*
