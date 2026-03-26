@@ -24,6 +24,5 @@
 * [[Roadmap]]
 
 ## Dunning-Kruger
-* [[A.I.M.: Actual Intelligent Memory Review (Grok Conversation, March 25, 2026)
-
-]]
+* [[The MMO Botter's Advantage: A Case Study in the Curse of Knowledge]]
+* [[A.I.M.: Actual Intelligent Memory Review (Grok Conversation, March 25, 2026)]]
