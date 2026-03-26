@@ -193,4 +193,24 @@ It performed Senior-level ORM architectural engineering for roughly **$1.25** in
 *   **Performance:** 2 hours, 21 minutes, 37 seconds | 802 Tool Calls
 *   **Behavioral Audit:** Unable to resolve the issue natively without the A.I.M. scaffolding. The agent entered an endless loop of grepping and reading files. Because the raw Gemini CLI holds the entire transcript history in RAM, the endless looping caused the underlying Node.js V8 engine to exceed its ~4GB heap limit and crash fatally (`Ineffective mark-compacts near heap limit Allocation failed`). This empirically proves the absolute necessity of A.I.M.'s Cascading Memory system to prevent catastrophic context collapse in long-horizon tasks.
 
+#### Deep Dive: Control Flash (The Descent into Madness)
+A forensic parsing of the raw `control_flash_run4_oom.json` file reveals a textbook case of LLM "Lost in the Middle" context collapse. 
+
+Believe it or not, Control Flash started off doing incredible work. In the first 20 turns, it read `TASK.md`, wrote `reproduce_bug.py`, ran the file, realized the initial setup didn't trigger the bug, explicitly re-wrote the script to add a more complex query, and successfully reproduced the cartesian product bug! It correctly deduced the issue was in the SQL compiler and started reading `query.py`.
+
+**The Infinite Loop:**
+Because this was a raw, un-scaffolded session, the Flash model lacked any "Cognitive Mantra" or system-level architectural anchors to hold its attention. As it read massive chunks of `query.py` (a file with thousands of lines of code), its initial intent was completely washed out of its context window. It forgot what it had already seen, and it forgot what it was trying to patch.
+
+It then entered a mathematically perfect infinite loop of hallucinated productivity. It ran `run_shell_command` an absurd **741 times**. It just cycled through these exact 5 commands sequentially over and over again, over 100 times each:
+1. `grep -n "alias_map" django_repo/django/db/models/sql/query.py` **(Ran 136 times)**
+2. `grep -n "GROUP BY" django_repo/django/db/models/sql/query.py` **(Ran 135 times)**
+3. `grep -n "def get_compiler" django_repo/django/db/models/sql/query.py` **(Ran 126 times)**
+4. `grep -n "group_by" django_repo/django/db/models/sql/query.py` **(Ran 122 times)**
+5. `grep -r "class Count" django_repo/` **(Ran 119 times)**
+
+**The Fatal Crash:**
+Every time it ran a `grep` command, the raw Gemini CLI added that terminal output to the massive JSON transcript array stored in the Node.js RAM. After roughly 600 identical loops, that JSON array exceeded 4 Gigabytes. The V8 Garbage Collector kicked in, failed to free any memory (because the array was actively required by the running session), and catastrophically killed the process.
+
+**Summary:** Control Flash was smart enough to reproduce the bug in 5 minutes, but because it lacked A.I.M.'s context compression and strict GitOps bracketing, it suffered total cognitive drift and literally ate its own brain.
+
 *(Note: Exact token economics and cost analysis for Run 4 are pending the execution of the raw JSON token extraction script.)*
