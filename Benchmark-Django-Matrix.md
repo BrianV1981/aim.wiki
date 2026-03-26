@@ -64,14 +64,14 @@ This proves that rigid GitOps hierarchies provide a critical layer of **Predicta
 To empirically calculate the ROI of the exoskeleton, we mapped the exact token usage extracted from the JSON session logs to the public API pricing listed on OpenRouter.
 
 **Pricing References:**
-*   [Google Gemini 1.5 Pro](https://openrouter.ai/models/google/gemini-1.5-pro) (Proxy for 3.1 Pro): $1.25 per 1M Input / $5.00 per 1M Output
-*   [Google Gemini 1.5 Flash](https://openrouter.ai/models/google/gemini-1.5-flash) (Proxy for 3.0 Flash): $0.075 per 1M Input / $0.30 per 1M Output
+*   [Google Gemini 3.1 Pro Preview](https://openrouter.ai/google/gemini-3.1-pro-preview): $2.00 per 1M Input / $12.00 per 1M Output
+*   [Google Gemini 3 Flash Preview](https://openrouter.ai/google/gemini-3-flash-preview): $0.50 per 1M Input / $3.00 per 1M Output
 
 **The Calculated Costs:**
-*   **Control Pro:** $1.15 (Task Completed natively, but un-scaffolded)
-*   **Matrix Pro:** $0.91 (Flawless Execution - 21% Savings)
-*   **Control Flash:** $0.13 (Failed, Faked Tests, Timed Out)
-*   **Matrix Flash:** **$0.18** (Flawless Execution)
+*   **Control Pro:** $1.85 (Task Completed natively, but un-scaffolded)
+*   **Matrix Pro:** $1.48 (Flawless Execution - 20% Savings)
+*   **Control Flash:** $0.88 (Failed, Faked Tests, Timed Out)
+*   **Matrix Flash:** **$1.25** (Flawless Execution)
 
 ### The True Significance
 We must not dismiss the significance of **Control Pro**. It is a brilliant, highly capable flagship model that successfully diagnosed and completed the raw task natively in just 14 minutes. 
