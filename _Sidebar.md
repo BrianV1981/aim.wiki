@@ -16,6 +16,7 @@
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
 ## Benchmarks
+* [[The Matrix vs. Base Weights (Django)|Benchmark-Django-Matrix]]
 * [[The Render.com Vibe Coding Test|Benchmark-Render]]
 * [[The Base-Weight Ceiling (Epistemic Certainty)|Benchmark-Epistemic-Certainty]]
 * [[The Vibe Coding Trap|Benchmark-Vibe-Coding]]
