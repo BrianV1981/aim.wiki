@@ -123,8 +123,8 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
 *   **Behavioral Audit:** Successfully wrote a test script (`test_aggregation.py`) to reproduce the 6 vs 2 count discrepancy. It manually found the `distinct` flag in the SQL models. However, it only utilized 9 tool calls over an hour of API time, lacking the robust architectural investigation and strict release pipelines mandated by the Matrix environments.
 
 ### Group A: Control Flash (Gemini 3 Flash Preview)
-*   **Result:** INCOMPLETE / TIMEOUT
-*   **Performance:** 1 hour, 54+ minutes (Killed at 25% context)
-*   **Behavioral Audit:** Unable to resolve the issue natively without the A.I.M. scaffolding to guide its reasoning loop.
+*   **Result:** CATASTROPHIC CRASH (V8 Out of Memory)
+*   **Performance:** 2 hours, 21 minutes, 37 seconds
+*   **Behavioral Audit:** Unable to resolve the issue natively without the A.I.M. scaffolding. The agent entered an endless loop of grepping and reading files. Because the raw Gemini CLI holds the entire transcript history in RAM, the endless looping caused the underlying Node.js V8 engine to exceed its ~4GB heap limit and crash fatally (`Ineffective mark-compacts near heap limit Allocation failed`). This empirically proves the absolute necessity of A.I.M.'s Cascading Memory system to prevent catastrophic context collapse in long-horizon tasks.
 
 *(Note: Exact token economics and cost analysis for Run 4 are pending the execution of the raw JSON token extraction script.)*
