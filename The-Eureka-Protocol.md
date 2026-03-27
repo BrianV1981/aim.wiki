@@ -57,4 +57,8 @@ We do not ask an LLM to summarize the conversation. Instead, a deterministic Pyt
 This hyperfixation creates a mathematically perfect, zero-noise `Problem -> Solution` pair that requires zero API calls to generate.
 *   **Token Savings:** Zero token savings during the actual thrashing (those tokens are spent discovering the answer). 
 *   **Context Savings:** **Massive.** By erasing the thrashing *post-resolution*, the active session window remains incredibly lean. This allows a single continuous session to run indefinitely without context degradation, effectively giving the AI a perfect, efficient "memory" of past actions.
-*   **Integration:** This fits perfectly between **Phase 20 (Memory Pipelines)** and **Phase 33 (The Cognitive Mantra)**, bridging the gap between short-term working memory (active session array) and long-term durable memory (Engram DB).
+
+## 4. Live Cartridge Farming (The DataJack Integration)
+The Eureka Protocol does not just erase history; it archives it. When the Python Interrogator script executes the `/rewind` to prune the context, it takes the isolated `Problem -> Perfect Solution` pair and hands it to a dedicated background agent. 
+
+This agent silently forges that pair into a `.engram` file (e.g., `react_native_m3_error_fix.engram`). This turns the active agent's trial-and-error struggles into zero-noise, highly valuable knowledge cartridges that can be seeded to the wider community, ensuring no agent ever makes that same mistake twice.

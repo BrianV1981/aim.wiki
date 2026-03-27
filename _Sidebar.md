@@ -13,6 +13,8 @@
 
 ## Architectural Concepts
 * [[The Eureka Protocol]] (Concept: Live Context Pruning)
+* [[The Sovereign Swarm]] (Concept: BitTorrent DataJack)
+* [[The Decoupled Brain]] (Concept: Obsidian Transport Layer)
 
 ## Key Features
 * [[The Cascading Memory Engine|Feature-Cascading-Memory]]
