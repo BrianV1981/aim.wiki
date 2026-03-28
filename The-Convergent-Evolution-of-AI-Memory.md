@@ -8,7 +8,7 @@ For the last year, the artificial intelligence industry has been engaged in a br
 
 It didn't. Instead, we discovered a phenomenon that I have colloquially referred to as "Context Collapse," and what academic researchers have recently formalized as "Context Rot."
 
-At 4:40 AM on March 28, 2026, I watched a summary [1] of a newly published paper from MIT CSAIL titled *"Recursive Language Models"* (Zhang, Kraska, Khattab; Jan 2026). As a solo developer who has spent the last several months building **A.I.M. (Actual Intelligent Memory)**—an open-source engineering exoskeleton designed to constrain and guide autonomous agents—watching this presentation was a surreal experience. 
+At 4:40 AM on March 28, 2026, I watched a summary [1] of a newly published paper from MIT CSAIL titled *"Recursive Language Models"* (Zhang, Kraska, Khattab; Jan 2026). As a solo developer who has spent the last few days rapidly building **A.I.M. (Actual Intelligent Memory)** from scratch—an open-source engineering exoskeleton designed to constrain and guide autonomous agents—watching this presentation was a surreal experience. 
 
 It was a moment of convergent evolution. Two entirely separate entities—a team of elite researchers in a laboratory, and a solo developer "vibe coding" in the trenches—had independently hit the exact same architectural brick wall and arrived at the exact same foundational conclusion.
 
