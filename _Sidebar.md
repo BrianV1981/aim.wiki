@@ -17,6 +17,7 @@
 * [[The Decoupled Brain]] (Concept: Obsidian Transport Layer)
 
 ## Key Features
+* [[The Pragmatic Feature Manifesto|Feature-Manifesto]]
 * [[The Cascading Memory Engine|Feature-Cascading-Memory]]
 * [[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]]
 * [[Cognitive Routing|Feature-Cognitive-Routing]]
