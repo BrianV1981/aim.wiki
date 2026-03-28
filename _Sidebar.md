@@ -36,6 +36,7 @@
 * [[Roadmap]]
 
 ## Dunning-Kruger
+* [[The Dunning-Kruger Trap and First Principles Thinking|The-Dunning-Kruger-Trap-and-First-Principles]]
 * [[The MMO Botter's Advantage: A Case Study in the Curse of Knowledge]]
 * [[A.I.M.: Actual Intelligent Memory Review (Grok Conversation, March 25, 2026)]]
 * [[The Convergent Evolution of AI Memory]]
