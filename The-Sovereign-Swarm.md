@@ -45,4 +45,28 @@ To ensure the swarm remains healthy, the A.I.M. background daemon will include a
 
 When active, the background process will quietly seed any `.engram` cartridges the user has manufactured or verified, allowing developers to contribute back to the decentralized intelligence network without needing a dedicated server or desktop UI.
 
-By adopting this architecture, A.I.M. transforms from a local memory manager into an unkillable, censorship-resistant Decentralized Knowledge Network.
+---
+
+## The Corporate Firewall: Modular Opt-In Architecture
+
+*Implementation Warning for Future Agents:* The "Piracy Panic" of the early 2000s means that many corporate IT departments and firewalls heavily monitor or block BitTorrent traffic. If A.I.M. forces P2P networking natively, it will be banned in enterprise environments.
+
+To protect adoption while maintaining our sovereign philosophy, the Swarm must be built using an **Opt-In Adapter Pattern**.
+
+### 1. Decoupled Dependencies
+The Python BitTorrent library (e.g., `libtorrent`) **must not** be included in the core `requirements.txt`. It should be placed in an optional `requirements-swarm.txt` or installed dynamically via the TUI. A standard user should not have P2P binaries on their machine unless they explicitly request them.
+
+### 2. The Gateway Toggle
+During `aim init` and inside the `aim config` TUI, users must be presented with a clear choice for their DataJack Transport Layer:
+1.  **HTTPS (Standard):** Downloads `.engram` files safely via standard web requests (GitHub Releases, Cloud storage).
+2.  **BitTorrent Swarm (Sovereign):** Enables P2P magnet links.
+
+### 3. Universal URI Parsing
+The `aim jack-in <URI>` command remains the single entry point. The underlying `aim_exchange.py` script acts as a router:
+*   If `URI` starts with `https://`: Route to the standard HTTP `requests` downloader.
+*   If `URI` starts with `magnet:?xt=`:
+    *   Check `CONFIG.json` -> `swarm_enabled`. 
+    *   If `True`, route to the Swarm Adapter. 
+    *   If `False`, throw a fatal UX error: *"Swarm transport is disabled in your configuration. To download magnet links, enable Sovereign Swarm in the TUI."*
+
+By building the Swarm as a totally decoupled, opt-in module, A.I.M. remains enterprise-safe while still offering the ultimate censorship-resistant network to power users.
