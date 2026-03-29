@@ -11,6 +11,7 @@
 * [[TUI Map]] (Cockpit UI Logic)
 
 ## Core Philosophy
+* [[Atomic Architecture]] (The KISS Manifesto)
 * [[Origin Story]]
 * [[The Logic Of A.I.M.]]
 
