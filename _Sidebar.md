@@ -18,6 +18,7 @@
 * [[The Eureka Protocol]] (Concept: Live Context Pruning)
 * [[The Sovereign Swarm]] (Concept: BitTorrent DataJack)
 * [[The Decoupled Brain]] (Concept: Obsidian Transport Layer)
+* [[Obsidian Bridge Architecture]]
 * [[Layered Engram Architecture]]
 
 ## Key Features
