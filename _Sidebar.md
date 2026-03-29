@@ -2,20 +2,25 @@
 * [[Home]]
 * [[Installation Guide]]
 
+## Core Philosophy
+* [[Atomic Architecture]] (The KISS Manifesto)
+* [[Origin Story]]
+* [[The Logic Of A.I.M.]]
+
 ## Core Architecture
 * [[The A.I.M. Handbook]] (Operator's Manual)
 * [[The Master Schema]]
 * [[Technical Specification]]
 * [[Script Map]] (Core Codebase Map)
 * [[Brain Map]] (Memory Architecture)
+* [[AI Prompt Ledger]]
+* [[Onboarding Identity Map]]
+* [[Handoff Architecture Guide]]
 * [[TUI Map]] (Cockpit UI Logic)
 
-## Core Philosophy
-* [[Atomic Architecture]] (The KISS Manifesto)
-* [[Origin Story]]
-* [[The Logic Of A.I.M.]]
-
 ## Architectural Concepts
+* [[The Global Chalkboard]] (Concept: Document Data Bus)
+* [[Remote Fleet Architecture]] (Concept: The Phantom Keyboard)
 * [[The Eureka Protocol]] (Concept: Live Context Pruning)
 * [[The Sovereign Swarm]] (Concept: BitTorrent DataJack)
 * [[The Decoupled Brain]] (Concept: Obsidian Transport Layer)
@@ -28,9 +33,11 @@
 * [[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]]
 * [[Cognitive Routing|Feature-Cognitive-Routing]]
 * [[The DataJack Protocol]]
+* [[Runbook Engram Creation]]
 * [[The GitOps Bridge|Feature-GitOps-Bridge]]
+* [[Feature Quarantine Daemon]]
 * [[The 40 Percent Rule]]
-
+* [[TUI Handoff Report]]
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
 ## Future Implementations
@@ -49,10 +56,6 @@
 
 ## Dunning-Kruger
 * [[The Dunning-Kruger Trap and First Principles Thinking|The-Dunning-Kruger-Trap-and-First-Principles]]
-* [[The MMO Botter's Advantage: A Case Study in the Curse of Knowledge]]
-* [[A.I.M.: Actual Intelligent Memory Review (Grok Conversation, March 25, 2026)]]
-* [[The Convergent Evolution of AI Memory]]
-unning-Kruger-Trap-and-First-Principles]]
 * [[The MMO Botter's Advantage: A Case Study in the Curse of Knowledge]]
 * [[A.I.M.: Actual Intelligent Memory Review (Grok Conversation, March 25, 2026)]]
 * [[The Convergent Evolution of AI Memory]]
