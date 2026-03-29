@@ -34,8 +34,6 @@
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
 ## Future Implementations
-* [[The Global Chalkboard]] (Concept: Document Data Bus)
-* [[Remote Fleet Architecture]] (Concept: The Phantom Keyboard)
 * [[Vibe Coding Pipelines]] (Automated Agentic Assembly)
 * [[Cartridge Farming Ecosystem]]
 * [[Design Future Architectures]]
@@ -51,6 +49,10 @@
 
 ## Dunning-Kruger
 * [[The Dunning-Kruger Trap and First Principles Thinking|The-Dunning-Kruger-Trap-and-First-Principles]]
+* [[The MMO Botter's Advantage: A Case Study in the Curse of Knowledge]]
+* [[A.I.M.: Actual Intelligent Memory Review (Grok Conversation, March 25, 2026)]]
+* [[The Convergent Evolution of AI Memory]]
+unning-Kruger-Trap-and-First-Principles]]
 * [[The MMO Botter's Advantage: A Case Study in the Curse of Knowledge]]
 * [[A.I.M.: Actual Intelligent Memory Review (Grok Conversation, March 25, 2026)]]
 * [[The Convergent Evolution of AI Memory]]
