@@ -15,6 +15,7 @@
 * [[The Eureka Protocol]] (Concept: Live Context Pruning)
 * [[The Sovereign Swarm]] (Concept: BitTorrent DataJack)
 * [[The Decoupled Brain]] (Concept: Obsidian Transport Layer)
+* [[Remote Fleet Architecture]] (Concept: The Phantom Keyboard)
 
 ## Key Features
 * [[The Pragmatic Feature Manifesto|Feature-Manifesto]]
@@ -31,6 +32,9 @@
 * [[The Render.com Vibe Coding Test|Benchmark-Render]]
 * [[The Base-Weight Ceiling (Epistemic Certainty)|Benchmark-Epistemic-Certainty]]
 * [[The Vibe Coding Trap|Benchmark-Vibe-Coding]]
+
+## Automated Software Assembly
+* [[Vibe Coding Pipelines]]
 
 ## Development
 * [[Roadmap]]
