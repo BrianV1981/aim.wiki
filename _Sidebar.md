@@ -36,7 +36,7 @@
 * [[Runbook Engram Creation]]
 * [[The GitOps Bridge|Feature-GitOps-Bridge]]
 * [[Feature Quarantine Daemon]]
-* [[The 40 Percent Rule]]
+* [[The 30 Percent Rule]]
 * [[TUI Handoff Report]]
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
