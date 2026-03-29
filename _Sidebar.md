@@ -6,6 +6,9 @@
 * [[The A.I.M. Handbook]] (Operator's Manual)
 * [[The Master Schema]]
 * [[Technical Specification]]
+* [[Script Map]] (Core Codebase Map)
+* [[Brain Map]] (Memory Architecture)
+* [[TUI Map]] (Cockpit UI Logic)
 
 ## Core Philosophy
 * [[Origin Story]]
@@ -15,6 +18,7 @@
 * [[The Eureka Protocol]] (Concept: Live Context Pruning)
 * [[The Sovereign Swarm]] (Concept: BitTorrent DataJack)
 * [[The Decoupled Brain]] (Concept: Obsidian Transport Layer)
+* [[Layered Engram Architecture]]
 
 ## Key Features
 * [[The Pragmatic Feature Manifesto|Feature-Manifesto]]
@@ -23,12 +27,15 @@
 * [[Cognitive Routing|Feature-Cognitive-Routing]]
 * [[The DataJack Protocol]]
 * [[The GitOps Bridge|Feature-GitOps-Bridge]]
+* [[The 40 Percent Rule]]
 
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
 ## Future Implementations
 * [[Remote Fleet Architecture]] (Concept: The Phantom Keyboard)
 * [[Vibe Coding Pipelines]] (Automated Agentic Assembly)
+* [[Cartridge Farming Ecosystem]]
+* [[Design Future Architectures]]
 
 ## Benchmarks
 * [[The Matrix vs. Base Weights (Django)|Benchmark-Django-Matrix]]
