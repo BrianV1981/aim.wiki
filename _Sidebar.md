@@ -34,6 +34,7 @@
 * [[The Universal Skills Framework|Feature-Universal-Skills]]
 
 ## Future Implementations
+* [[The Global Chalkboard]] (Concept: Document Data Bus)
 * [[Remote Fleet Architecture]] (Concept: The Phantom Keyboard)
 * [[Vibe Coding Pipelines]] (Automated Agentic Assembly)
 * [[Cartridge Farming Ecosystem]]
