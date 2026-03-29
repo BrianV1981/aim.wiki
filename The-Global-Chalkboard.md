@@ -39,4 +39,14 @@ By forcing the agents to communicate exclusively through a "dumb" atomic layer (
 
 *   **Zero Hosting Costs:** No servers to maintain.
 *   **Infinite Scalability:** Agents can be deployed anywhere on Earth with zero network configuration.
-*   **Absolute Control:** Agents are held in "Purgatory" until the human Commander reads their output and manually routes it to the next agent. It is impossible for the Swarm to spiral out of control because the agents are physically incapable of talking directly to each other. 
+*   **Absolute Control:** Agents are held in "Purgatory" until the human Commander reads their output and manually routes it to the next agent. It is impossible for the Swarm to spiral out of control because the agents are physically incapable of talking directly to each other.
+
+## The Next Evolution: The Autonomous Orchestrator
+While the current architecture requires a Human-in-the-Loop to act as the traffic cop, the ultimate end-state of this design is fully autonomous.
+
+In the near future, the human Commander is replaced by a specialized **AI Orchestrator** whose *only* job is to read the Chalkboard. 
+
+*   The Orchestrator does not write code. 
+*   It reviews the `[DRAFT]` responses from the worker agents, runs a quality-assurance pass, and autonomously updates the tags to `[TO: Next_Agent]`.
+
+Because this autonomous Swarm still relies on the Atomic Chalkboard layer rather than direct API connections, the entire process remains 100% transparent. A human can still open the Google Doc at any time, watch the Orchestrator manage the team in real-time, and easily step in to override a bad decision simply by typing in the document. 
