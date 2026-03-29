@@ -41,23 +41,21 @@ operation — the same way he had looked at MMO game environments for years.
 
 ## The MMO Background
 
-Brian has been automating game characters since the early days of Asheron's Call. Buff 
-bots, healing bots, macro scripts for Star Wars Galaxies, SWTOR, and any game with 
-repetitive clicking or a second account that needed to do something useful.
+Brian has been automating game characters since the early days of Asheron's Call. For the record: he never built aimbots or "cheat" bots. His focus was always on automating the repetitive, mundane grinds—buff bots, harvesting scripts, and complex macros for Star Wars Galaxies, SWTOR, and any game that required a second account to do something useful. 
 
-When you build a bot for a complex game environment, you learn very quickly that you 
-cannot rely on "magic." The environment is chaotic. Your bot will get stuck on a wall. 
-It will run out of mana at the wrong moment. It will forget what it was doing if you 
-don't build the state machine correctly.
+He never sold them, either. He gave them away for free, practically begging the community to use them to save themselves from the grind.
+
+But building those tools taught him a very specific engineering philosophy. When you build a bot for an MMO, you are forced to work around an extremely restricted ruleset. You don't have access to the source code. You have to circumvent standard roadblocks just to achieve a basic outcome. 
+
+Worse, you are entirely at the mercy of the game developers. A single patch on a Tuesday can completely break your macro. Because the environment is hostile and constantly changing, your systems **have to be fluid, decoupled, and highly adaptable.** You learn very quickly that you cannot rely on "magic" or rigid, over-engineered code, because the bot will get stuck on a wall or run out of mana and crash the script.
 
 So you build:
-- **Rigid state machines** to define what the bot is doing at all times
-- **Edge case handlers** for when reality doesn't match the plan
-- **Memory management** to track inventory, health, and objectives
-- **Watchdog timers** to detect drift and force-reset the bot when it wanders off path
+- **Atomic, decoupled macros** so when the devs change one UI button, the whole system doesn't die.
+- **Edge case handlers** for when reality doesn't match the plan.
+- **State machines** to track inventory, health, and objectives.
+- **Watchdog timers** to detect drift and force-reset the bot when it wanders off path.
 
-When Brian looked at an LLM for the first time, he didn't see a magic oracle. He saw a 
-**highly intelligent, highly distractible MMO character** wandering through a codebase.
+When Brian looked at an LLM for the first time, he didn't see a magic oracle. He saw a **highly intelligent, highly distractible MMO character** wandering through a codebase. And he knew exactly how to leash it.
 
 ---
 
