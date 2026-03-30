@@ -11,6 +11,7 @@
 ## Core Architecture
 * [[The A.I.M. Handbook]] (Operator's Manual)
 * [[The Master Schema]]
+* [[Waterfall Memory Architecture]]
 * [[Technical Specification]]
 * [[Script Map]] (Core Codebase Map)
 * [[Brain Map]] (Memory Architecture)
