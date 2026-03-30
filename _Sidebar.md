@@ -15,6 +15,7 @@
 * [[Technical Specification]]
 * [[Script Map]] (Core Codebase Map)
 * [[Brain Map]] (Memory Architecture)
+* [[A.I.M. Prompt Injection Map]]
 * [[AI Prompt Ledger]]
 * [[Onboarding Identity Map]]
 * [[Handoff Architecture Guide]]
