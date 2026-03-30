@@ -47,6 +47,11 @@
 * [[Cartridge Farming Ecosystem]]
 * [[Design Future Architectures]]
 
+## The Singularity (Endgame)
+* [[The Collective Cortex]] (Vision: SETI@home for AI)
+* [[Sovereign Swarm (P2P)]] (Architecture: P2P DataJack)
+* [[Eureka Protocol & Synapses]] (Protocol: Synthetic Data Factory)
+
 ## Benchmarks
 * [[The Matrix vs. Base Weights (Django)|Benchmark-Django-Matrix]]
 * [[The Render.com Vibe Coding Test|Benchmark-Render]]
