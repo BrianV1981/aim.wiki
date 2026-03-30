@@ -19,6 +19,7 @@
 * [[AI Prompt Ledger]]
 * [[Onboarding Identity Map]]
 * [[Handoff Architecture Guide]]
+* [[Reincarnation Map]]
 * [[TUI Map]] (Cockpit UI Logic)
 
 ## Architectural Concepts

@@ -152,7 +152,7 @@ The built-in MCP Server exposes the Engram DB to any connected IDE — **Cursor*
 - `aim health` — Zero-token diagnostic check of the brain pipeline.
 - `aim delegate` — Spin up parallel sub-agents to analyze massive files safely.
 - `aim crash` — Interactive Crash Recovery Protocol to salvage an interrupted session.
-- `aim reincarnate` — Automatically spawn a new agent and hand off context before memory fills.
+- `aim reincarnate` — Automatically spawn a new agent and hand off context before memory fills. (See the **[[Reincarnation Map]]** for the technical sequence).
 - `aim update` — Safe one-command update without losing local memory.
 
 ---
