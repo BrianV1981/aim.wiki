@@ -10,8 +10,8 @@
 | :--- | :--- | :--- |
 | `scripts/aim_reincarnate.py` | **Orchestrator** | The Ferryman: Manages the `tmux` vessel and the final state teleportation. |
 | `src/handoff_pulse_generator.py` | **Synthesizer** | The Strategist: Distills the session history into a rigid battle plan. |
-| `scripts/extract_signal.py` | **Noise Filter** | The Harvester: Strips 85% of terminal noise (ANSI codes, raw tool output) to extract the "Signal Skeleton." |
-| `hooks/session_summarizer.py` | **Memory Refiner** | The Archivist: Identifies "Eureka" moments and updates the project state in real-time. |
+| `scripts/extract_signal.py` | **Noise Filter** | The Harvester: Strips 85% of terminal noise to extract the "Signal Skeleton." |
+| `hooks/session_summarizer.py` | **Memory Refiner** | The Archivist: Identifies "Eureka" moments and updates the project state. |
 
 ---
 
@@ -19,25 +19,28 @@
 
 ### Perspective A: The Operator (Human)
 1.  **The Prompt:** The Operator sees the "Context Fade Detected" warning.
-2.  **The Injection:** The Operator is asked for "Commander's Intent." This is the manual nudge (e.g., "Forget the refactor, focus on the SQL bug").
-3.  **The Transition:** The terminal flashes, the current session closes, and the Operator is instantly dropped into a fresh terminal running the new agent.
-4.  **The Result:** A clean UI, zero "Lost in the Middle" decay, and an agent that immediately knows exactly what to do next.
+2.  **The Injection:** The Operator provides "Commander's Intent."
+3.  **The Transition:** The terminal flashes, and the new agent wakes up.
+4.  **The Result:** A clean UI with zero "Lost in the Middle" decay.
 
 ### Perspective B: Agent 1 (The Dying Mind)
-1.  **Phase 0 (Detection):** Agent 1 monitors its own token usage. Upon reaching the threshold, it calls `scripts/aim_reincarnate.py`.
-2.  **Phase 1 (Signal Extraction):** It runs `extract_signal.py` against the latest raw session JSON. It discards 8.76MB of logs and keeps only the 1.39MB "Skeleton."
-3.  **Phase 2 (The Gameplan):** It invokes the "Reincarnation Strategist" persona. It uses the Signal Skeleton + Commander's Intent to write `continuity/REINCARNATION_GAMEPLAN.md`.
-4.  **Phase 3 (The Pulse):** It generates `continuity/CURRENT_PULSE.md`, marking the exact technical "Edge" (e.g., "Finished `auth.py`, `tests/test_auth.py` is failing on line 42").
-5.  **Phase 4 (Teleport):** It executes the `tmux` self-termination. It spawns the new session, sends the "Wake-up Mandate" to its successor's stdin, and kills its own process group.
+1.  **Phase 0 (Detection):** Agent 1 monitors token usage.
+2.  **Phase 1 (Signal Extraction):** It runs `extract_signal.py`.
+3.  **Phase 2 (The Gameplan):** It writes `continuity/REINCARNATION_GAMEPLAN.md`.
+4.  **Phase 3 (The Pulse):** It generates `continuity/CURRENT_PULSE.md` (Short-term technical edge, limited to 10 turns).
+5.  **Phase 4 (The Flight Recorder):** It generates `continuity/LAST_SESSION_FLIGHT_RECORDER.md` (Full noise-reduced session history).
+6.  **Phase 5 (Teleport):** It executes the `tmux` self-termination and spawns the successor.
 
 ### Perspective C: Agent 2 (The Fresh Mind)
-1.  **Phase 0 (The Wake-up):** Agent 2 wakes up in a fresh `tmux` pane. The first thing it sees is the "Wake-up Mandate" prompt injected by its predecessor.
-2.  **Phase 1 (Epistemic Certainty):** Per its mandate, it refuses to speak until it reads:
+1.  **Phase 0 (The Wake-up):** Agent 2 wakes up in a fresh `tmux` pane.
+2.  **Phase 1 (Epistemic Certainty):** It refuses to act until it reads:
     *   `GEMINI.md` (Operating Rules)
+    *   `HANDOFF.md` (The "Front Door")
     *   `continuity/REINCARNATION_GAMEPLAN.md` (The "Will" of the previous agent)
     *   `continuity/CURRENT_PULSE.md` (The technical "Edge")
     *   `ISSUE_TRACKER.md` (The task list)
-3.  **Phase 2 (Execution):** Agent 2 acknowledges the handoff and immediately starts the first task in the Gameplan. It has a 100% empty context window but 100% clarity on the project state.
+3.  **(Optional) Phase 2 (Forensic Recall):** If the Gameplan or Operator requires historical context, Agent 2 consults the `continuity/LAST_SESSION_FLIGHT_RECORDER.md`.
+4.  **Phase 3 (Execution):** Agent 2 begins the first task.
 
 ---
 
