@@ -44,7 +44,7 @@ RLM is essentially an extraordinarily powerful, single-run calculator built to w
 A.I.M. was built to ship software over weeks and months. It is not a calculator; it is an **Operating System**.
 
 Because A.I.M. operates in the real world of software development, it had to solve problems that a single-run benchmark test does not encounter:
-*   **The Continuity Engine:** When an agent's context window fills up during a coding session, it must hand off its exact tactical state to a fresh agent. A.I.M. achieves this via the `CURRENT_PULSE.md` and `LAST_SESSION_CLEAN.md` rolling deltas.
+*   **The Continuity Engine:** When an agent's context window fills up during a coding session, it must hand off its exact tactical state to a fresh agent. A.I.M. achieves this via the `CURRENT_PULSE.md` and `LAST_SESSION_FLIGHT_RECORDER.md` rolling deltas.
 *   **The Cascading Memory Sieve:** A.I.M. utilizes background daemons (Tier 1-4 Summarizers) to actively monitor the agent's output, compressing hours of messy debugging into permanent, distilled architectural rules.
 *   **The GitOps Bridge:** Real agents destroy repositories if left unchecked. A.I.M. enforces atomic deployments, physically preventing the agent from modifying the `main` branch without utilizing `aim bug` and `aim fix`.
 
