@@ -1,6 +1,7 @@
 # Navigation
 * [[Home]]
 * [[Installation Guide]]
+* [[Subconscious Node Setup]]
 
 ## Core Philosophy
 * [[Atomic Architecture]] (The KISS Manifesto)
