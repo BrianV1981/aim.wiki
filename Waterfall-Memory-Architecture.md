@@ -7,7 +7,7 @@ Instead of an agent carrying its entire sprawling history into every turn, A.I.M
 
 ---
 
-## 2. The 6-Stage Waterfall (Intervals)
+## 2. The 5-Stage Waterfall (Intervals)
 
 Refinement happens in logical waves. Each tier only fires once its specific "Wait Interval" has been met since its last execution. These intervals are fully adjustable via the `aim tui` (Option #13).
 
@@ -17,8 +17,7 @@ Refinement happens in logical waves. Each tier only fires once its specific "Wai
 | **Tier 2** | **Proposer** | 12 Hours | Consolidate Tier 1 reports into a structured Delta Proposal. |
 | **Tier 3** | **Refiner** | 1 Day | Distill Tier 2 proposals into a cohesive Daily State. |
 | **Tier 4** | **Consolidator** | 3 Days | Elevate Tier 3 achievements into macro project milestones. |
-| **Tier 5** | **Archivist** | 9 Days | Solidify Tier 4 milestones into dense, factual axioms. |
-| **Tier 6** | **Failsafe** | 30 Days | Automatically apply the monthly axioms to `core/MEMORY.md` and trigger a full scaffolding purge. |
+| **Tier 5** | **Archivist** | 6 Days (144h) | Solidify Tier 4 milestones into dense, factual axioms and **Auto-Apply** to `core/MEMORY.md`. |
 
 ---
 
@@ -26,7 +25,7 @@ Refinement happens in logical waves. Each tier only fires once its specific "Wai
 
 To keep the pipeline efficient, A.I.M. enforces a strict **Consumption Rule**. When a higher tier successfully processes data from a lower tier, it "consumes" that data.
 
-*   **Logic:** If Tier 2 (Proposer) consolidates 12 hourly reports from Tier 1, those hourly reports are immediately archived or deleted.
+*   **Logic:** If Tier 2 (Proposer) consolidates reports from Tier 1, those hourly reports are immediately archived or deleted.
 *   **Benefits:**
     1.  **Zero Redundancy:** Agents never review the same data twice.
     2.  **Stateless Tiers:** Each script only looks for "new" files in its target folder.
@@ -43,12 +42,12 @@ The 5-Tier pipeline described above is strictly for updating `core/MEMORY.md`. I
 
 ### 4.2 Eternal Recall (The History Scribe)
 A separate process, `src/history_scribe.py`, runs in the background to preserve the full record of every session.
-*   **The 2000-Line Rule:** To prevent massive file bloat that chokes LLMs and editors, the Scribe automatically splits sessions into multiple parts (e.g., `session_part1.md`) if they exceed 2000 lines.
-*   **Searchable DB:** These cleaned Markdown sessions are indexed in `archive/history.db` and are searchable via `aim search-sessions`.
+*   **The 2000-Line Rule:** To prevent massive file bloat that chokes LLMs and editors, the Scribe automatically splits sessions into multiple parts if they exceed 2000 lines.
+*   **Searchable DB:** Cleaned Markdown sessions are indexed in `archive/history.db` and searchable via `aim search-sessions`.
 
 ---
 
 ## 5. TUI Configuration
 The entire pipeline is user-configurable. Through the `aim tui`, the operator can:
 1.  **Set Intervals:** Change how frequently each tier fires.
-2.  **Toggle Cleanup:** Choose between `ARCHIVE` mode (move consumed files to `memory/archive/`) or `DELETE` mode (hard purge) to save disk space.
+2.  **Toggle Cleanup:** Choose between `ARCHIVE` mode or `DELETE` mode for consumed files.

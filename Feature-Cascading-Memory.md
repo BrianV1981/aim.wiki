@@ -1,38 +1,33 @@
-# Key Feature: The Cascading Memory Engine
+# Feature: Cascading Memory Engine (The Waterfall)
 
-**The Problem:** Unbounded context leads to AI amnesia and massive API bills. If an agent tries to remember every terminal error and `ls` command from a 50-turn session, its context window overflows, and it forgets the project's actual architectural rules.
+> ⚠️ **STATUS: UPDATED (v1.41.0)**
+> *The legacy 4-tier system has been decommissioned. A.I.M. now utilizes the **5-Stage Waterfall Pipeline** with configurable intervals and the **Consume & Clean** protocol.*
 
-**The Solution:** The Cascading Memory Engine. A 4-Tier, self-cleaning hierarchy that mimics the human brain's progression from short-term chaotic buffering to long-term crystalized memory.
+## 1. Overview
+The **Cascading Memory Engine** is the digestive system of A.I.M. It takes the "Raw mind" (JSON terminal logs) and processes it through multiple filters until it becomes "Durable Truth" (the `MEMORY.md` file).
+
+## 2. The 5-Stage Waterfall
+The refinement process is governed by time-based triggers. Each stage only processes the "unrefined" output of the stage below it.
+
+1.  **Tier 1 (Harvester):** Runs every **1 hour**. Extracts the "Signal Skeleton" and produces reasoning-backed ARC reports (Adds/Removes/Contradicts).
+2.  **Tier 2 (Proposer):** Runs every **12 hours**. Consolidates the hourly reports into a structured Delta.
+3.  **Tier 3 (Refiner):** Runs every **24 hours**. Synthesizes multiple proposals into a single Daily State.
+4.  **Tier 4 (Consolidator):** Runs every **72 hours (3 Days)**. Distills the daily states into macro architectural milestones.
+5.  **Tier 5 (Archivist):** Runs every **144 hours (6 Days)**. Converts the weekly milestones into dense, factual axioms and **automatically applies them** to the durable memory file.
+
+## 3. The "Consume & Clean" Protocol
+To prevent redundancy and token burn, each stage "consumes" its inputs.
+*   Once Tier 2 has successfully refined the Tier 1 reports, it immediately **Archives** or **Deletes** those reports.
+*   This ensures that every refinement turn is only looking at **new data**.
+
+## 4. Manual Override (`aim commit`)
+The operator does not have to wait for the waterfall. You can run `aim commit` at any time to instantly trigger an AI-driven merge of the latest refinement proposal into your durable memory.
+
+## 5. Configuration
+All intervals and the cleanup mode (Archive vs Delete) are live-configurable via:
+```bash
+aim tui  # Option 13: Configure Waterfall Pipeline
+```
 
 ---
-
-## The Biological Metaphor
-A.I.M. processes information exactly like a human engineer:
-1. **The Autonomic Nervous System:** You don't think about breathing. A.I.M. doesn't think about saving logs. Background Python scripts intercept terminal events silently.
-2. **The Conscious Mind:** During the day, you process noise. A.I.M. uses Tier 1 and Tier 2 to squash terminal noise into structured daily reports.
-3. **The Subconscious:** You file away fundamental lessons to permanent memory. A.I.M. uses Tier 4 to extract permanent project rules and embed them into the SQLite database.
-
-## The 4 Tiers of Distillation
-
-### Tier 1: The Harvester (Hourly Buffer)
-*   **Trigger:** Automatically fires on every 5th high-impact tool execution.
-*   **Mechanism (The True Zero-Token Reflex):** It takes the raw JSON transcript, rips out all the terminal ANSI codes and raw `stdout` dumps using pure Python. It extracts a "Signal Skeleton" (reducing token weight by up to 85%) before an LLM ever touches it.
-*   **Output:** A concise, 3-sentence technical narrative of what was just accomplished, saved to `memory/hourly/`.
-
-### Tier 2: Daily Distillation (The First Proposal)
-*   **Mechanism:** Reads the last 24 hours of Tier 1 hourly logs. It explicitly identifies completed tasks and newly discovered architectural rules.
-*   **Output:** Generates a **Daily Memory Proposal** (a strict Git-style diff proposing what to add/remove from your `core/MEMORY.md`). 
-
-### Tier 3: Weekly Arc (The Second Proposal)
-*   **Mechanism:** If Daily Proposals pile up, Tier 3 synthesizes 7 Daily Proposals into a broader strategic review.
-*   **Output:** Generates a condensed **Weekly Memory Proposal**, dropping transient, day-to-day noise.
-
-### Tier 4: The Apex (The Monthly Proposal)
-*   **Mechanism:** If Weekly Proposals pile up, Tier 4 synthesizes 4 Weekly Proposals into the ultimate, highest-level strategic summary.
-*   **Output:** Generates a definitive **Monthly Memory Proposal**.
-
-## The Execution (`aim commit`)
-The AI cannot modify its own soul. It places these proposals in `memory/proposals/` for the human operator. 
-
-**The beauty of the system is the "Rolling Proposal."** 
-You do not have to wait a month to update your memory. You can type `aim commit` at *any time* after 24 hours. The command simply grabs the *most recent, highest-tier proposal available* (whether it's a Daily, Weekly, or Monthly proposal), applies it to your `core/MEMORY.md`, and instantly deletes all underlying hourly/daily scaffolding.
+*For the complete technical breakdown, see: [[Waterfall Memory Architecture]]*

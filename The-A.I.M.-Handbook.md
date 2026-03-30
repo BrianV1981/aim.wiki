@@ -33,7 +33,7 @@ Expertise is portable. A.I.M. can `export` its indexed knowledge into compressed
 ---
 
 ## SECTION 3: THE WATERFALL MEMORY ENGINE
-Memory is refined through a 6-stage, self-cleaning hierarchy to prevent knowledge decay and token burn.
+Memory is refined through a 5-stage, self-cleaning hierarchy to prevent knowledge decay and token burn.
 
 ### 3.1 Tier 1: The Harvester (`hooks/session_summarizer.py`)
 - **Interval:** 1 Hour (Adjustable).
@@ -52,13 +52,10 @@ Memory is refined through a 6-stage, self-cleaning hierarchy to prevent knowledg
 - **Interval:** 3 Days (Adjustable).
 - **Function:** Elevates Daily States into macro project milestones.
 
-### 3.5 Tier 5: The Archivist (`src/monthly_archivist.py`)
-- **Interval:** 9 Days (Adjustable).
+### 3.5 Tier 5: The Archivist & Failsafe (`src/monthly_archivist.py`)
+- **Interval:** 6 Days / 144h (Adjustable).
 - **Function:** Solidifies Weekly Milestones into dense, factual axioms.
-
-### 3.6 Tier 6: The Failsafe (Auto-Apply)
-- **Interval:** 30 Days (Adjustable).
-- **Function:** Automatically triggers the Master Merger to update `core/MEMORY.md` and executes the **Full Purge** of scaffolding files.
+- **Auto-Apply:** Automatically triggers the Master Merger to update `core/MEMORY.md` and executes the **Full Purge** of scaffolding files.
 
 ---
 
@@ -67,7 +64,7 @@ Memory is refined through a 6-stage, self-cleaning hierarchy to prevent knowledg
 ### 4.1 The History Scribe (`src/history_scribe.py`)
 - **Role:** Parallel Persistence.
 - **Function:** Background process that scrubs raw JSON noise and converts sessions to Markdown.
-- **The 2000-Line Rule:** Automatically splits massive sessions into manageable chunks (e.g., `_part1.md`) to prevent file-size bloat.
+- **The 2000-Line Rule:** Automatically splits massive sessions into manageable chunks to prevent file-size bloat.
 - **Search:** Full-text search across all historical sessions via `aim search-sessions`.
 
 ---
