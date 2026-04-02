@@ -27,6 +27,15 @@ Building a custom REST API, WebSocket server, or managing firewall rules and SSL
 
 Rather than building a custom networking layer, A.I.M. will use **Obsidian Sync** (or an automated Git backend) as a secure, "Zero-API" transport layer.
 
+### The Great Transport Debate: GitHub vs. Obsidian
+While a private GitHub repository *could* theoretically serve as a transport bridge between machines, it violates A.I.M.'s sovereign philosophy for handling raw memory.
+
+1. **The Security Vector (E2EE):** GitHub requires trusting Microsoft's cloud with raw, unredacted thought streams. Every hallucination or accidental API key slip-up becomes version-controlled on a remote server. Obsidian Sync (and alternatives like Syncthing) uses strict, military-grade **End-to-End Encryption (E2EE)**. The transport layer remains mathematically blind to the data.
+2. **The Commits of Chaos:** Git is designed for immutable version history. A continuous memory pipeline generates thousands of micro-updates (tweaking deltas, rebuilding indexes). A Git bridge would pollute the history with automated bot spam. Obsidian treats files as fluid state; it silently overrides the FTS5 index without generating noise.
+3. **The Sovereign Mirror:** Obsidian provides a native Graph View. By using it as the transport layer, the Operator gains a beautiful, interactive Graphical User Interface (GUI) to explore and surgically edit the agent's subconscious in real-time.
+
+*Git is for deploying Code. Obsidian is for syncing Cognitive State.*
+
 By structuring the A.I.M. memory system to output strictly as flat `.md` files, we gain the ability to use third-party folder-syncing tools to pass data between the physical machines.
 
 ### The Cross-Machine Workflow:
