@@ -11,8 +11,7 @@ This document is the literal map of every internal script running the A.I.M. OS.
 *   **`config_utils.py`**: The single source of truth for loading, validating, and auto-repairing `core/CONFIG.json` paths.
 *   **`daemon_brain.py`**: The continuous background process loop for the agent.
 *   **`daemon.py`**: The overarching background service orchestrator.
-*   **`datajack_plugin.py`**: The interface layer for DataJack Swarm Cartridges.
-*   **`handoff_pulse_generator.py`**: The engine that distills the current terminal JSON into `CURRENT_PULSE.md` and generates the `LAST_SESSION_FLIGHT_RECORDER.md` full history.
+*   **`handoff_pulse_generator.py`**: The engine that distills the current terminal JSON into `CURRENT_PULSE.md` and mechanically generates the `LAST_SESSION_FLIGHT_RECORDER.md` full history without LLM calls.
 *   **`heartbeat.py`**: The zero-token diagnostic tool. Verifies the integrity of the Engram DB, hooks, and sync folders.
 *   **`maintenance.py`**: The automated janitor. Purges old logs, cleans the workspace, and manages retention policies.
 *   **`mcp_server.py`**: The Model Context Protocol server, enabling external IDEs (Cursor/VS Code) to query the Engram DB and read memories.

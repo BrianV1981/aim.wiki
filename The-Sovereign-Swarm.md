@@ -37,7 +37,7 @@ This creates a naturally **self-cleaning ecosystem** of knowledge.
 ### 3. The Hybrid Fallback (Web-Seeding)
 The primary vulnerability of P2P is the "dead seed" problem—if you are trying to download an obscure or highly specific `.engram` and the only seeder's laptop is asleep, the download hangs.
 
-To solve this, A.I.M. will support **WebTorrent / Web-Seeding**. The client will attempt to download from the decentralized P2P swarm first (costing zero bandwidth). If no seeders are online, the client will gracefully and silently fall back to an HTTP download from a permanent mirror (like a GitHub Release).
+To solve this, A.I.M. uses the `aria2c` engine to support robust multi-source downloading. The client attempts to download from the decentralized P2P swarm first (costing zero bandwidth). If no seeders are online, the client will gracefully and silently fall back to an HTTP download from a permanent mirror (like a GitHub Release).
 
 ### 4. The 'Give Back' Daemon
 To ensure the swarm remains healthy, the A.I.M. background daemon will include an optional seeding toggle:

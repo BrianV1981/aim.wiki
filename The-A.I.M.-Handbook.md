@@ -61,9 +61,9 @@ Memory is refined through a 5-stage, self-cleaning hierarchy to prevent knowledg
 
 ## SECTION 4: ETERNAL RECALL (HISTORY)
 
-### 4.1 The History Scribe (`src/history_scribe.py`)
-- **Role:** Parallel Persistence.
-- **Function:** Background process that scrubs raw JSON noise and converts sessions to Markdown.
+### 4.1 Event-Driven Archiving (`src/handoff_pulse_generator.py`)
+- **Role:** Event-Driven Persistence.
+- **Function:** Mechanical process triggered on handoff that scrubs raw JSON noise and converts sessions to clean Markdown, routing them instantly without LLM calls.
 - **The 2000-Line Rule:** Automatically splits massive sessions into manageable chunks to prevent file-size bloat.
 - **Search:** Full-text search across all historical sessions via `aim search-sessions`.
 

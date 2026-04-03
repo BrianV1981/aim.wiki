@@ -20,7 +20,7 @@ To solve this, the Continuity Pipeline is shifting to enforce a **Reincarnation 
 3. **The Attention Redirect:** Critically, the incoming agent will **NOT** be directed to read the full history upon waking. Giving a fresh agent a massive history file immediately pollutes its clean context. Instead, `HANDOFF.md` will strictly direct the incoming agent to read:
    - `continuity/REINCARNATION_GAMEPLAN.md` (The Will/Intent)
    - `continuity/CURRENT_PULSE.md` (The State)
-   - `ISSUE_TRACKER.md` (The Ledger)
+   - `continuity/ISSUE_TRACKER.md` (The Ledger)
    
 The incoming agent only refers to the full `LAST_SESSION_FLIGHT_RECORDER.md` if the Gameplan explicitly requires historical extraction.
 

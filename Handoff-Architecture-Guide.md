@@ -25,8 +25,8 @@ Simultaneously, the **Handoff Pulse Generator** creates `CURRENT_PULSE.md`.
 
 While the new agent is born with a clean context, it retains access to the entire history of the project through the **History Search System**.
 
-### 2.1 The History Scribe (`src/history_scribe.py`)
-A background process that converts every raw JSON transcript into a clean Markdown session log.
+### 2.1 The Event-Driven Archiver (`src/handoff_pulse_generator.py`)
+An event-driven mechanical process that converts every raw JSON transcript into a clean Markdown session log upon handoff.
 - **The 2000-Line Rule:** To ensure files remain readable for both humans and AIs, any session exceeding 2000 lines is automatically split into parts (e.g., `session_part1.md`).
 - **Storage:** `archive/history/`.
 

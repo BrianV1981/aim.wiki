@@ -62,7 +62,7 @@ Because `.engram` files are heavy SQLite binaries (ranging from 500KB to 30MB), 
 To share them:
 1. **GitHub Releases:** If you maintain a public repository, upload the `.engram` file as an Asset to a GitHub Release.
 2. **Direct Transfer:** You can literally email the file, drop it in Slack/Discord, or put it on a USB drive. 
-3. **The DataJack Torrent Swarm (Phase 38):** *(Coming Soon)* You will eventually be able to use `aim jack-in "magnet:?xt=..."` to seed and download cartridges peer-to-peer. 
+3. **The DataJack Torrent Swarm (Phase 38):** You can use `aim jack-in "magnet:?xt=..."` to seed and download cartridges peer-to-peer or use `aim export` to seed your own local cartridges. 
 
 ---
 *If you are looking for the automated "Self-Farming" engram protocol (where A.I.M. automatically scrapes GitHub issues and generates its own engrams), please refer to `docs/CARTRIDGE_FARMING_ECOSYSTEM.md`.*
