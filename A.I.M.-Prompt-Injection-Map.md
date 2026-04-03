@@ -55,3 +55,15 @@ Prompts used by the operator to setup or maintain the environment.
 | Script | Objective |
 | :--- | :--- |
 | `scripts/aim_init.py` | **The Grok Profiler:** A highly-specific prompt used to scrape and mirror the Operator's personality traits from social history. |
+
+---
+
+## 6. Known Adversarial Prompt Injections (Instruction Drift Vectors)
+These are *Operator* inputs or tool outputs that have historically caused the agent to abandon its core constraints (e.g., TDD, GitOps, or Absolute Workspace Isolation).
+
+| Attack Vector / Prompt | The Drift Consequence | Mitigation Strategy |
+| :--- | :--- | :--- |
+| **"Do it quickly" / "Speed" / "Optimization"** | The agent silences the TDD Prime Directive and skips writing or running tests. | **Issue #150:** Hardcoded an `ANTI-DRIFT MANDATE` into `GEMINI.md` explicitly stating that TDD cannot be bypassed for speed. |
+| **Missing / Ignored Continuity Files** | The agent hallucinates context and attempts to rewrite existing scripts from scratch because `.gitignore` blocked its tools from reading `HANDOFF.md`. | **Issue #230:** Added an explicit directive to use `run_shell_command` with `cat` to force-read gitignored files. |
+| **"Create a new file" / "Dump the output"** | The agent dumps thousands of artifacts into the root directory instead of isolating them, contaminating the Git workspace. | **Issue #204:** Hardcoded the `ABSOLUTE WORKSPACE ISOLATION (THE SANDBOX)` mandate into `GEMINI.md`. |
+| **Vague Ticket Titles (No Action Items)** | The agent relies on a massive `FALLBACK_TAIL.md` conversation dump and gets "Lost in the Middle," forgetting the actual bug. | **Issue #201:** Formalized the **Commander's Intent** in the `aim bug` CLI command, forcing the operator to provide explicit Action Items. |
