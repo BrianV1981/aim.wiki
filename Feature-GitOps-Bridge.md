@@ -17,9 +17,12 @@ If an agent wants to change code, it must follow the 3-step DevOps lifecycle.
 *   **Action:** `aim bug "Description of the problem"`
 *   **Mechanism:** A.I.M. reads the `FALLBACK_TAIL.md` (the last 10 turns of raw JSON crash data), wraps it in a collapsible markdown block, and uses the `gh` CLI to instantly create a highly structured bug ticket on the remote GitHub repository.
 
-### Step 2: The Isolation (`aim fix`)
+### Step 2: Absolute Workspace Isolation (`aim fix` / The Factory Floor)
 *   **Action:** `aim fix <issue_id>`
-*   **Mechanism:** Instantly executes `git checkout -b fix/issue-<id>`. This physically prevents the agent from contaminating the `main` branch while iterating through test-driven development (TDD) failures.
+*   **Mechanism:** Instantly executes `git worktree add workspace/issue-<id> -b fix/issue-<id>`. 
+    *   **The Factory Floor:** Instead of checking out a branch in the root repository, this command leverages **Git Worktrees** to physically spawn a new, isolated directory. The agent is instructed to `cd` into this folder to perform their work.
+    *   **Swarm Concurrency:** This allows multiple AI agents (or human operators) to work on different GitHub Issues simultaneously on the exact same machine. Because they are physically isolated, they cannot accidentally `git add .` each other's files, nor will they suffer from `git stash` collisions if interrupted.
+    *   **Mail System Synergy:** This worktree protocol perfectly complements the "Chalkboard" decentralized mail system. Just as the mail system uses a standalone folder (`workspace/aim-chalkboard`) to `git pull`, drop a message, and `git push` without modifying the host agent's environment, the Git Worktree protocol treats the main repository solely as the orchestrator. All actual tactical coding occurs safely in isolated sub-folders.
 
 ### Step 3: The Semantic Release (`aim push`)
 *   **Action:** `aim push "Fix: Patched the auth logic (Closes #4)"`
@@ -30,12 +33,13 @@ If an agent wants to change code, it must follow the 3-step DevOps lifecycle.
     4.  It stages, commits, and pushes the code to the isolated branch.
 
 ## 3. The Phase Protocol (`aim promote`)
-When the feature is complete and the tests are green, the `aim promote` command automates the entire Senior DevOps merge lifecycle:
-1. Checks out `main`.
+When the feature is complete and the tests are green, the `aim promote` command automates the entire Senior DevOps merge lifecycle and cleans up the Factory Floor:
+1. Checks out `main` in the root repository.
 2. Creates an immutable archive branch of the *current* state of main (e.g., `archive-phase-24-20260323`).
 3. Merges the dev branch into `main`.
 4. Pushes the new baseline to GitHub.
-5. Deletes the local dev branch to keep the workspace perfectly clean.
+5. Deletes the local dev branch.
+6. **Worktree Cleanup:** Automatically executes `git worktree remove workspace/issue-<id> --force` to instantly dissolve the temporary physical folder and keep the workspace perfectly clean.
 
 ## The Result
 Your repository maintains a pristine, granular, automated public ledger. Every single line of code is tied to an issue, and every regression can be instantly reverted without untangling a mega-commit.
