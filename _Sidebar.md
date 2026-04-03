@@ -50,7 +50,7 @@
 * [[Design Future Architectures]]
 
 ## The Singularity (Endgame)
-* [[The Collective Cortex]] (Vision: SETI@home for AI)
+* [[The Collective Cortex]] (Vision: Folding@home for AI)
 * [Sovereign Swarm (P2P)](Sovereign-Swarm-P2P) (Architecture: P2P DataJack)
 * [Eureka Protocol & Synapses](Eureka-Protocol-and-Synapses) (Protocol: Synthetic Data Factory)
 
