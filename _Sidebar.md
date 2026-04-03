@@ -1,6 +1,7 @@
 # Navigation
 * [[Home]]
 * [[Installation Guide]]
+* [[User Guide]] (Daily Operations)
 * [[Subconscious Node Setup]]
 
 ## Core Philosophy
