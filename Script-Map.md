@@ -31,6 +31,7 @@ This document is the literal map of every internal script running the A.I.M. OS.
 *   **`aim_bake.py`**: Compiles a directory of text/markdown files into a portable `.engram` ZIP cartridge.
 *   **`aim_exchange.py`**: Handles the ingestion and decryption of `.engram` files back into the local database.
 *   **`forensic_utils.py`**: The SQLite database wrapper. Manages all `INSERT` and `SELECT` queries for the Engram DB.
+*   **`quarantine_daemon.py`**: The background watchdog that intercepts, unzips, validates checksums, and scans incoming Swarm cartridges for adversarial prompt injections before allowing them to merge into the local Engram DB.
 
 ---
 
