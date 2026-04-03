@@ -51,8 +51,8 @@
 
 ## The Singularity (Endgame)
 * [[The Collective Cortex]] (Vision: SETI@home for AI)
-* [[Sovereign Swarm (P2P)|Sovereign-Swarm-P2P]] (Architecture: P2P DataJack)
-* [[Eureka Protocol & Synapses|Eureka-Protocol-and-Synapses]] (Protocol: Synthetic Data Factory)
+* [[Sovereign-Swarm-P2P|Sovereign Swarm (P2P)]] (Architecture: P2P DataJack)
+* [[Eureka-Protocol-and-Synapses|Eureka Protocol & Synapses]] (Protocol: Synthetic Data Factory)
 
 ## Benchmarks
 * [[The Matrix vs. Base Weights (Django)|Benchmark-Django-Matrix]]
