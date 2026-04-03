@@ -1,6 +1,7 @@
 # Navigation
 * [[Home]]
 * [[Installation Guide]]
+* [[Quickstart Tutorial]] (Start Here)
 * [[User Guide]] (Daily Operations)
 * [[Subconscious Node Setup]]
 
