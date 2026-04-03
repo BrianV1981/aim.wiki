@@ -76,7 +76,7 @@ Every feature in A.I.M. maps directly to a concept from game automation:
 | The Cognitive Mantra Protocol | Watchdog timer / forced reset |
 | The GEMINI.md mandate | Bot behavior script / prime directives |
 | The DataJack `.engram` cartridges | Skill injection / loadout presets |
-| The Safety Sentinel | Anti-ban detection / sanity checks |
+| Absolute Workspace Isolation | Anti-ban sandboxing / sanity checks |
 | The GitOps atomic deployments | Save states before risky actions |
 
 Brian wasn't inventing new concepts. He was translating a decade of systems thinking from 
@@ -183,4 +183,4 @@ of this wiki for transparency.
 will actually use it. But every time an autonomous agent loads a `.engram` cartridge, 
 navigates a repository, reproduces a bug, and commits a verified fix without human 
 intervention... the industry is busy building a bigger brain, and A.I.M. built the 
-leash."* — **Brian Vasquez**
+leash."* — **Brian Vasquez**Brian Vasquez**
