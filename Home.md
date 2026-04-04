@@ -123,9 +123,10 @@ Package 10,000 pages of documentation into a single `.engram` cartridge. When an
 
 A.I.M. forces atomic, traceable deployments:
 
-- **`aim bug "desc"`** — Creates a structured GitHub Issue with crash logs attached.
-- **`aim fix <id>`** — Checks out a clean isolated branch (`fix/issue-x`) for TDD.
+- **`aim bug "desc"`** — Creates a structured GitHub Issue with Commander's Intent and crash logs.
+- **`aim fix <id>`** — Spawns an isolated Git Worktree (`workspace/issue-x`) for concurrency and TDD.
 - **`aim push "msg"`** — Parses Conventional Commits, calculates SemVer bumps, auto-generates `CHANGELOG.md`.
+- **`aim promote`** — Merges the isolated feature into `main` and automatically deletes the Worktree.
 
 AI agents are forbidden from raw `git commit` or `git push`. Every change is tied to an issue. Every regression is instantly revertible.
 
@@ -145,16 +146,20 @@ The built-in MCP Server exposes the Engram DB to any connected IDE — **Cursor*
 ## 🛠️ The Command Suite
 
 - `aim init` — Setup wizard. Clean Sweep & Cognitive Guardrails.
-- `aim tui` — The Cockpit. Configure multi-provider LLM routing.
-- `aim search` — Sub-millisecond Hybrid semantic/lexical search.
-- `aim jack-in` — Install a `.engram` knowledge cartridge.
-- `aim memory` — Run the distillation pipeline.
-- `aim commit` — Apply the latest memory proposal.
-- `aim status` — View project momentum and current state.
-- `aim health` — Zero-token diagnostic check of the brain pipeline.
-- `aim delegate` — Spin up parallel sub-agents to analyze massive files safely.
-- `aim crash` — Interactive Crash Recovery Protocol to salvage an interrupted session.
-- `aim reincarnate` — Automatically spawn a new agent and hand off context before memory fills. (See the **[[Reincarnation Map]]** for the technical sequence).
+- `aim tui` — The Cockpit. Configure multi-provider LLM routing & Swarm integration.
+- `aim bug` — Creates a structured GitHub Issue with explicit Action Items.
+- `aim fix` — Spawns an isolated Git Worktree (`workspace/issue-<id>`) for concurrency.
+- `aim push` — Deploys changes atomically with Semantic Versioning.
+- `aim promote` — Merges code to main and dissolves the temporary Worktree.
+- `aim search` — Sub-millisecond Hybrid semantic/lexical search across project history.
+- `aim bake` — Compiles a directory of markdown files into an `.engram` cartridge.
+- `aim export` — Seeds a local `.engram` cartridge to the P2P Sovereign Swarm.
+- `aim jack-in` — Downloads and securely ingests an `.engram` magnet link.
+- `aim ingest` — Pulls human edits from your Obsidian Vault back into the AI's Brain.
+- `aim memory` — Run the memory distillation pipeline.
+- `aim commit` — Apply the latest memory proposal to the active architecture.
+- `aim reincarnate` — Triggers the automated Context Handoff protocol for bloated agents.
+- `aim crash` — Interactive Crash Recovery Protocol to salvage an interrupted V8 heap.
 - `aim update` — Safe one-command update without losing local memory.
 
 ---
