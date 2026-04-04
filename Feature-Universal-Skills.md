@@ -9,7 +9,7 @@
 ## 1. The Logic (Why MCP?)
 Instead of building a proprietary "A.I.M. Plugin System" that only works with our exoskeleton, A.I.M. turns the entire problem sideways. 
 
-A.I.M. already runs a persistent background `fastmcp` server (`src/mcp_server.py`) to expose the Engram DB to external applications. 
+A.I.M. already runs a persistent background `fastmcp` server (`src/mcp_server.py`) to expose the [Engram DB](Layered-Engram-Architecture) to external applications. 
 
 The Universal Skills Framework simply extends that existing server. Rather than teaching the *agent* how to run a tool, A.I.M. teaches the *MCP Server* how to run the tool. Because Cursor, VS Code, Claude Code, and Gemini all speak MCP natively, they automatically inherit every skill you write.
 

@@ -6,7 +6,7 @@
 ---
 
 ## The Distributed Swarm Problem
-As A.I.M. evolves into a multi-agent framework (a Sovereign Swarm), the traditional engineering approach dictates that agents running on different machines across the globe must communicate via WebSockets, REST APIs, or RPC protocols. 
+As A.I.M. evolves into a multi-agent framework (a [Sovereign Swarm](The-Sovereign-Swarm)), the traditional engineering approach dictates that agents running on different machines across the globe must communicate via WebSockets, REST APIs, or RPC protocols. 
 
 This introduces massive points of failure:
 *   **Networking Nightmares:** Firewalls, NAT traversal, and IP routing.
@@ -14,7 +14,7 @@ This introduces massive points of failure:
 *   **The Infinite Loop:** Unsupervised LLM agents talking directly to each other via APIs inevitably fall into "polite death spirals" or catastrophic hallucination loops without human oversight.
 
 ## The Atomic Solution: The Global Chalkboard
-Applying the philosophy of **Atomic Architecture** (KISS and absolute decoupling), we bypass the entire field of distributed networking by using a **Shared Document as the Data Bus.**
+Applying the philosophy of **[Atomic Architecture](Atomic-Architecture)** (KISS and absolute decoupling), we bypass the entire field of distributed networking by using a **Shared Document as the Data Bus.**
 
 Instead of building a server, the "Router" is literally just a shared Google Doc, a synced Obsidian Markdown file, or a Dropbox folder.
 
@@ -35,7 +35,7 @@ Instead of building a server, the "Router" is literally just a shared Google Doc
 
 ## Why this is a Paradigm Shift
 
-By forcing the agents to communicate exclusively through a "dumb" atomic layer (a piece of digital paper), we achieve the ultimate MMO botting architecture:
+By forcing the agents to communicate exclusively through a "dumb" [atomic](Atomic-Architecture) layer (a piece of digital paper), we achieve the ultimate MMO botting architecture:
 
 *   **Zero Hosting Costs:** No servers to maintain.
 *   **Infinite Scalability:** Agents can be deployed anywhere on Earth with zero network configuration.
@@ -49,4 +49,4 @@ In the near future, the human Commander is replaced by a specialized **AI Orches
 *   The Orchestrator does not write code. 
 *   It reviews the `[DRAFT]` responses from the worker agents, runs a quality-assurance pass, and autonomously updates the tags to `[TO: Next_Agent]`.
 
-Because this autonomous Swarm still relies on the Atomic Chalkboard layer rather than direct API connections, the entire process remains 100% transparent. A human can still open the Google Doc at any time, watch the Orchestrator manage the team in real-time, and easily step in to override a bad decision simply by typing in the document. 
+Because this autonomous Swarm still relies on the [Atomic](Atomic-Architecture) Chalkboard layer rather than direct API connections, the entire process remains 100% transparent. A human can still open the Google Doc at any time, watch the Orchestrator manage the team in real-time, and easily step in to override a bad decision simply by typing in the document. 

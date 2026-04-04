@@ -1,6 +1,6 @@
 # A.I.M. TUI Architecture Map
 
-The **Sovereign Cockpit (TUI)** is the central control plane for the A.I.M. OS. It allows the operator to configure the cognitive routing, behavioral guardrails, and memory retention policies without manually editing JSON files.
+The **Sovereign Cockpit (TUI)** is the central control plane for the A.I.M. OS. It allows the operator to configure the [cognitive routing](Feature-Cognitive-Routing), behavioral guardrails, and memory retention policies without manually editing JSON files.
 
 The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical mapping of every feature to its associated configuration file and system logic.
 
@@ -38,7 +38,7 @@ The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical
 - **Associated Files:** `GEMINI.md`, `core/OPERATOR.md`, `core/OPERATOR_PROFILE.md`.
 
 ## 7. Update Obsidian Vault Path
-- **Logic:** Sets the absolute path to a local Obsidian Markdown vault for the Decoupled Brain bridge.
+- **Logic:** Sets the absolute path to a local Obsidian Markdown vault for [the Decoupled Brain](The-Decoupled-Brain) bridge.
 - **Execution:** Writes the path to `["settings"]["obsidian_vault_path"]` in `core/CONFIG.json`. 
 
 ## 8. Configure Cognitive Architecture

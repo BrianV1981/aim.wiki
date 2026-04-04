@@ -41,7 +41,7 @@ A.I.M. treats "What happened" and "What we learned" as two different systems.
 The 5-Tier pipeline described above is strictly for updating `core/MEMORY.md`. It uses an **ARC-only model** (Add/Remove/Contradict) to save tokens. Only the final commit operation performs a full rewrite of the memory file.
 
 ### 4.2 Eternal Recall (Event-Driven Archiver)
-The reincarnation handoff pulse generator (`src/handoff_pulse_generator.py`) triggers upon completion of a session to mechanically preserve the full record of every session.
+The [reincarnation](Reincarnation-Map) handoff pulse generator (`src/handoff_pulse_generator.py`) triggers upon completion of a session to mechanically preserve the full record of every session.
 *   **Searchable DB:** Cleaned Markdown sessions are indexed in `archive/history.db` and searchable via `aim search-sessions`.
 
 ---

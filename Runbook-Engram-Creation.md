@@ -1,6 +1,6 @@
 # Runbook: How to Forge an `.engram` Cartridge
 
-*The DataJack Protocol allows you to share pre-vectorized, mathematical semantic memory with other A.I.M. agents without wasting API tokens or GPU cycles. This runbook walks you through the exact process of creating (baking) a new `.engram` file.*
+*[The DataJack Protocol](The-DataJack-Protocol) allows you to share pre-vectorized, mathematical semantic memory with other A.I.M. agents without wasting API tokens or GPU cycles. This runbook walks you through the exact process of creating (baking) a new `.engram` file.*
 
 ---
 
@@ -14,7 +14,7 @@ Before you can forge a cartridge, you need raw text data.
    mkdir -p synapse/my-new-plugin
    ```
 
-2. Download your target documentation. The DataJack Foundry automatically parses the following file types:
+2. Download your target documentation. The [DataJack Foundry](The-DataJack-Protocol) automatically parses the following file types:
    *   `.md` / `.markdown` (Standard Docs)
    *   `.txt` (Raw Text / Standard Python Docs)
    *   `.rst` (reStructuredText / Sphinx Docs)
@@ -62,7 +62,7 @@ Because `.engram` files are heavy SQLite binaries (ranging from 500KB to 30MB), 
 To share them:
 1. **GitHub Releases:** If you maintain a public repository, upload the `.engram` file as an Asset to a GitHub Release.
 2. **Direct Transfer:** You can literally email the file, drop it in Slack/Discord, or put it on a USB drive. 
-3. **The DataJack Torrent Swarm (Phase 38):** You can use `aim jack-in "magnet:?xt=..."` to seed and download cartridges peer-to-peer or use `aim export` to seed your own local cartridges. 
+3. **The [DataJack](The-DataJack-Protocol) Torrent Swarm (Phase 38):** You can use `aim jack-in "magnet:?xt=..."` to seed and download cartridges peer-to-peer or use `aim export` to seed your own local cartridges. 
 
 ---
 *If you are looking for the automated "Self-Farming" engram protocol (where A.I.M. automatically scrapes GitHub issues and generates its own engrams), please refer to `docs/CARTRIDGE_FARMING_ECOSYSTEM.md`.*

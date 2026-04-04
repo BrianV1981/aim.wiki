@@ -102,7 +102,7 @@ You are now back in your root directory, your feature is live, and your reposito
 Now that you know how to build code safely, you might notice your AI agent starting to "forget" things after 50+ turns of chatting. 
 
 When that happens, you need to teleport its brain into a fresh body.
-**Read:** [[Context Management (Reincarnation)|User-Guide#2-context-management-reincarnation]]
+**Read:** [[Context Management ([Reincarnation](Reincarnation-Map))|User-Guide#2-context-management-[reincarnation](Reincarnation-Map)]]
 
 If you want to download expert knowledge from the community into your AI's brain instantly:
-**Read:** [[The Sovereign Swarm & DataJack|User-Guide#3-knowledge-sharing-the-sovereign-swarm--datajack]]
+**Read:** [[[The Sovereign Swarm](The-Sovereign-Swarm) & [DataJack](The-DataJack-Protocol)|User-Guide#3-knowledge-sharing-the-sovereign-swarm--[datajack](The-DataJack-Protocol)]]

@@ -18,7 +18,7 @@ Instead of sending an HTTP request to an API, external scripts use `tmux send-ke
 
 To the AI agent, it looks and feels exactly as if a human is sitting at the server rack physically typing on the keyboard. This "Zero-API" approach unlocks massive automation capabilities:
 *   **Automated Assembly Lines:** Scripts can automatically type 60-turn architectural blueprints into the terminal while the human sleeps.
-*   **The Reincarnation Protocol:** The agent can autonomously spawn a new `tmux` window, type its own startup commands, and assassinate its old window to purge context bloat.
+*   **The [Reincarnation](Reincarnation-Map) Protocol:** The agent can autonomously spawn a new `tmux` window, type its own startup commands, and assassinate its old window to purge context bloat.
 
 ---
 
@@ -51,4 +51,4 @@ The required solution if you intend to build a public SaaS product where *other 
 ---
 
 ## 5. The End State
-By combining the **Phantom Keyboard** (`tmux`) with **E2E Mesh Networking** (Tailscale/Signal) and **Automated Pipelines** (Vibe Coding Macros), A.I.M. transcends being a local coding assistant. It becomes a secure, distributed, and highly automated software factory.
+By combining the **Phantom Keyboard** (`tmux`) with **E2E Mesh Networking** (Tailscale/Signal) and **Automated Pipelines** ([Vibe Coding](Benchmark-Vibe-Coding) Macros), A.I.M. transcends being a local coding assistant. It becomes a secure, distributed, and highly automated software factory.

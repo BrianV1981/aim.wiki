@@ -49,7 +49,7 @@ This is the golden zone. During this window, the agent has enough context to und
 7. Run `aim reincarnate` to distill the state into a Gameplan and exit the session.
 
 ### Phase B: The Execution Agent (The Fresh Mind)
-1. The Reincarnation protocol spins up a brand new A.I.M. agent in a fresh terminal.
+1. The [Reincarnation](Reincarnation-Map) protocol spins up a brand new A.I.M. agent in a fresh terminal.
 2. Because of the continuity pipeline, this new agent will wake up and instantly read the `REINCARNATION_GAMEPLAN.md`.
 3. **The Advantage:** If you handed off at 30% capacity, the dying agent's Gameplan is tight, logical, and highly prescriptive. The new agent ingests it perfectly, weighs the tactical instructions flawlessly, and executes the code with Senior-level precision.
 4. If you had waited until 1,000,000 tokens to handoff, the continuity documents would be massive, rambling, and impossible for the new agent to parse methodically.
@@ -57,4 +57,4 @@ This is the golden zone. During this window, the agent has enough context to und
 ### The Golden Rule
 **Always spin up a new agent BEFORE compression is necessary.**
 
-Treat your terminal sessions like sprint cycles, not marathons. Use `aim reincarnate`, kill the bloated process, and let a fresh agent carry the baton. This is the only way to maintain epistemic certainty and prevent hallucinations.
+Treat your terminal sessions like sprint cycles, not marathons. Use `aim reincarnate`, kill the bloated process, and let a fresh agent carry the baton. This is the only way to maintain [epistemic certainty](Benchmark-Epistemic-Certainty) and prevent hallucinations.

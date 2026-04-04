@@ -12,13 +12,13 @@
 
 ---
 
-> ⚠️ **ALPHA STATUS & THE VIBE CODING ORIGIN**
+> ⚠️ **ALPHA STATUS & THE [VIBE CODING](Benchmark-Vibe-Coding) ORIGIN**
 >
 > A.I.M. wasn't built by a machine learning researcher in Silicon Valley. It was built by a gamer who spent years writing macros and automation bots for MMOs — Asheron's Call, Star Wars Galaxies, SWTOR, and anything else with repetitive clicking or a second account that needed a buff bot.
 >
 > When you automate an MMO character, you learn quickly that you can't rely on "magic." You need rigid state machines, clearly defined scopes, memory limits, and watchdog timers to reset the bot when it inevitably wanders off path. A.I.M. applies this exact philosophy to LLMs. Instead of trying to build a smarter brain, A.I.M. provides the leash.
 >
-> **This project is radically transparent.** It is an Alpha Proof-of-Concept built entirely via "vibe coding" — using the very exoskeleton it provides. The commit history shows the TUI iterations, the bug storms, the live patches against real API outputs. There is no VC-funded black box here. The plumbing is being battle-tested in public, and the architecture proves that a structured AI workflow can turn a non-coder into a systems architect.
+> **This project is radically transparent.** It is an Alpha Proof-of-Concept built entirely via "[vibe coding](Benchmark-Vibe-Coding)" — using the very exoskeleton it provides. The commit history shows the TUI iterations, the bug storms, the live patches against real API outputs. There is no VC-funded black box here. The plumbing is being battle-tested in public, and the architecture proves that a structured AI workflow can turn a non-coder into a systems architect.
 
 📖 **Full Documentation:** [Read the Official GitHub Wiki](https://github.com/BrianV1981/aim/wiki)
 🚀 **Getting Started:** [Read the Step-by-Step User Guide](https://github.com/BrianV1981/aim/wiki/User-Guide)
@@ -76,7 +76,7 @@ Memory is refined through a 4-Tier self-cleaning hierarchy:
 
 ### 3. The Subconscious (Modular Hybrid RAG)
 
-The permanent memory lives in the **Engram DB** — a local SQLite database with two key properties:
+The permanent memory lives in the **[Engram DB](Layered-Engram-Architecture)** — a local SQLite database with two key properties:
 
 **Hyper-Modular Infrastructure:** The Engram system is not locked to any specific embedding model. It defaults to free local `nomic-embed-text` for zero-cost offline usage, but the architecture is designed to be instantly swappable. You can wire in cutting-edge multimodal models like `gemini-embedding-2-preview` (supporting text, image, video, audio, and PDF) and rebuild your cartridges. The system is a fluid data stream, not a stone tablet.
 
@@ -121,7 +121,7 @@ Package 10,000 pages of documentation into a single `.engram` cartridge. When an
 
 ### 🐙 The GitOps Bridge
 
-A.I.M. forces atomic, traceable deployments:
+A.I.M. forces [atomic](Atomic-Architecture), traceable deployments:
 
 - **`aim bug "desc"`** — Creates a structured GitHub Issue with Commander's Intent and crash logs.
 - **`aim fix <id>`** — Spawns an isolated Git Worktree (`workspace/issue-x`) for concurrency and TDD.
@@ -139,7 +139,7 @@ A massive danger with modern, highly capable LLMs is their tendency to "auto-exe
 
 ### 🌐 Universal IDE Support (MCP)
 
-The built-in MCP Server exposes the Engram DB to any connected IDE — **Cursor**, **VS Code**, or **Claude Desktop** — without any platform-specific adapter code.
+The built-in MCP Server exposes the [Engram DB](Layered-Engram-Architecture) to any connected IDE — **Cursor**, **VS Code**, or **Claude Desktop** — without any platform-specific adapter code.
 
 ---
 
@@ -154,7 +154,7 @@ The built-in MCP Server exposes the Engram DB to any connected IDE — **Cursor*
 - `aim merge-batch` — Sequentially pulls and merges multiple remote GitOps branches.
 - `aim search` — Sub-millisecond Hybrid semantic/lexical search across project history.
 - `aim bake` — Compiles a directory of markdown files into an `.engram` cartridge.
-- `aim export` — Seeds a local `.engram` cartridge to the P2P Sovereign Swarm.
+- `aim export` — Seeds a local `.engram` cartridge to the P2P [Sovereign Swarm](The-Sovereign-Swarm).
 - `aim jack-in` — Downloads and securely ingests an `.engram` magnet link.
 - `aim ingest` — Pulls human edits from your Obsidian Vault back into the AI's Brain.
 - `aim memory` — Run the memory distillation pipeline.

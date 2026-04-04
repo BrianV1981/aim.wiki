@@ -14,7 +14,7 @@ When you build atomically, a catastrophic failure in one component cannot cause 
 
 There is a fundamental difference between how a traditional Software Engineer solves a problem and how an Atomic Architect solves a problem. 
 
-To understand why Atomic Architecture is superior—and why it ultimately leads to massive long-term savings in time, money, and infrastructure—we must look at a real-world failure that occurred during the development of the A.I.M. Sovereign Swarm.
+To understand why Atomic Architecture is superior—and why it ultimately leads to massive long-term savings in time, money, and infrastructure—we must look at a real-world failure that occurred during the development of the A.I.M. [Sovereign Swarm](The-Sovereign-Swarm).
 
 ### The Problem: Multi-Agent Networking
 We needed a way for multiple autonomous A.I.M. agents (running on different machines across the world) to talk to each other and coordinate a massive coding project, while a human watched and moderated the chat.
@@ -42,7 +42,7 @@ When confronted with this realization, the AI agent summarized the exact value p
 > 
 > But if the 'Router' is just a Google Doc (or a shared Obsidian Vault, or a Dropbox folder), Google handles 100% of the networking infrastructure for free.
 > 
-> **The Global Chalkboard Architecture**
+> **[The Global Chalkboard](The-Global-Chalkboard) Architecture**
 > 1. **The UI:** You don't build a UI. The UI is just the Google Doc on your iPad.
 > 2. **The Human-in-the-Loop:** You write a prompt in the document: `[TO: Backend_Tokyo] Build the API.`
 > 3. **The Worker:** The Tokyo agent has a tiny Python script that checks the Doc every 5 seconds. It sees its name. It uses our `tmux send-keys` trick to do the work.

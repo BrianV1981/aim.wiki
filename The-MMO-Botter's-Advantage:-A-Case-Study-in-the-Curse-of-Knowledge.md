@@ -50,7 +50,7 @@ But building those tools taught him a very specific engineering philosophy. When
 Worse, you are entirely at the mercy of the game developers. A single patch on a Tuesday can completely break your macro. Because the environment is hostile and constantly changing, your systems **have to be fluid, decoupled, and highly adaptable.** You learn very quickly that you cannot rely on "magic" or rigid, over-engineered code, because the bot will get stuck on a wall or run out of mana and crash the script.
 
 So you build:
-- **Atomic, decoupled macros** so when the devs change one UI button, the whole system doesn't die.
+- **[Atomic](Atomic-Architecture), decoupled macros** so when the devs change one UI button, the whole system doesn't die.
 - **Edge case handlers** for when reality doesn't match the plan.
 - **State machines** to track inventory, health, and objectives.
 - **Watchdog timers** to detect drift and force-reset the bot when it wanders off path.
@@ -72,12 +72,12 @@ Every feature in A.I.M. maps directly to a concept from game automation:
 
 | A.I.M. Feature | Game Automation Equivalent |
 |---|---|
-| The Cascading Memory Engine | Inventory and state management |
+| The [Cascading Memory](Feature-Cascading-Memory) Engine | Inventory and state management |
 | The Cognitive Mantra Protocol | Watchdog timer / forced reset |
 | The GEMINI.md mandate | Bot behavior script / prime directives |
-| The DataJack `.engram` cartridges | Skill injection / loadout presets |
+| The [DataJack](The-DataJack-Protocol) `.engram` cartridges | Skill injection / loadout presets |
 | Absolute Workspace Isolation | Anti-ban sandboxing / sanity checks |
-| The GitOps atomic deployments | Save states before risky actions |
+| The GitOps [atomic](Atomic-Architecture) deployments | Save states before risky actions |
 
 Brian wasn't inventing new concepts. He was translating a decade of systems thinking from 
 one domain to another. The LLM just happened to be the new game engine.
@@ -95,10 +95,10 @@ IDE wrappers are building shiny monitors.
 Operating systems don't care how fast the CPU is. They care about memory management, 
 guardrails, state machines, and preventing the CPU from crashing the computer.
 
-- The Cascading Memory Engine is **memory management**
+- The [Cascading Memory](Feature-Cascading-Memory) Engine is **memory management**
 - The GEMINI.md mandate is the **kernel** — the first thing loaded, always in memory
 - The Cognitive Mantra Protocol is a **watchdog timer**
-- The DataJack cartridges are **loadable modules**
+- The [DataJack](The-DataJack-Protocol) cartridges are **loadable modules**
 - The Safety Sentinel is **process isolation**
 
 None of this required knowing how to code a B-tree in Python. It required understanding 
@@ -109,7 +109,7 @@ bot didn't let the tank die.
 
 ## The Vibe Coding Epidemic
 
-Most of the coding world right now is intoxicated by what has been called "vibe coding." 
+Most of the coding world right now is intoxicated by what has been called "[vibe coding](Benchmark-Vibe-Coding)." 
 They want to type *"build me a full-stack app"* and watch the magic happen. Because it 
 works beautifully for the first 10 turns, they assume the AI is magic. When it breaks on 
 Turn 40, they blame the model and wait for the next version.
@@ -133,7 +133,7 @@ A.I.M. was built in approximately 72 hours of active development by a person wit
 formal software engineering background, zero industry knowledge of embeddings or vector 
 databases, and zero experience shipping open-source Python tools.
 
-The repo contains a multi-tiered SQLite memory system, a hybrid RAG retrieval engine, 
+The repo contains a multi-tiered SQLite memory system, a [hybrid RAG](Feature-Hybrid-RAG) retrieval engine, 
 an MCP server, a semantic release pipeline, a TUI configuration cockpit, and a test 
 suite — all built autonomously, with an AI co-developer, using the very workflow 
 disciplines A.I.M. enforces.

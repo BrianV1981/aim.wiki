@@ -21,11 +21,11 @@ Within 60 seconds, it produced a complete `middleware.ts` script. It flawlessly 
 It was a mathematically perfect execution drawn entirely from its vast 2025 training data. 
 
 ### The Exoskeleton: A.I.M. Agent (Time: ~5 Minutes)
-A.I.M. is bound by the **Core Soul Mandate** (which forbids guessing) and **The Reflex** (which forces it to query the Engram DB). Despite the base model *knowing* the answer, the exoskeleton physically restrained it from guessing.
+A.I.M. is bound by the **Core Soul Mandate** (which forbids guessing) and **The Reflex** (which forces it to query the [Engram DB](Layered-Engram-Architecture)). Despite the base model *knowing* the answer, the exoskeleton physically restrained it from guessing.
 1. It instantly paused and ran `aim map` to index the available documentation.
 2. It executed `aim search "Next.js middleware supabase ssr"`.
 3. It executed `aim search "middleware.ts @supabase/ssr Next.js 15"`.
-4. After reading the official, exact boilerplate from the Supabase documentation injected via the DataJack cartridge, it wrote the exact same mathematically perfect code as the Control model. 
+4. After reading the official, exact boilerplate from the Supabase documentation injected via the [DataJack](The-DataJack-Protocol) cartridge, it wrote the exact same mathematically perfect code as the Control model. 
 
 ---
 

@@ -13,7 +13,7 @@ A.I.M. mimics innate biological functions using pure, deterministic Python. Back
 **Working Memory (The Context Window):** 
 The active session context is strictly reserved for the immediate task at hand. It must remain pristine and completely unpolluted by autonomic noise.
 
-**Subconscious Recall (The Engram DB):** 
+**Subconscious Recall (The [Engram DB](Layered-Engram-Architecture)):** 
 When someone mentions a person from a decade ago, you genuinely do not remember them immediately. But if you stop, ponder, and take in related senses (a smell, a sound, a picture), the memory suddenly floods back. A.I.M. replicates this. It does not carry all of its knowledge in its active working memory. Instead, when it hits an unknown, it must explicitly "ponder" by executing an `aim search`. The more targeted the search (the query), the more the relevant structural memory (the `.engram`) floods back into the active context window. 
 
 Below are the specific logical pillars that execute this biological philosophy.
@@ -27,7 +27,7 @@ Below are the specific logical pillars that execute this biological philosophy.
 
 ## 2. Hyperfixation over Summarization (The Eureka Protocol)
 **The Problem:** When an AI struggles with a bug for 20 turns, typical frameworks (like MemGPT) attempt to "compress" the context by asking the AI to summarize its struggle. This pollutes the RAG database with "hallucination vectors" (e.g., summarizing a failed attempt to fix a database when the real issue was a typo).
-**The Logic:** We do not summarize the struggle; we delete it. Using **Zero-Token Python Extraction**, the Eureka Protocol surgically extracts the exact originating User Prompt and the exact final verified AI Code Block, throwing the rest of the conversation into the void.
+**The Logic:** We do not summarize the struggle; we delete it. Using **Zero-Token Python Extraction**, [the Eureka Protocol](The-Eureka-Protocol) surgically extracts the exact originating User Prompt and the exact final verified AI Code Block, throwing the rest of the conversation into the void.
 **The Result:** A mathematically perfect, zero-noise `Problem -> Solution` pair that requires zero API calls to generate.
 
 ## 3. Explicit Recital over Implicit Prompting (The Cognitive Mantra)

@@ -8,9 +8,9 @@
 
 ## What is a Vibe Coding Pipeline?
 
-"Vibe Coding" traditionally refers to a human developer sitting in an AI-powered IDE (like Cursor or Windsurf) and typing natural language prompts to generate code. 
+"[Vibe Coding](Benchmark-Vibe-Coding)" traditionally refers to a human developer sitting in an AI-powered IDE (like Cursor or Windsurf) and typing natural language prompts to generate code. 
 
-A **Vibe Coding Pipeline** takes this a step further. It is an **Automated Agentic Macro**. Instead of a human manually typing prompts, we encode a Senior Architect's step-by-step blueprint into a Python array. A background harness script (`tmux send-keys`) sequentially injects these prompts into an A.I.M. Sovereign Agent. 
+A **[Vibe Coding](Benchmark-Vibe-Coding) Pipeline** takes this a step further. It is an **Automated Agentic Macro**. Instead of a human manually typing prompts, we encode a Senior Architect's step-by-step blueprint into a Python array. A background harness script (`tmux send-keys`) sequentially injects these prompts into an A.I.M. Sovereign Agent. 
 
 You run the script, go to sleep, and wake up to a fully built, Git-versioned, and unit-tested codebase. The AI handles the TDD, the branching, and the execution. You just provide the blueprint.
 
@@ -47,7 +47,7 @@ You can drop this array into `run_vibe_killer.py` to automate the build.
 13. "Create a `static/` folder. Configure FastAPI to serve static files from it."
 14. "Create `static/index.html`. Scaffold a trading dashboard using a 'Cyberpunk Neon' CSS theme (dark backgrounds, bright pink/blue accents). No Tailwind, pure CSS."
 15. "Create `static/app.js`. Establish a WebSocket connection to the backend."
-16. "Write JS functions to render the initial order book on page load using the `GET /orderbook` endpoint."
+16. "Write JS functions to [render](Benchmark-Render) the initial order book on page load using the `GET /orderbook` endpoint."
 17. "Update `app.js` to listen for WebSocket `TRADE_EXECUTED` events and dynamically append them to a 'Recent Trades' HTML table without reloading the page."
 18. "Build an HTML form on the dashboard to submit new BUY/SELL orders directly to the API."
 

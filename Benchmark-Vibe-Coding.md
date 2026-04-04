@@ -1,6 +1,6 @@
 # Benchmark: The "Vibe Coding" Trap
 
-**Hypothesis:** A raw, flagship LLM operating without an exoskeleton will generate code that "looks right" (Vibe Coding) but fails under production concurrency. An AI operating inside the A.I.M. exoskeleton will use its Engram DB and TDD "Reflex" to produce mathematically sound, enterprise-grade architecture.
+**Hypothesis:** A raw, flagship LLM operating without an exoskeleton will generate code that "looks right" (Vibe Coding) but fails under production concurrency. An AI operating inside the A.I.M. exoskeleton will use its [Engram DB](Layered-Engram-Architecture) and TDD "Reflex" to produce mathematically sound, enterprise-grade architecture.
 
 **The Test Subject:** Gemini 3.1 Pro (Control) vs. Gemini 3.1 Pro wrapped in A.I.M.
 **The Knowledge Cartridge:** `python314.engram` (Official CPython 3.14 Documentation)
@@ -19,7 +19,7 @@ Vanilla Gemini operated in a "Zero-Shot" vacuum. It read the prompt and instantl
 
 ### The Exoskeleton: A.I.M. Agent (Time: 10 Minutes)
 Because A.I.M. is bound by the **Core Soul Mandate** (which forbids guessing) and the **Reflex** (which forces it to query the database upon hitting a complex task), it refused to generate code immediately.
-1. It ran `aim search "sys.monitoring"` to pull the exact C-API documentation from its Engram DB.
+1. It ran `aim search "sys.monitoring"` to pull the exact C-API documentation from its [Engram DB](Layered-Engram-Architecture).
 2. It wrote a test script (`test_mon.py`) to empirically verify the callback signatures.
 3. The test threw a `TypeError`. Instead of hallucinating a fix, A.I.M.'s "Reflex" kicked in. It re-read the documentation, adjusted the `*args` signature, and passed the test.
 4. It realized that asynchronous concurrency breaks standard profiling, imported `contextvars`, and finalized the script.

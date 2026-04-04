@@ -30,4 +30,4 @@ aim tui  # Option 13: Configure Waterfall Pipeline
 ```
 
 ---
-*For the complete technical breakdown, see: [[Waterfall Memory Architecture]]*
+*For the complete technical breakdown, see: [[[Waterfall Memory Architecture](Waterfall-Memory-Architecture)]]*

@@ -42,11 +42,11 @@ The script takes that single Markdown string and drops it into 4 designated pipe
 4.  **Pipeline 4: Memory Distillation (The Brain)**
     *   *Action:* The script checks `CONFIG.json` for the `cognitive_mode` to determine where the "Brain" lives.
     *   *Path A (Monolithic):* If local, it instantly triggers `session_summarizer.py` to distill the Markdown into core memories and axioms.
-    *   *Path B (Decoupled/Frontline):* If offloaded, it physically drops the Markdown file into the Obsidian Vault (`AIM_Inbox/`). The script ends. The background Subconscious Node will detect the file later and process it.
+    *   *Path B (Decoupled/Frontline):* If offloaded, it physically drops the Markdown file into the Obsidian Vault (`AIM_Inbox/`). The script ends. The background [Subconscious Node](Subconscious-Node-Setup) will detect the file later and process it.
 
 ### Phase 4: Agent 2 (The Fresh Mind)
 1.  **The Wake-up:** Agent 2 wakes up in a fresh `tmux` pane.
-2.  **Epistemic Certainty:** It refuses to act until it reads:
+2.  **[Epistemic Certainty](Benchmark-Epistemic-Certainty):** It refuses to act until it reads:
     *   `GEMINI.md` (Operating Rules)
     *   `HANDOFF.md` (The "Front Door")
     *   `continuity/REINCARNATION_GAMEPLAN.md` (The "Will" of the previous agent)

@@ -9,7 +9,7 @@ The AI industry is currently obsessed with the "Needle in a Haystack" (NIAH) ben
 
 Force-feeding an LLM the entire 1,000-page Bible or a massive codebase just to find the word "Rosebud" is computationally wasteful, slow, and prone to hallucination (Context Rot). A.I.M. takes a pragmatic, engineering-first approach: A simple Python script chunks massive texts based on semantic Markdown headers, compresses them, and injects them into a highly structured `engram.db` SQLite system. 
 
-When the A.I.M. agent needs to find the "needle," it doesn't read the whole haystack. It executes a deterministic Hybrid RAG (FTS5 + Semantic Vector) database query. The database instantly returns the exact 3 paragraphs needed. **It costs zero API tokens, runs in milliseconds, and it will never fail to find the needle.** A.I.M. replaces the need for massive context windows with structured, deterministic memory retrieval.
+When the A.I.M. agent needs to find the "needle," it doesn't read the whole haystack. It executes a deterministic [Hybrid RAG](Feature-Hybrid-RAG) (FTS5 + Semantic Vector) database query. The database instantly returns the exact 3 paragraphs needed. **It costs zero API tokens, runs in milliseconds, and it will never fail to find the needle.** A.I.M. replaces the need for massive context windows with structured, deterministic memory retrieval.
 
 ---
 
@@ -20,7 +20,7 @@ When the A.I.M. agent needs to find the "needle," it doesn't read the whole hays
     *   *Why it is important:* It provides a unified, predictable interface. You don't have to remember 20 different Python scripts; you just type `aim <command>`.
 
 *   **The Sovereign Cockpit / TUI (`aim_config.py`)**
-    *   *What it is:* A rich, interactive Terminal User Interface (TUI) built with `questionary` and `rich`. It allows operators to configure LLM providers, set cognitive routing, adjust memory retention, and manage API keys without manually editing JSON files.
+    *   *What it is:* A rich, interactive Terminal User Interface (TUI) built with `questionary` and `rich`. It allows operators to configure LLM providers, set [cognitive routing](Feature-Cognitive-Routing), adjust memory retention, and manage API keys without manually editing JSON files.
     *   *Why it is important:* It transforms A.I.M. from a collection of scripts into a polished, production-ready product that any developer can easily configure.
 
 *   **The Hook Engine (`aim_router.py`)**
@@ -51,11 +51,11 @@ When the A.I.M. agent needs to find the "needle," it doesn't read the whole hays
 
 ## 3. The Engram Database & DataJack
 
-*   **Hybrid RAG Retrieval (`retriever.py` & `forensic_utils.py`)**
+*   **[Hybrid RAG](Feature-Hybrid-RAG) Retrieval (`retriever.py` & `forensic_utils.py`)**
     *   *What it is:* A local SQLite database utilizing the `sqlite-vec` extension. When the agent uses `aim search`, it queries the database using both Dense Vectors (Nomic Cosine Similarity for abstract concepts) and FTS5 (BM25 Lexical matching for exact variable names).
     *   *Why it is important:* It guarantees perfect recall. If an agent needs to know why a specific function was written 3 months ago, it finds it instantly.
 
-*   **The DataJack Foundry (`aim_bake.py` & `aim_exchange.py`)**
+*   **The [DataJack Foundry](The-DataJack-Protocol) (`aim_bake.py` & `aim_exchange.py`)**
     *   *What it is:* A mechanism for exporting specific cross-sections of the Engram database into compressed, immutable `.engram` files (Cartridges).
     *   *Why it is important:* It allows developers to infinitely share knowledge. You can bake a `django-best-practices.engram` cartridge and share it with the community. When another user "jacks in," their agent instantly inherits that exact knowledge.
 
@@ -75,12 +75,12 @@ When the A.I.M. agent needs to find the "needle," it doesn't read the whole hays
 
 *   **The Context Injector (`context_injector.py`)**
     *   *What it is:* An awakening protocol. It forcefully injects the `CURRENT_PULSE.md` and pending memory proposals into the AI's system prompt before it is allowed to speak.
-    *   *Why it is important:* It establishes Epistemic Certainty. The agent cannot hallucinate its state because the OS forces it to read the truth before it boots.
+    *   *Why it is important:* It establishes [Epistemic Certainty](Benchmark-Epistemic-Certainty). The agent cannot hallucinate its state because the OS forces it to read the truth before it boots.
 
 ## 5. Security & GitOps Deployment
 
-*   **The GitOps Bridge (`aim_push.sh` & `aim_batch_merge.py`)**
-    *   *What it is:* A strict workflow that physically prevents the agent from writing code on the `main` branch. It forces the use of `aim bug`, `aim fix <id>`, and atomic deployments via `aim push`.
+*   **The [GitOps Bridge](Feature-GitOps-Bridge) (`aim_push.sh` & `aim_batch_merge.py`)**
+    *   *What it is:* A strict workflow that physically prevents the agent from writing code on the `main` branch. It forces the use of `aim bug`, `aim fix <id>`, and [atomic](Atomic-Architecture) deployments via `aim push`.
     *   *Why it is important:* Autonomous agents will destroy codebases if left unconstrained. This ensures every change is isolated, reviewed, and cleanly merged.
 
 *   **Decoupled Sovereign Sync (`sovereign_sync.py`)**

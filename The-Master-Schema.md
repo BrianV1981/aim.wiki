@@ -8,18 +8,18 @@ This document is the definitive architectural map for the A.I.M. platform. It de
 
 ### 1.1 `GEMINI.md` (The Index & Soul)
 - **Role:** Lean Orchestrator & Cognitive Baseline.
-- **Function:** It is an explicit **Table of Contents**. Instead of holding massive walls of text, it directs the agent to query the **Engram DB** for technical policies.
+- **Function:** It is an explicit **Table of Contents**. Instead of holding massive walls of text, it directs the agent to query the **[Engram DB](Layered-Engram-Architecture)** for technical policies.
 - **Cognitive Guardrails:** It permanently encodes the Operator's chosen grammar level, execution mode (Autonomous vs Cautious), and the "Token-Saver" conciseness mandate.
 
 ### 1.2 The Initialization Overhaul (`aim init`)
 - **Function:** A dynamic, decoupled scaffolding wizard.
-- **Clean Sweep:** Allows the user to independently wipe Project Docs (Roadmap, Changelog) and/or the AI Brain (Engram DB) when repurposing the A.I.M. template for a new codebase.
+- **Clean Sweep:** Allows the user to independently wipe Project Docs (Roadmap, Changelog) and/or the AI Brain ([Engram DB](Layered-Engram-Architecture)) when repurposing the A.I.M. template for a new codebase.
 - **The TUI Updater:** If behavioral questions are skipped during installation, the Operator can hot-swap the AI's personality and rules dynamically using the `aim tui` cockpit.
 
 ---
 
 ## SECTION 2: THE ENGRAM DB (SUBCONSCIOUS)
-The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **Hybrid RAG** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide flawless recall of abstract concepts and exact variable names.
+The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **[Hybrid RAG](Feature-Hybrid-RAG)** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide flawless recall of abstract concepts and exact variable names.
 
 ### 2.1 The Pre-Born Brain
 During initialization, A.I.M. indexes this Handbook and core project directives. This provides the agent with "Day Zero" technical knowledge.
@@ -88,12 +88,12 @@ A.I.M. maintains technical continuity through a dual-mode ingestion engine withi
 ### 6.1 Foundation Sync (Active Instructions)
 - **Scope:** `GEMINI.md`, `core/MEMORY.md`, and all files in `aim.wiki/`.
 - **Logic:** These files are **Synchronized**. 
-- **The Self-Healing Trigger (JIT):** Every time a new session starts, the `context_injector.py` hook explicitly checks the file modification timestamps against the Engram DB. If it detects that a human operator manually edited `MEMORY.md` or a docs file, it instantly spins up a silent background thread to overwrite the old engrams.
+- **The Self-Healing Trigger (JIT):** Every time a new session starts, the `context_injector.py` hook explicitly checks the file modification timestamps against the [Engram DB](Layered-Engram-Architecture). If it detects that a human operator manually edited `MEMORY.md` or a docs file, it instantly spins up a silent background thread to overwrite the old engrams.
 
 ### 6.2 Foundry Ingestion (Permanent Knowledge)
 - **Scope:** Everything dropped into the `foundry/` folder.
 - **Logic:** This is an **Onramp**.
-- **Behavior:** Once a file is indexed from the Foundry, it is **Permanently Persistent** in the Engram DB. The source files on disk can be safely deleted to keep the workspace lean.
+- **Behavior:** Once a file is indexed from the Foundry, it is **Permanently Persistent** in the [Engram DB](Layered-Engram-Architecture). The source files on disk can be safely deleted to keep the workspace lean.
 
 ### 6.3 Amnesia Protection
 - **0-Byte Shield:** The bootstrap engine automatically skips empty or 0-byte files. This prevents accidental "Technical Amnesia".
@@ -107,7 +107,7 @@ A.I.M. maintains technical continuity through a dual-mode ingestion engine withi
 
 ### 7.2 Model Context Protocol (MCP) Server
 - **Role:** IDE Integration.
-- **Function:** A built-in `fastmcp` server (`src/mcp_server.py`) exposes the A.I.M. Engram DB as a standard tool for Cursor/Claude Desktop.
+- **Function:** A built-in `fastmcp` server (`src/mcp_server.py`) exposes the A.I.M. [Engram DB](Layered-Engram-Architecture) as a standard tool for Cursor/Claude Desktop.
 
 ### 7.3 Sovereign Sync (Git Synchronization)
 - **Role:** Binary Conflict Resolution.

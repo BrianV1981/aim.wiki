@@ -32,7 +32,7 @@ aim bake synapse/react-docs react19.engram
 ```
 *Behind the scenes:* A.I.M. parses the markdown, generates high-dimensional vectors (Nomic math) locally, exports them to JSONL chunks, calculates a strict SHA-256 payload checksum, and zips them into the `.engram` cartridge.
 
-You can then seed this cartridge directly to the Sovereign Swarm P2P network:
+You can then seed this cartridge directly to [the Sovereign Swarm](The-Sovereign-Swarm) P2P network:
 ```bash
 aim export react19.engram
 ```
@@ -45,7 +45,7 @@ aim jack-in "magnet:?xt=urn:btih:..."
 
 *Behind the scenes:* 
 1. A.I.M. downloads the payload into the airgapped `archive/quarantine/` folder.
-2. The **Quarantine Daemon** unzips the cartridge, validates the SHA-256 signature, and heuristically scans for prompt injections.
+2. The **[Quarantine Daemon](Feature-Quarantine-Daemon)** unzips the cartridge, validates the SHA-256 signature, and heuristically scans for prompt injections.
 3. If clean, it executes raw SQLite `INSERT` statements directly into the receiver's `engram.db`.
 4. The transfer takes seconds. Zero embedding API calls are made. 
 

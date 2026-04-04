@@ -8,18 +8,18 @@ This document is the definitive architectural map for the A.I.M. platform. It de
 
 ### 1.1 `GEMINI.md` (The Index & Soul)
 - **Role:** Lean Orchestrator & Cognitive Baseline.
-- **Function:** It is an explicit **Table of Contents**. Instead of holding massive walls of text, it directs the agent to query the **Engram DB** for technical policies.
+- **Function:** It is an explicit **Table of Contents**. Instead of holding massive walls of text, it directs the agent to query the **[Engram DB](Layered-Engram-Architecture)** for technical policies.
 - **Cognitive Guardrails:** It permanently encodes the Operator's chosen grammar level, execution mode (Autonomous vs Cautious), and the "Token-Saver" conciseness mandate.
 
 ### 1.2 The Initialization Overhaul (`aim init`)
 - **Function:** A dynamic, decoupled scaffolding wizard.
-- **Clean Sweep:** Allows the user to independently wipe Project Docs (Roadmap, Changelog) and/or the AI Brain (Engram DB).
+- **Clean Sweep:** Allows the user to independently wipe Project Docs (Roadmap, Changelog) and/or the AI Brain ([Engram DB](Layered-Engram-Architecture)).
 - **The TUI Updater:** The Operator can hot-swap the AI's personality and rules dynamically using the `aim tui` cockpit.
 
 ---
 
 ## SECTION 2: THE ENGRAM DB (SUBCONSCIOUS)
-The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **Hybrid RAG** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide recall of abstract concepts and exact variable names.
+The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db`). It uses a **[Hybrid RAG](Feature-Hybrid-RAG)** engine, blending dense Vector Embeddings (Cosine Similarity) with FTS5 Lexical matching (BM25) to provide recall of abstract concepts and exact variable names.
 
 ### 2.1 The Pre-Born Brain
 During initialization, A.I.M. indexes this Handbook and core project directives. This provides the agent with "Day Zero" technical knowledge.

@@ -1,6 +1,6 @@
 # A.I.M. User Guide & Daily Operations
 
-Welcome to the definitive guide on how to actually use the A.I.M. exoskeleton in your daily development workflow. This document provides step-by-step instructions for utilizing A.I.M.'s core features: GitOps Worktrees, Reincarnation, the Sovereign Swarm, and the Obsidian Bridge.
+Welcome to the definitive guide on how to actually use the A.I.M. exoskeleton in your daily development workflow. This document provides step-by-step instructions for utilizing A.I.M.'s core features: GitOps Worktrees, [Reincarnation](Reincarnation-Map), [the Sovereign Swarm](The-Sovereign-Swarm), and the [Obsidian Bridge](Obsidian-Bridge-Architecture).
 
 ---
 
@@ -53,7 +53,7 @@ This merges the branch into `main` and **instantly deletes the `workspace/issue-
 When your AI agent has been coding for 50+ turns, its context window will become bloated and it will start to hallucinate or forget its core mandates. You must Reincarnate it.
 
 ### Step 1: Trigger Reincarnation
-From your active terminal session, tell your agent to trigger reincarnation, or run the command manually:
+From your active terminal session, tell your agent to trigger [reincarnation](Reincarnation-Map), or run the command manually:
 ```bash
 aim reincarnate "Your Commander's Intent for the next agent goes here."
 ```
@@ -95,7 +95,7 @@ To absorb an engram from the Swarm, use the `jack-in` command with the magnet li
 ```bash
 aim jack-in "magnet:?xt=urn:btih:..."
 ```
-**The Quarantine Daemon:** The payload is downloaded to an airgapped `archive/quarantine/` directory. A background watchdog will unzip it, verify the SHA-256 cryptographic signature, and scan the raw JSON for adversarial prompt injections. If the cartridge is clean, it is securely merged into your local SQLite `engram.db`.
+**The [Quarantine Daemon](Feature-Quarantine-Daemon):** The payload is downloaded to an airgapped `archive/quarantine/` directory. A background watchdog will unzip it, verify the SHA-256 cryptographic signature, and scan the raw JSON for adversarial prompt injections. If the cartridge is clean, it is securely merged into your local SQLite `engram.db`.
 
 ---
 
@@ -108,12 +108,12 @@ If you manually edit a file inside your Obsidian Vault (for example, updating `d
 ```bash
 aim ingest
 ```
-This pulls the newer files from the vault and instantly re-indexes the Engram DB so the AI immediately knows about your changes.
+This pulls the newer files from the vault and instantly re-indexes the [Engram DB](Layered-Engram-Architecture) so the AI immediately knows about your changes.
 
 ---
 
 ## 5. System Maintenance
 
-*   **`aim tui`**: Open the configuration cockpit to swap LLM providers, change context routing, and toggle the Sovereign Swarm.
+*   **`aim tui`**: Open the configuration cockpit to swap LLM providers, change context routing, and toggle [the Sovereign Swarm](The-Sovereign-Swarm).
 *   **`aim update`**: Safely pull the latest A.I.M. OS updates from GitHub without wiping your local memory database.
 *   **`aim status`**: View the current `CURRENT_PULSE.md` to see exactly what the active agent is currently trying to achieve.

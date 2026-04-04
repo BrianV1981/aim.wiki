@@ -2,7 +2,7 @@
 
 **The Problem:** Pure Semantic Vector Search (Cosine Similarity) is brilliant at finding "vibes" and abstract concepts. However, it is notoriously terrible at finding exact variable names, specific error codes, or unique hex strings. If your AI agent needs to find the exact file where `init_workspace_guardrail` is defined, a pure vector search might fail to retrieve it.
 
-**The Solution:** The A.I.M. Engram DB implements a true **Hybrid RAG** engine, fusing deep semantic understanding with instant, exact-match keyword indexing directly at the SQLite level.
+**The Solution:** The A.I.M. [Engram DB](Layered-Engram-Architecture) implements a true **Hybrid RAG** engine, fusing deep semantic understanding with instant, exact-match keyword indexing directly at the SQLite level.
 
 ---
 

@@ -24,4 +24,4 @@ To solve this, the Continuity Pipeline is shifting to enforce a **Reincarnation 
    
 The incoming agent only refers to the full `LAST_SESSION_FLIGHT_RECORDER.md` if the Gameplan explicitly requires historical extraction.
 
-This architectural shift guarantees that a fresh agent wakes up not just with epistemic certainty of the state, but with laser-focused, immediate velocity.
+This architectural shift guarantees that a fresh agent wakes up not just with [epistemic certainty](Benchmark-Epistemic-Certainty) of the state, but with laser-focused, immediate velocity.

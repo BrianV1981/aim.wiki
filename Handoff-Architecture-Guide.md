@@ -6,7 +6,7 @@ A.I.M. solves the **Amnesia Problem** by ensuring that no technical progress is 
 
 ## 1. Layer 1: Executive Hand-off (MANDATORY)
 
-When an agent reaches the 30% context threshold, it initiates the **Reincarnation Protocol**. This is a surgical state-transfer designed to give the next agent laser-focused velocity without polluting its context with historical noise.
+When an agent reaches the 30% context threshold, it initiates the **[Reincarnation](Reincarnation-Map) Protocol**. This is a surgical state-transfer designed to give the next agent laser-focused velocity without polluting its context with historical noise.
 
 ### 1.1 The Reincarnation Gameplan
 Before shutting down, the dying agent is prompted to write a **REINCARNATION_GAMEPLAN.md**.
@@ -45,4 +45,4 @@ When the new agent boots, it is governed by a strict **Continuity Protocol** def
 3.  **Read `continuity/CURRENT_PULSE.md`**: Locate the current technical edge.
 4.  **Read `continuity/ISSUE_TRACKER.md`**: Synchronize with the active task ledger.
 
-This sequence ensures that the fresh agent achieves **Epistemic Certainty** before taking its first action.
+This sequence ensures that the fresh agent achieves **[Epistemic Certainty](Benchmark-Epistemic-Certainty)** before taking its first action.

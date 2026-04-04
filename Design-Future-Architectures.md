@@ -15,7 +15,7 @@ A.I.M. is shifting towards a **"Prime Architect vs. Ephemeral Contractor"** mode
 
 ### 1.2 The Problem: Memory Contamination
 Currently, subagents generate their own massive JSON transcripts in the temporary CLI folder. If these transcripts are mirrored to `archive/raw/`, they are picked up by the Librarian (`tier1_hourly_summarizer.py`). 
-This means a subagent's frantic, trial-and-error terminal thrashing gets permanently baked into the Daily Log, polluting the Prime Architect's memory and bloating the Engram DB.
+This means a subagent's frantic, trial-and-error terminal thrashing gets permanently baked into the Daily Log, polluting the Prime Architect's memory and bloating the [Engram DB](Layered-Engram-Architecture).
 
 ### 1.3 Rejected Solutions
 #### ✖ Multiple Databases (The Archipelago Model)
@@ -27,7 +27,7 @@ This means a subagent's frantic, trial-and-error terminal thrashing gets permane
 *Why we rejected it:* Leaves "ghost" fragments if the cleanup script fails. Requires constant SQL filtering to prevent cross-contamination hallucinations.
 
 ### 1.4 The Chosen Solution: The Panopticon Archive + The Tier 1 Bouncer
-We must balance the need for absolute historical truth against the need for a lean, unpolluted Engram DB. We achieve this by separating the *Storage* layer from the *Refinement* layer.
+We must balance the need for absolute historical truth against the need for a lean, unpolluted [Engram DB](Layered-Engram-Architecture). We achieve this by separating the *Storage* layer from the *Refinement* layer.
 
 1. **The Panopticon Archive (`archive/raw/`):** 
    - `session_porter.py` mirrors **100%** of all active sessions (Prime Architect AND all Subagents) into the raw archive. 
