@@ -14,8 +14,8 @@ If an agent wants to change code, it must follow the 3-step DevOps lifecycle.
 ## 2. The 3-Step Lifecycle
 
 ### Step 1: The Reporter (`aim bug`)
-*   **Action:** `aim bug "Description of the problem"`
-*   **Mechanism:** A.I.M. reads the `FALLBACK_TAIL.md` (the last 10 turns of raw JSON crash data), wraps it in a collapsible markdown block, and uses the `gh` CLI to instantly create a highly structured bug ticket on the remote GitHub repository.
+*   **Action:** `aim bug "Title" --context "X" --failure "Y" --intent "Z"`
+*   **Mechanism:** A.I.M. forces the Operator or Agent to provide explicit **Commander's Intent** (Context, Failure, Action Items). It then reads the `continuity/FALLBACK_TAIL.md` (the last 10 turns of raw conversation history), wraps it in a collapsible markdown block, and uses the `gh` CLI to instantly create a highly structured bug ticket on the remote GitHub repository. If arguments aren't provided, it prompts interactively.
 
 ### Step 2: Absolute Workspace Isolation (`aim fix` / The Factory Floor)
 *   **Action:** `aim fix <issue_id>`
@@ -40,6 +40,11 @@ When the feature is complete and the tests are green, the `aim promote` command 
 4. Pushes the new baseline to GitHub.
 5. Deletes the local dev branch.
 6. **Worktree Cleanup:** Automatically executes `git worktree remove workspace/issue-<id> --force` to instantly dissolve the temporary physical folder and keep the workspace perfectly clean.
+
+## 4. The Batch Merge Protocol (`aim merge-batch`)
+When managing multiple decentralized agents or resolving a batch of minor tickets, the `aim merge-batch` utility allows you to quickly pull and merge all open `fix/issue-*` branches residing on the remote `origin` into `main` sequentially.
+*   **Action:** `aim merge-batch [--push]`
+*   **Mechanism:** Automates checking out `main`, running `git pull origin main`, iterating over all `origin/fix/issue-*` remote-tracking branches, and running `git merge`. If conflicts arise, the specific branch merge aborts safely while others proceed.
 
 ## The Result
 Your repository maintains a pristine, granular, automated public ledger. Every single line of code is tied to an issue, and every regression can be instantly reverted without untangling a mega-commit.

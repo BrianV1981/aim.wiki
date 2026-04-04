@@ -151,6 +151,7 @@ The built-in MCP Server exposes the Engram DB to any connected IDE — **Cursor*
 - `aim fix` — Spawns an isolated Git Worktree (`workspace/issue-<id>`) for concurrency.
 - `aim push` — Deploys changes atomically with Semantic Versioning.
 - `aim promote` — Merges code to main and dissolves the temporary Worktree.
+- `aim merge-batch` — Sequentially pulls and merges multiple remote GitOps branches.
 - `aim search` — Sub-millisecond Hybrid semantic/lexical search across project history.
 - `aim bake` — Compiles a directory of markdown files into an `.engram` cartridge.
 - `aim export` — Seeds a local `.engram` cartridge to the P2P Sovereign Swarm.
