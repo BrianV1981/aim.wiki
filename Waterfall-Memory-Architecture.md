@@ -42,7 +42,6 @@ The 5-Tier pipeline described above is strictly for updating `core/MEMORY.md`. I
 
 ### 4.2 Eternal Recall (Event-Driven Archiver)
 The reincarnation handoff pulse generator (`src/handoff_pulse_generator.py`) triggers upon completion of a session to mechanically preserve the full record of every session.
-*   **The 2000-Line Rule:** To prevent massive file bloat that chokes LLMs and editors, the Scribe automatically splits sessions into multiple parts if they exceed 2000 lines.
 *   **Searchable DB:** Cleaned Markdown sessions are indexed in `archive/history.db` and searchable via `aim search-sessions`.
 
 ---

@@ -51,7 +51,7 @@ The script takes that single Markdown string and drops it into 4 designated pipe
     *   `HANDOFF.md` (The "Front Door")
     *   `continuity/REINCARNATION_GAMEPLAN.md` (The "Will" of the previous agent)
     *   `continuity/CURRENT_PULSE.md` (The technical "Edge")
-    *   `ISSUE_TRACKER.md` (The task list)
+    *   `continuity/ISSUE_TRACKER.md` (The task list)
 3.  **(Optional) Forensic Recall:** If the Gameplan or Operator requires historical context, Agent 2 consults the `continuity/LAST_SESSION_FLIGHT_RECORDER.md`.
 4.  **Execution:** Agent 2 begins the first task on the Gameplan.
 

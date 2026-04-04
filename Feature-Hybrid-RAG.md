@@ -7,7 +7,7 @@
 ---
 
 ## 1. The Semantic Layer (Vector Embeddings)
-*   **The Engine:** Nomic Embed Text (`nomic-embed-text` via Ollama).
+*   **The Engine:** Dynamically configured via `CONFIG.json`. Supports Google (Gemini), Local (Ollama, defaulting to `nomic-embed-text`), and OpenAI-Compatible endpoints.
 *   **The Mechanism:** Every document or JSON transcript ingested into the database is mapped as a 768-dimensional float array (`BLOB`). 
 *   **The Use Case:** Abstract queries. If the agent searches for *"How do we isolate subagents?"*, the vector math correctly identifies the "Contractor Protocol" and "The Bouncer," even though the word "subagent" might not appear in the target text.
 

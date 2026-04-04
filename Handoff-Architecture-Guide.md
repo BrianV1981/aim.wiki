@@ -27,7 +27,6 @@ While the new agent is born with a clean context, it retains access to the entir
 
 ### 2.1 The Event-Driven Archiver (`src/handoff_pulse_generator.py`)
 An event-driven mechanical process that converts every raw JSON transcript into a clean Markdown session log upon handoff.
-- **The 2000-Line Rule:** To ensure files remain readable for both humans and AIs, any session exceeding 2000 lines is automatically split into parts (e.g., `session_part1.md`).
 - **Storage:** `archive/history/`.
 
 ### 2.2 Global History Search
@@ -44,6 +43,6 @@ When the new agent boots, it is governed by a strict **Continuity Protocol** def
 1.  **Read `GEMINI.md`**: Acknowledge core constraints and GitOps rules.
 2.  **Read `continuity/REINCARNATION_GAMEPLAN.md`**: Ingest immediate executive directives.
 3.  **Read `continuity/CURRENT_PULSE.md`**: Locate the current technical edge.
-4.  **Read `ISSUE_TRACKER.md`**: Synchronize with the active task ledger.
+4.  **Read `continuity/ISSUE_TRACKER.md`**: Synchronize with the active task ledger.
 
 This sequence ensures that the fresh agent achieves **Epistemic Certainty** before taking its first action.

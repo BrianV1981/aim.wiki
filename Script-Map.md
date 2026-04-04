@@ -9,7 +9,6 @@ This document is the literal map of every internal script running the A.I.M. OS.
 
 *   **`bootstrap_brain.py`**: The initialization engine. Re-indexes `GEMINI.md`, `aim.wiki/`, and `core/` into the `engram.db`.
 *   **`config_utils.py`**: The single source of truth for loading, validating, and auto-repairing `core/CONFIG.json` paths.
-*   **`daemon_brain.py`**: The continuous background process loop for the agent.
 *   **`daemon.py`**: The overarching background service orchestrator.
 *   **`handoff_pulse_generator.py`**: The engine that distills the current terminal JSON into `CURRENT_PULSE.md` and mechanically generates the `LAST_SESSION_FLIGHT_RECORDER.md` full history without LLM calls.
 *   **`heartbeat.py`**: The zero-token diagnostic tool. Verifies the integrity of the Engram DB, hooks, and sync folders.
@@ -42,7 +41,6 @@ This document is the literal map of every internal script running the A.I.M. OS.
 *   **`aim_config.py`**: The Interactive TUI (Cockpit). Modifies `CONFIG.json` using the `questionary` library.
 *   **`aim_crash.py`**: The recovery script. Safely extracts the signal from a corrupted V8 heap crash without losing context.
 *   **`aim_delegate.py`**: The sub-agent spin-up protocol for distributed background processing.
-*   **`aim_doctor.py`**: Validates the operating environment, dependencies, and configuration.
 *   **`aim_init.py`**: The setup wizard. Executed upon first repository installation to build the database and hooks.
 *   **`aim_reincarnate.py`**: The Context Pruning teleport script. Asks for a Gameplan, spawns a new Tmux agent, and assassinates the bloated one.
 *   **`aim_router.py`**: Handles dynamic routing algorithms.

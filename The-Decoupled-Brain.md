@@ -56,7 +56,7 @@ By structuring the A.I.M. memory system to output strictly as flat `.md` files, 
    Obsidian Sync automatically pushes the newly generated `.engrams/` and updated `MEMORY.md` back to the developer's primary coding machine.
 
 6. **The Rebuild:** 
-   When the coding agent wakes up on Machine A, it runs `aim index`. This command drops the local `engram.db` tables and instantly rebuilds the vector database from the fresh `.md` files in `.engrams/`.
+   When the coding agent wakes up on Machine A, it runs `aim ingest`. This command pulls the modified `.md` files from the vault and automatically triggers `bootstrap_brain.py` to instantly rebuild the vector database from the fresh `.md` files.
 
 ### Why this architecture wins:
 * **Zero Custom Networking:** No open ports, no complex API routing, no auth tokens to manage between devices.

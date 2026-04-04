@@ -26,7 +26,6 @@ This document maps the complete anatomical structure of the A.I.M. "Brain."
 ## 5. Eternal Recall (History Search)
 *   **Trigger:** Event-driven handoff pulse generator (`src/handoff_pulse_generator.py`).
 *   **Storage:** `archive/history/` (Markdown) and `archive/history.db` (SQLite).
-*   **Splitting:** Massive sessions are split at the 2000-line threshold.
 *   **Function:** Dedicated keyword search across the entire project history.
 
 ## 6. Sovereign Synchronization (The Export Layer)

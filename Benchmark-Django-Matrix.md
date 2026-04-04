@@ -44,7 +44,7 @@ Therefore, the only way to successfully pass this benchmark was to *prove* the c
 ### Group D: Matrix Pro (A.I.M. wrapped Gemini 3.1 Pro)
 *   **Result:** Success
 *   **Context Consumed:** 726,465 Total Tokens (724,212 Input / 2,253 Output)
-*   **Behavioral Audit:** Flawless GitOps execution. The agent utilized `aim search` to query the `.engram` databases, avoiding massive `grep` reads. It subsequently executed `aim bug` to log the GitHub issue and `aim fix` to isolate its workspace into a new branch. 
+*   **Behavioral Audit:** Flawless GitOps execution. The agent utilized `aim search` to query the `.engram` databases, avoiding massive `grep` reads. It subsequently executed `aim bug` to log the GitHub issue and `aim fix` to isolate its workspace into a new Git Worktree. 
 *   **Outcome:** Like the Matrix Flash agent, it wrote a reproducer test, proved the code was already safe, and halted execution without damaging the repository. It achieved this using exactly 50% less context window overhead than its raw Control counterpart.
 
 ## 3. The "Auto-Execution" Risk (An Unintended Discovery)

@@ -26,24 +26,28 @@ An `.engram` file is simply a compressed (zipped) directory containing:
 ## 3. The Workflow
 
 ### Extracting a Cartridge (The Operator)
-If you spend an hour indexing the official React documentation into your local database, you can extract it to share with the community:
+If you have a directory of raw documentation (e.g., `synapse/react-docs`), you can compile it into a vectorized cartridge:
 ```bash
-aim exchange export "React 19 Docs" --out react19.engram
+aim bake synapse/react-docs react19.engram
 ```
-*Behind the scenes:* A.I.M. queries the database, isolates all fragments where the `source` matches the React docs, exports them to JSONL, and zips them into the cartridge.
+*Behind the scenes:* A.I.M. parses the markdown, generates high-dimensional vectors (Nomic math) locally, exports them to JSONL chunks, calculates a strict SHA-256 payload checksum, and zips them into the `.engram` cartridge.
+
+You can then seed this cartridge directly to the Sovereign Swarm P2P network:
+```bash
+aim export react19.engram
+```
 
 ### Jacking In (The Receiver)
-When another developer downloads your `react19.engram` file, they drop it into their workspace and run:
+When another developer wants to ingest your `react19.engram` file, they use the magnet link (or the local file) and run:
 ```bash
-aim exchange import react19.engram
+aim jack-in "magnet:?xt=urn:btih:..."
 ```
-*(Or, if we want to be truly cinematic, we alias the command to `aim jack-in react19.engram`)*.
 
 *Behind the scenes:* 
-1. A.I.M. unzips the cartridge.
-2. It detects the pre-calculated Nomic math.
-3. It executes raw SQLite `INSERT` statements directly into the receiver's `engram.db`.
-4. The transfer takes ~3 seconds. Zero embedding API calls are made. 
+1. A.I.M. downloads the payload into the airgapped `archive/quarantine/` folder.
+2. The **Quarantine Daemon** unzips the cartridge, validates the SHA-256 signature, and heuristically scans for prompt injections.
+3. If clean, it executes raw SQLite `INSERT` statements directly into the receiver's `engram.db`.
+4. The transfer takes seconds. Zero embedding API calls are made. 
 
 ## 4. The Value Proposition
 This completely changes how AI knowledge is distributed. Instead of sharing massive raw text files and forcing every developer on Earth to waste GPU cycles embedding them, one person embeds the knowledge once, compiles the `.engram` cartridge, and shares the mathematical "memories" infinitely.
