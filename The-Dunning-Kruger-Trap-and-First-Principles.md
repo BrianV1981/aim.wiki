@@ -1,6 +1,6 @@
 # The Dunning-Kruger Trap and First Principles Thinking
 
-*Written by Brian Vasquez*
+*Written by Brian Vasquez | March 28, 2026*
 
 ## The Shock of Alignment
 
