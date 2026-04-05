@@ -12,13 +12,30 @@ Welcome to the definitive guide on how to actually use the A.I.M. exoskeleton in
 
 A.I.M. can sometimes leave behind **loose files or stale project artifacts** from previous runs, experiments, or incomplete setups. These can cause unexpected behavior or conflicts if not cleaned up.
 
-**If you are new to the project or want the cleanest possible experience**, I strongly recommend doing a fresh initialization.
+**If you are new to the project or want the cleanest possible experience**, we strongly recommend doing a fresh initialization.
 
 ### Recommended Setup Steps:
 
 1. Navigate to your main A.I.M. workspace folder (usually):
    ```bash
    cd ~/aim
+   ```
+
+2. Run the initialization command:
+   ```bash
+   aim init
+   ```
+
+The `aim init` command will walk you through the complete onboarding process. It lets you:
+- Clear any previous project state
+- Create a fresh set of guardrails and rules
+- Set your Operator name
+- Complete the entire configuration
+
+This is the recommended way to start clean and avoid any leftover files.
+
+If you are already very familiar with the project and have a working setup, you can usually skip this step.
+
 ---
 
 ## 1. The GitOps Bridge & The Factory Floor
