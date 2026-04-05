@@ -3,7 +3,7 @@
 > *"Treat your AI like a bot, not an oracle. Built by a gamer, for the trenches."*
 
 ## 1. The Proof of Concept: Generosity at Scale
-In 2007, the **Folding@home** project on PS3 proved something profound: millions of regular people were willing to share their energy, their processing power, and the wear-and-tear on their hardware for a good idea. It wasn't about the technology; it was about the **Human Parallel**. It proved that if an objective is worthy—like making Open Source AI smarter for students and researchers everywhere—the community will provide the power.
+In 2007, the **Folding@home** project on PS3 proved something profound: millions of regular people were willing to share their energy, their processing power, and the wear-and-tear on their hardware for a good idea. It wasn't about the technology; it was about the **Human Parallel**. It proved that if an objective is worthy, like making Open Source AI smarter for students and researchers everywhere, the community will provide the power.
 
 ---
 
