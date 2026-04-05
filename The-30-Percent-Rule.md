@@ -24,7 +24,7 @@ Token consumption is not linear; it is cumulative. Every turn you take, the enti
 This is not just an economic problem; it is a cognitive problem.
 
 ## 3. The "Compression" Trap (Do Not Do This)
-Many users hit 50% capacity (1,000,000+ tokens) and rely on the AI to "compress" or "summarize" the session down to 10-15% capacity so they can keep working in the same terminal.
+Many users hit 50% capacity (500,000 tokens) and rely on the AI to "compress" or "summarize" the session down to 10-15% capacity so they can keep working in the same terminal.
 
 **This is a hard, catastrophic NO.**
 
