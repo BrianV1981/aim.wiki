@@ -1,7 +1,24 @@
+
+
 # A.I.M. User Guide & Daily Operations
 
 Welcome to the definitive guide on how to actually use the A.I.M. exoskeleton in your daily development workflow. This document provides step-by-step instructions for utilizing A.I.M.'s core features: GitOps Worktrees, [Reincarnation](Reincarnation-Map), [the Sovereign Swarm](The-Sovereign-Swarm), and the [Obsidian Bridge](Obsidian-Bridge-Architecture).
 
+---
+
+## ⚠️ Important First-Time Setup Disclaimer
+
+**Before you start working with A.I.M.**, please read this:
+
+A.I.M. can sometimes leave behind **loose files or stale project artifacts** from previous runs, experiments, or incomplete setups. These can cause unexpected behavior or conflicts if not cleaned up.
+
+**If you are new to the project or want the cleanest possible experience**, I strongly recommend doing a fresh initialization.
+
+### Recommended Setup Steps:
+
+1. Navigate to your main A.I.M. workspace folder (usually):
+   ```bash
+   cd ~/aim
 ---
 
 ## 1. The GitOps Bridge & The Factory Floor
