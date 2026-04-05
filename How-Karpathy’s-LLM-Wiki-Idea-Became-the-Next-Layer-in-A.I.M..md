@@ -1,5 +1,7 @@
 # How Karpathy’s LLM Wiki Post Lit a Fire Under A.I.M.
 
+*Written by Brian Vasquez | April 5, 2026 (11:59 AM)*
+
 I saw Andrej Karpathy drop his  [**LLM Wiki**](https://x.com/karpathy/status/2040470801506541998) idea on X and it felt like someone read my mind and then made it 10× cleaner.
 
 He basically said: stop treating LLMs like dumb RAG retrievers that rediscover everything from scratch every time you ask a question. Instead, let the LLM **build and maintain a persistent, interlinked wiki** — a living, compounding knowledge base that sits between you and the raw sources. The LLM does all the boring maintenance (cross-referencing, updating summaries, flagging contradictions, keeping everything consistent) while you just curate sources and steer the thinking.
