@@ -14,7 +14,7 @@
 
 > ⚠️ **ALPHA STATUS & THE [VIBE CODING](Benchmark-Vibe-Coding) ORIGIN**
 >
-A.I.M. wasn't built by a machine learning researcher in Silicon Valley. It was built by a gamer who spent years writing macros and automation bots for MMOs. Asheron's Call, Star Wars Galaxies, SWTOR, and anything else with repetitive clicking or a second account that needed a buff bot.
+>A.I.M. wasn't built by a machine learning researcher in Silicon Valley. It was built by a gamer who spent years writing macros and automation bots for MMOs. Asheron's Call, Star Wars Galaxies, SWTOR, and anything else with repetitive clicking or a second account that needed a buff bot.
 >
 > When you automate an MMO character, you learn quickly that you can't rely on "magic." You need rigid guardrails (GitOps/TDD), clearly defined scopes (roadmaps/plans/issue tickets, inventory management (context), and watchdog timers (context size) to reset the bot when it inevitably wanders off path. A.I.M. applies this exact philosophy to LLMs. Instead of trying to build a smarter brain, A.I.M. provides the operating system.
 >
