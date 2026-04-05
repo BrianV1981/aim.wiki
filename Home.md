@@ -39,7 +39,7 @@ A.I.M.'s answer is a strict Standard Operating Procedure, a memory sieve, and a 
 
 ## 🚀 The Solution: A Sovereign Exoskeleton
 
-A.I.M. wraps around your CLI agent (Gemini/Codex) and forces it to act like a disciplined Principal Engineer. It externalizes the agent's memory into a local SQLite database, automates its Git lifecycle, and prunes its thoughts while you sleep.
+A.I.M. wraps around your CLI agent (Gemini CLI/GPT Codex/Claude Code) and forces it to act like a disciplined Principal Engineer. It externalizes the agent's memory into a local SQLite database, automates its Git lifecycle, and prunes its thoughts while you sleep.
 
 ---
 
