@@ -47,9 +47,7 @@ On the Subconscious Node, you initiate the background process by running:
 aim daemon start
 ```
 
-*Behavior:* The daemon will silently run in the background. It watches `AIM_Vault/AIM_Inbox/`. The moment Obsidian Sync drops a new transcript from the frontline agent into that folder, the daemon wakes up. It runs the 5-Tier Memory Pipeline, extracts the narrative, updates the FTS5 index, and drops the final memory shards into `AIM_Vault/.engrams/`. 
-
-**Daemon Timing:** The frequency at which the daemon runs or polls is **completely adjustable via the TUI** (`aim config`). It is not hardcoded to a static interval (like 30 days, which would be disastrous for a fast-moving project). You can configure the timer to match your exact workflow needs.
+*Behavior:* The daemon will silently run in the background. It watches `AIM_Vault/AIM_Inbox/` for `.md` files. The moment Obsidian Sync drops a new Markdown transcript from the frontline agent into that folder, the daemon wakes up, triggers the Single-Shot Compiler, and immediately updates the permanent memory files on the Subconscious Node.
 
 Obsidian Sync then automatically pushes those refined engrams *back* to your Frontline laptop, where your agent natively inherits the new knowledge.
 

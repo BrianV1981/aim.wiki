@@ -31,23 +31,11 @@ When the A.I.M. agent needs to find the "needle," it doesn't read the whole hays
     *   *What it is:* A persistent background process that maintains the A.I.M. heartbeat, manages execution loops, and monitors the environmental state of the workspace.
     *   *Why it is important:* It allows A.I.M. to perform asynchronous work (like memory distillation) while the main agent is actively coding in the terminal.
 
-## 2. The Cascading Memory Engine
+## 2. The Single-Shot Memory Engine
 
-*   **Tier 1: Hourly Summarizer (`session_summarizer.py`)**
-    *   *What it is:* A background process that constantly watches the native Gemini CLI chat logs. It extracts the raw conversational JSON, filters out noise, and writes technical narrative summaries of the agent's immediate actions.
-    *   *Why it is important:* It prevents the agent from losing its train of thought over a multi-hour session.
-
-*   **Tier 2: Memory Proposer (`memory_proposer.py`)**
-    *   *What it is:* Analyzes the hourly summaries and proposes structured delta updates (Adds/Removes/Modifications) to the long-term `MEMORY.md` state file.
-    *   *Why it is important:* It translates unstructured chat narratives into actionable, structured architectural facts.
-
-*   **Tier 3 & 4: Daily & Weekly Consolidators (`daily_refiner.py`, `weekly_consolidator.py`)**
-    *   *What it is:* Processes that deduplicate and distill days or weeks of tactical debugging into high-level project milestones and permanent architectural shifts.
-    *   *Why it is important:* It prevents the long-term memory from bloating. It compresses a 3-day struggle with a CORS error into a single rule: "Always set CORS headers in middleware."
-
-*   **Tier 5: Monthly Archivist (`monthly_archivist.py`)**
-    *   *What it is:* Compresses long-term, stable architecture into dense, factual axioms and archives stale context that is no longer relevant.
-    *   *Why it is important:* Keeps the active `engram.db` lean, ensuring that search queries remain fast and highly relevant.
+*   **Single-Shot Memory Compiler**
+    *   *What it is:* A background process that extracts the raw JSON, removes noise, creates a Markdown flight recorder, and then instantly distills the delta into the durable `MEMORY.md` and `GEMINI.md`.
+    *   *Why it is important:* It ensures Epistemic Certainty for the next session, preventing the agent from losing its train of thought without requiring complex scheduled pipelines.
 
 ## 3. The Engram Database & DataJack
 

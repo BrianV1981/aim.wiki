@@ -38,30 +38,11 @@ The core of A.I.M.'s memory lives in a local SQLite database (`archive/engram.db
 
 ---
 
-## SECTION 3: THE WATERFALL MEMORY ENGINE
-Memory is refined through a 5-stage, self-cleaning hierarchy to prevent knowledge decay and token burn. These intervals are adjustable via the TUI.
+## SECTION 3: THE SINGLE-SHOT MEMORY ENGINE
+Memory is compiled and distilled securely in a single step to prevent knowledge decay and token burn.
 
-### 3.1 Tier 1: The Harvester (`hooks/session_summarizer.py`)
-- **Interval:** 1 Hour (Default).
-- **Function:** Converts raw terminal deltas into technical ARC reports (Adds/Removes/Contradicts) upon session completion.
-- **Output:** Concise narratives saved to `memory/hourly/`.
-
-### 3.2 Tier 2: The Proposer (`src/memory_proposer.py`)
-- **Interval:** 12 Hours (Default).
-- **Function:** Consolidates Tier 1 reports into a structured Delta Proposal.
-
-### 3.3 Tier 3: The Refiner (`src/daily_refiner.py`)
-- **Interval:** 24 Hours / 1 Day (Default).
-- **Function:** Distills multiple Tier 2 proposals into a cohesive Daily State.
-
-### 3.4 Tier 4: The Consolidator (`src/weekly_consolidator.py`)
-- **Interval:** 72 Hours / 3 Days (Default).
-- **Function:** Elevates Daily States into macro project milestones.
-
-### 3.5 Tier 5: The Archivist & Failsafe (`src/monthly_archivist.py`)
-- **Interval:** 144 Hours / 6 Days (Default).
-- **Function:** Solidifies Weekly Milestones into dense, factual axioms.
-- **Auto-Apply:** Automatically triggers the Master Merger to update `core/MEMORY.md` and executes a clean purge of scaffolding files.
+### 3.1 Single-Shot Compilation
+- **Function:** The `/reincarnate` trigger creates a Markdown transcript and immediately calls `hooks/session_summarizer.py` to securely distill it and commit deltas to `MEMORY.md` and `GEMINI.md`.
 
 *Note: You can automate this entire pipeline by running `aim daemon start`.*
 
