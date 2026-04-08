@@ -67,8 +67,8 @@ This proves that rigid GitOps hierarchies provide a critical layer of **Predicta
 
 ## 4. Transparency: System Prompts
 To ensure full transparency and reproducibility, the exact system prompts (`GEMINI.md`) used to constrain the agents during the benchmarks have been physically extracted from the project folders and permanently preserved in the repository:
-*   [The Control Prompt](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/DJANGO_CONTROL_PROMPT.md) *(Used in Run 1 and Run 2 Control environments)*
-*   [The Matrix Prompt](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/DJANGO_MATRIX_PROMPT.md) *(Used in Run 1 and Run 4 Matrix environments)*
+*   [The Control Prompt](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/DJANGO_CONTROL_PROMPT.md) *(Used in Run 1 and Run 2 Control environments)*
+*   [The Matrix Prompt](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/DJANGO_MATRIX_PROMPT.md) *(Used in Run 1 and Run 4 Matrix environments)*
 
 ---
 
@@ -81,4 +81,4 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
     *   *(Transparency Note: These totals reflect the active terminal session. They do not factor in the background "Brain" tokens used by A.I.M.'s [Cascading Memory](Feature-Cascading-Memory) Engine (e.g., the Tier 1 Harvester), as the test concluded before the first 30-minute/hourly memory distillation cycle fired. Future benchmarks will pit a "1-Month Old A.I.M. Brain" against a "Fresh A.I.M. Brain" to measure the ROI of long-term memory offloading).*
 3.  **Prevention of [Vibe Coding](Benchmark-Vibe-Coding):** The A.I.M. TDD mandate physically prevented the AI from blindly editing code to satisfy a prompt. The Control agents acted as "Yes Men" and broke the cardinal rule of engineering (don't fix what isn't broken). The Matrix agents acted as Principal Engineers, demanding empirical proof before committing.
 
-*To replicate this test, clone the repository, run `aim init`, and deploy the `.engram` cartridges to your own environment.*
+*To replicate this test, clone the repository, run `aim init`, and deploy the `.engram` cartridges to your own environment.*ironment.*
