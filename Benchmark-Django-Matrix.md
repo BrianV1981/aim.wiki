@@ -59,10 +59,9 @@ This proves that rigid GitOps hierarchies provide a critical layer of **Predicta
 ---
 
 ## 4. Transparency: System Prompts
-To ensure full transparency and reproducibility, the exact system prompts (`GEMINI.md`) used to constrain the agents during the initial "less direct" iterations (Run 1 & 2) and the final strict TDD loop (Run 4) have been physically extracted from the raw JSON session logs and permanently preserved in the repository:
-*   [Run 1 Control Prompt](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/CONTROL_GEMINI_RUN1.md)
-*   [Run 1 Matrix Prompt](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/MATRIX_GEMINI_RUN1.md)
-*   [Run 4 Matrix Prompt (Final)](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/MATRIX_GEMINI_RUN4.md)
+To ensure full transparency and reproducibility, the exact system prompts (`GEMINI.md`) used to constrain the agents during the benchmarks have been physically extracted from the project folders and permanently preserved in the repository:
+*   [The Control Prompt](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/DJANGO_CONTROL_PROMPT.md) *(Used in Run 1 and Run 2 Control environments)*
+*   [The Matrix Prompt](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/DJANGO_MATRIX_PROMPT.md) *(Used in Run 1 and Run 4 Matrix environments)*
 
 ---
 
