@@ -65,14 +65,14 @@ Background scripts (`failsafe_context_snapshot.py`) silently index data, capture
 
 The legacy 4-tier cascading memory has been completely demolished. Memory distillation is now strictly event-driven via the **Single-Shot Memory Compiler**. 
 
-When a coding session concludes, a specialized LLM hook (`hooks/session_summarizer.py`) wakes up, analyzes the raw transcript against your absolute guardrails (`GEMINI.md`), and surgically edits the central `MEMORY.md` file in a single pass. No more intermediate logs. No more bloated pipelines. Just instant, distilled Epistemic Certainty.
+When a coding session concludes, a specialized LLM hook ([`hooks/session_summarizer.py`](https://github.com/BrianV1981/aim/blob/main/hooks/session_summarizer.py)) wakes up, analyzes the raw transcript against your absolute guardrails (`GEMINI.md`), and surgically edits the central `MEMORY.md` file in a single pass. No more intermediate logs. No more bloated pipelines. Just instant, distilled Epistemic Certainty.
 
 **The Federated Brain (The Archipelago Model):** 
 To eliminate the scaling bottleneck of a single monolithic database, A.I.M. now segregates memory across a federated fleet of purpose-built SQLite databases:
-*   `project_core.db`: The live, hyper-local context of your active repository.
-*   `global_skills.db`: Universal, cross-project scripts and tool definitions.
-*   `datajack_library.db`: Massive, read-only documentation cartridges (e.g., the entire Django framework).
-*   `subagent_ephemeral.db`: Isolated scratchpads for disposable subagents.
+*   [`project_core.db`](https://github.com/BrianV1981/aim/tree/main/archive): The live, hyper-local context of your active repository.
+*   [`global_skills.db`](https://github.com/BrianV1981/aim/tree/main/archive): Universal, cross-project scripts and tool definitions.
+*   [`datajack_library.db`](https://github.com/BrianV1981/aim/tree/main/archive): Massive, read-only documentation cartridges (e.g., the entire Django framework).
+*   [`subagent_ephemeral.db`](https://github.com/BrianV1981/aim/tree/main/archive): Isolated scratchpads for disposable subagents.
 
 **The Obsidian Bridge & Remote Fleet:** 
 Because the ultimate source of truth is just a physical Markdown file (`MEMORY.md`), A.I.M. allows you to offload the heavy LLM memory jobs to a secondary server. You simply sync the project folder to an Obsidian Vault, and a headless A.I.M. daemon on your local GPU rig watches for new session logs, compiles the memory, and syncs the updated `MEMORY.md` back to your primary laptop—giving you an infinitely scalable, cross-machine brain.
