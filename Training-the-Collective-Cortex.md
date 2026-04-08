@@ -57,13 +57,13 @@ Now, A.I.M.'s **Modular Cognitive Routing** kicks in:
 *   But for background tasks—like indexing files, writing the hourly memory summaries, or executing known GitOps routines—A.I.M. sends those API requests to your local Ollama model at `localhost:11434`. 
 
 ### The End Result of the "Collective Cortex"
-Because your local model was fine-tuned on *your* specific A.I.M. dataset, it understands your codebase intimately. It doesn't need a massive system prompt explaining the "GitOps Mandate" or the "Single-Shot Compiler" because those rules have been literally baked into its neural weights. 
+A.I.M. itself is just the Operating System—the real power lies in the data you generate. Whether you are fixing a Python script, iterating on a React component, or debugging Rust, every "Eureka" moment is captured. Because your local model is fine-tuned on *your* specific A.I.M. dataset, it understands your codebase and language of choice intimately. 
 
 **But what happens when we scale this to millions of problem-solution pairs?**
-You might wonder how a small model like Gemma 4 can absorb millions of complex coding solutions without suffering from "catastrophic forgetting" or running out of capacity. The secret is that we aren't trying to teach it to be a general-purpose oracle that knows everything about everything. By fine-tuning exclusively on A.I.M. Signal Skeletons, we force the model to become a **Hyper-Narrow Expert**. 
+You might wonder how a small, 4B to 8B parameter model like Gemma 4 can absorb millions of complex coding solutions without suffering from "catastrophic forgetting" or running out of capacity. The secret is that we aren't trying to teach it to be a general-purpose oracle that knows everything about everything. By breaking up the **Eureka** moments into specific, language-focused databases (e.g., a pure React/TypeScript database, or a pure Python/Django database), we force the model to become a **Hyper-Narrow Expert**.
 
-While massive flagship models (like ChatGPT 5.4, Opus 4.6, or Gemini 3.1) generalize across a billion topics to answer questions about history, poetry, and math, a Gemma 4 model trained on millions of A.I.M. transcripts becomes a savant at exactly one thing: *reading A.I.M. context and outputting syntactically perfect bug fixes.* 
+While massive flagship models (like ChatGPT 5.4, Opus 4.6, or Gemini 3.1) generalize across a billion topics to answer questions about history, poetry, and math, a Gemma 4 model trained on millions of language-specific A.I.M. transcripts becomes a savant coder at exactly one thing: *writing flawless code in that specific language or framework.* 
 
-If the A.I.M. community shares these datasets (via the **DataJack Swarm**), we can collectively train a small, hyper-efficient open-source model that is objectively faster and more accurate at operating the A.I.M. CLI than the largest closed-source models in the world. 
+This isn't just about making models better at operating A.I.M.—this is about empowering normal everyday people. If the community shares these language-specific datasets (via the **DataJack Swarm**), anyone can collectively train small, hyper-efficient open-source models that are objectively faster and more accurate at coding in their specific domains than the largest closed-source models in the world. 
 
 This is the ultimate endgame: an intelligence engine built by the community, for the community, running entirely locally.
