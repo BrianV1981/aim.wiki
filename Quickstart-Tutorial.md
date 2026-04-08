@@ -13,7 +13,7 @@ Instead of opening your editor and creating a file, you must first create an **I
 
 Run this command in your terminal:
 ```bash
-aim bug "Feature: Add a Hello World script"
+aim bug-operator "Feature: Add a Hello World script"
 ```
 The terminal will pause and ask you for the **Commander's Intent**. This is where you give explicit instructions so the AI agent doesn't have to guess.
 
