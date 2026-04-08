@@ -4,7 +4,14 @@
 **Framework:** Django (v2.2.x branch)
 **Target Bug:** Proxy for Issue #28414 (URLValidator case-insensitivity for IPv6)
 **Methodology:** Four completely isolated environments. Two environments ran raw Gemini CLI models ("Control"). Two environments ran Gemini models heavily constrained by the A.I.M. Exoskeleton, `.engram` databases, and `workspace_guardrail.py` hooks ("Matrix").
-**Transparency:** The raw, unedited JSON session transcripts for all four runs are committed to `docs/benchmarks/raw_logs/` for independent verification.
+
+### 🗄️ Raw Telemetry Data (Independent Verification)
+The raw, unedited JSON session transcripts from the Gemini CLI for all four runs are committed directly to the main A.I.M. repository. You can verify every single API call, tool execution, and token count by reviewing the source logs here:
+
+*   [Control Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_flash_run1_final.json)
+*   [Control Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_pro_run1_final.json)
+*   [Matrix Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_flash_run1_final.json)
+*   [Matrix Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_pro_run4_success.json)
 
 ---
 
