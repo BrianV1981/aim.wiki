@@ -55,6 +55,7 @@
 * [[The Collective Cortex]] (Vision: Folding@home for AI)
 * [Sovereign Swarm (P2P)](Sovereign-Swarm-P2P) (Architecture: P2P DataJack)
 * [Eureka Protocol & Synapses](Eureka-Protocol-and-Synapses) (Protocol: Synthetic Data Factory)
+* [[Training the Collective Cortex]] (Pipeline: Fine-Tuning Open Models)
 
 ## Benchmarks
 * [[The Matrix vs. Base Weights (Django)|Benchmark-Django-Matrix]]
