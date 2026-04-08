@@ -61,18 +61,21 @@ Background scripts (`failsafe_context_snapshot.py`) silently index data, capture
 
 **The Executive Guardrails (Anti-Drift):** A.I.M. actively monitors the agent's behavior via the `cognitive_mantra` hook. It tracks autonomous tool calls. At 25 actions, it injects a silent "Subconscious Whisper" to remind the agent of its mandates. At 50 actions, it forcefully halts execution and requires the agent to output a `<MANTRA>` block reciting its GitOps rules, completely washing away "Lost in the Middle" context degradation.
 
-### 2. The Cascading Memory Engine (The Conscious Mind)
+### 2. The Single-Shot Memory Compiler (The Conscious Mind)
 
-Memory is refined through a 4-Tier self-cleaning hierarchy:
+The legacy 4-tier cascading memory has been completely demolished. Memory distillation is now strictly event-driven via the **Single-Shot Memory Compiler**. 
 
-| Tier | Title | What It Does |
-|---|---|---|
-| **Tier 1 (Hourly)** | **The Harvester** | Zero-token Python strips terminal noise into a Signal Skeleton. No LLM involved. |
-| **Tier 2 (Daily)** | **Daily Distiller** | Squashes hourly logs into a Daily Proposal. Deletes the raw logs. |
-| **Tier 3 (Weekly)** | **Weekly Arc** | Synthesizes 7 Daily Proposals into a strategic weekly summary. |
-| **Tier 4 (Apex)** | **The Proposer** | Generates a final proposal for permanent changes to `MEMORY.md`. |
+When a coding session concludes, a specialized LLM hook (`hooks/session_summarizer.py`) wakes up, analyzes the raw transcript against your absolute guardrails (`GEMINI.md`), and surgically edits the central `MEMORY.md` file in a single pass. No more intermediate logs. No more bloated pipelines. Just instant, distilled Epistemic Certainty.
 
-> ⏱️ **The Rolling Proposal:** You don't have to wait a month. Run `aim commit` at any time after 24 hours and A.I.M. grabs the highest-tier proposal available, applies it, and deletes the scaffolding.
+**The Federated Brain (The Archipelago Model):** 
+To eliminate the scaling bottleneck of a single monolithic database, A.I.M. now segregates memory across a federated fleet of purpose-built SQLite databases:
+*   `project_core.db`: The live, hyper-local context of your active repository.
+*   `global_skills.db`: Universal, cross-project scripts and tool definitions.
+*   `datajack_library.db`: Massive, read-only documentation cartridges (e.g., the entire Django framework).
+*   `subagent_ephemeral.db`: Isolated scratchpads for disposable subagents.
+
+**The Obsidian Bridge & Remote Fleet:** 
+Because the ultimate source of truth is just a physical Markdown file (`MEMORY.md`), A.I.M. allows you to offload the heavy LLM memory jobs to a secondary server. You simply sync the project folder to an Obsidian Vault, and a headless A.I.M. daemon on your local GPU rig watches for new session logs, compiles the memory, and syncs the updated `MEMORY.md` back to your primary laptop—giving you an infinitely scalable, cross-machine brain.
 
 ### 3. The Subconscious (Modular Hybrid RAG)
 
