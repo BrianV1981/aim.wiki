@@ -18,7 +18,7 @@
 >
 > When you automate an MMO character, you learn quickly that you can't rely on "magic." You need rigid guardrails (GitOps/TDD), clearly defined scopes (roadmaps/plans/issue tickets), inventory management (context), and watchdog timers (context size) to reset the bot when it inevitably wanders off path. A.I.M. applies this exact philosophy to LLMs. Instead of trying to build a smarter brain, A.I.M. provides the operating system.
 >
-> **This project is radically transparent.** It is an Alpha Proof-of-Concept built entirely via "[vibe coding](Benchmark-Vibe-Coding)" — using the very exoskeleton it provides. The commit/issue history shows the iterations, the bug storms, the live patches against real API outputs. There is no VC-funded black box here***cough***cough***. The plumbing is being battle-tested in public, and the architecture proves that a structured AI workflow can turn a non-coder into a systems architect.
+> **This project is radically transparent.** It is an Alpha Proof-of-Concept built entirely via "[vibe coding](Benchmark-Vibe-Coding)" — using the very exoskeleton it provides. The commit/issue history shows the iterations, the bug storms, the live patches against real API outputs. There is no VC-funded black box here ***cough*** Cursor ***cough***. The plumbing is being battle-tested in public, and the architecture proves that a structured AI workflow can turn a non-coder into a systems architect.
 
 📖 **Full Documentation:** [Read the Official GitHub Wiki](https://github.com/BrianV1981/aim/wiki)
 🚀 **Getting Started:** [Read the Step-by-Step User Guide](https://github.com/BrianV1981/aim/wiki/User-Guide)
