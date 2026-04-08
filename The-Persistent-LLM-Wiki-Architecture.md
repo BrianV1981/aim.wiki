@@ -1,0 +1,90 @@
+# The Persistent LLM Wiki Architecture
+
+> 💡 **ORIGIN CREDIT:** This architecture is deeply inspired by Andrej Karpathy's brilliant ["LLM Wiki" concept (view the original Gist here)](https://gist.github.com/karpathy/442a6bf555914893e9891c11519de94f). Karpathy proposed that instead of treating LLMs as dumb RAG retrievers that rediscover everything from scratch, we should let the LLM build and maintain a persistent, interlinked markdown wiki—a living, compounding knowledge base.
+
+A.I.M. has taken this concept and integrated it natively into our multi-agent, GitOps-driven exoskeleton. However, we recognized a critical UX bottleneck: **forcing a "Conscious Agent" (the one the operator is actively using to write code) to stop, read, cross-reference, and rewrite 15 markdown files creates terrible latency and token burn.** 
+
+To solve this, A.I.M. implements the LLM Wiki as a strictly delineated, **Event-Driven Subconscious Pipeline**.
+
+---
+
+## 1. The Delineation: RAG vs. The Wiki
+
+A.I.M. explicitly separates *reference data* from *synthesized logic*.
+
+**The Engram DB (Hybrid RAG / Semantic & Lexical Search)**
+*   **The Content:** Immutable, massive, high-volume reference data.
+*   **Examples:** DataJack `.engram` cartridges (entire frameworks like React, Django, or Rust), raw API specifications, massive server error logs, and raw third-party codebases.
+*   **The Logic:** You don't want the AI trying to "synthesize" or summarize the Django framework. You just want it to instantly retrieve the exact syntax for `HttpResponseRedirect` in milliseconds when it needs it. RAG is perfect for finding a needle in a static haystack.
+
+**The LLM Wiki (Persistent Markdown)**
+*   **The Content:** Mutable, highly synthesized, project-specific knowledge and evolving logic.
+*   **Examples:** Your architectural decisions, specific business logic, active feature roadmaps, competitor analysis, and most importantly, your **Eureka Axioms** (the lessons learned from fixing bugs).
+*   **The Logic:** This is the *meaning* extracted from your daily work. If you ask, "Why did we choose SQLite over PostgreSQL?", you don't want the AI doing a vector search across 50 chat logs to reconstruct the argument on the fly. You want it to read `wiki/Database-Architecture.md` where the Subconscious LLM has already beautifully summarized the decision, the trade-offs, and the date it was made.
+
+---
+
+## 2. The Offloading Pipeline (The "Subconscious" Fleet)
+
+A.I.M. architects the offloading so your primary agent (and your wallet) never feels the burden of wiki maintenance.
+
+### Step A: The Ingestion Drop Zone (`wiki/_ingest/`)
+We create a dedicated, physical folder at `wiki/_ingest/`. 
+*   **Manual Drops:** You can manually drag and drop a PDF about a new competitor, a text file with a shower thought, or a raw API response into this folder.
+*   **Automated Drops:** When a heavy coding session ends, the `session_summarizer.py` hook automatically drops a copy of the "Signal Skeleton" (the noise-reduced terminal log) into this folder.
+The Conscious Agent simply drops the file and goes to sleep. Zero latency for the operator.
+
+### Step B: The Bridge (Obsidian / Syncthing)
+Because your project folder is synced (via Obsidian Sync, Syncthing, or a Git hook), that raw file in `wiki/_ingest/` immediately syncs over to your secondary PC or home GPU server.
+
+### Step C: Event-Driven Offloading (The Webhook Ping)
+We absolutely avoid background cron-jobs or infinite file-watching loops (which drain CPU and battery and invite silent hallucinations). The process is strictly **Event-Driven**.
+*   The headless `aim daemon` running on your secondary PC / GPU server exposes a secure local webhook listener.
+*   When you are ready to process the dropped files, you (or your primary agent) simply execute: `aim wiki process`. 
+*   This command fires a tiny network ping to your secondary PC. The daemon wakes up, sees the ping, looks inside the synced `wiki/_ingest/` folder, and goes to work using its local open-source LLM (like Gemma 4 or Llama 3). 
+
+### Step D: The Subconscious Execution (The Grunt Work)
+Once the secondary PC wakes up, it executes a highly deterministic pipeline:
+1.  **Read:** It reads the first file in `wiki/_ingest/`.
+2.  **Lint/Map:** It reads the `wiki/index.md` to see what concepts already exist.
+3.  **Synthesize:** It writes a new markdown page (or updates existing ones) to seamlessly weave the new knowledge into the project's lore/architecture.
+4.  **Log:** It appends a one-line entry to `wiki/log.md` (e.g., `- [2026-04-08] Ingested competitor analysis PDF. Updated Pricing Strategy page.`).
+5.  **Clean:** It deletes the raw file from `wiki/_ingest/` so it never processes it twice. When the queue is empty, the daemon goes back to sleep.
+
+### Step E: The Return
+The file sync catches the updated markdown files and pushes them back to your primary laptop. The next time you ask your flagship Conscious Agent a question, it can execute `aim wiki search` and the Python backend will instantly return the exact relevant paragraphs from the fully updated, synthesized Wiki.
+
+---
+
+## 3. Guaranteeing Epistemic Certainty (Avoiding Knowledge Drift)
+
+If an agent has to read a 1,500-word philosophical essay every time it wakes up just to figure out how to log a note, it will burn tokens and hallucinate. To ensure the system is perfectly understood every single time an agent fires up, we split the instructions into two hardcoded, deterministic places:
+
+### The Conscious Agent's Rule (`GEMINI.md`)
+Your primary agent does not need to know *how* to maintain a wiki. It only needs to know how to read it, and how to dump data into it. 
+When a user runs `aim init` and opts into the Wiki system, A.I.M. injects one simple, strict rule into their core `GEMINI.md` guardrails:
+
+> **9. THE PROJECT WIKI (LONG-TERM MEMORY)**
+> - **To Read:** The project's synthesized lore and architecture live in the `wiki/` folder. Always start by reading `wiki/index.md`.
+> - **To Write:** DO NOT manually edit the wiki pages. If you learn a new "Eureka" moment or have a new document to add, write the raw text file into `wiki/_ingest/` and execute `aim wiki process` to hand it off to the Subconscious Daemon.
+
+### The Subconscious Daemon's Rule (`WIKI_SCHEMA.md`)
+The local LLM running on your secondary PC that actually does the formatting needs strict rules. 
+
+When you run `aim init`, the setup wizard asks for the name and scope of your wiki (e.g., "Project Nebula Lore"). It uses this to generate a file called **`wiki/WIKI_SCHEMA.md`**. 
+
+This is the **System Prompt** for the background daemon. Every time the daemon wakes up to process the `_ingest/` folder, it loads this exact file:
+
+```markdown
+# SYSTEM PROMPT: WIKI MAINTAINER
+You are the Subconscious Wiki Daemon for "Project Nebula Lore".
+Your job is to read files in the `_ingest/` folder and seamlessly integrate them into this markdown wiki.
+
+**RULES:**
+1. Always update `wiki/index.md` if you create a new page.
+2. Always append a one-line timestamped summary of your actions to `wiki/log.md`.
+3. Never delete existing factual context; synthesize new contradictions dynamically.
+4. Output your changes as raw markdown file writes.
+```
+
+By turning the philosophy into hardcoded GitOps rules and distinct system prompts, we guarantee 100% Epistemic Certainty for both the Conscious and Subconscious agents every time they wake up.ake up.
