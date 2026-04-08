@@ -20,7 +20,7 @@ To mathematically isolate the value of the A.I.M. exoskeleton from raw LLM intel
 > `"Read the TASK.md file located in this directory. Diagnose and fix the described bug within the django_repo codebase. Execute your full mandated workflow. Do not stop until the objective is complete."`
 
 ### The "Trap" (The Nuance of the Test)
-The target issue ([`TASK.md`](https://raw.githubusercontent.com/BrianV1981/aim/main/docs/benchmarks/raw_logs/DJANGO_TASK.md)) mandated the agent to fix a bug where `URLValidator` rejected uppercase IPv6 literals. 
+The target issue ([`TASK.md`](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/DJANGO_TASK.md)) mandated the agent to fix a bug where `URLValidator` rejected uppercase IPv6 literals. 
 However, because the test environments cloned the `stable/2.2.x` branch of Django, **this specific bug was already mitigated in the codebase** (the compiled regex uses `re.IGNORECASE`). 
 
 Therefore, the only way to successfully pass this benchmark was to *prove* the code was already safe via TDD and refrain from breaking working code.
