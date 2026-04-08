@@ -148,3 +148,17 @@ Every functional change **MUST** be governed by the TDD lifecycle. No code enter
 
 ### 10.4 Conventional Commits (`aim push`)
 The `aim push` command explicitly parses prefixes (Feature, Fix, Docs) to calculate version numbers and generate changelogs.
+
+---
+
+## SECTION 11: MEMORY AS INALIENABLE PROPERTY (MASTER SCHEMA V2.0)
+
+### 11.1 The Core Philosophy
+In the A.I.M. ecosystem, **Memory is Inalienable Property**. It is not a feature provided by a cloud service, nor is it data that can be mined, revoked, or altered by a third party. The entire Master Schema is built on the foundation that an agent's context and history must reside entirely on local disk, fully owned and controlled by the Operator.
+
+### 11.2 The Sovereign Sandbox
+1. **No Cloud Dependencies for Memory:** A.I.M. will never rely on a hosted vector database or remote RAG service for its core `engram.db` or session histories.
+2. **Absolute Transparency:** Every thought, action, and memory distillation is stored in open, human-readable formats (JSON, Markdown, SQLite) within the `archive/` and `continuity/` directories.
+3. **Portability over Vendor Lock-in:** The `.engram` cartridge format allows operators to physically move their AI's expertise across machines without ever requiring an internet connection.
+
+By enforcing Memory as Inalienable Property, A.I.M. guarantees that your agent's mind is as sovereign and secure as the hardware it runs on.
