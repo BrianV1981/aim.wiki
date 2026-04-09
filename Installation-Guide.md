@@ -67,7 +67,7 @@ aim tui
 
 ## 🏗️ Provider Pre-requisites
 *   **Google (Cloud):** A valid Gemini API Key stored in your System Vault.
-*   **Local (Ollama):** Ollama installed and running locally with the `nomic-embed-text` model.
+*   **Local (Ollama):** Provider-Agnostic (Ollama is the default with the `nomic-embed-text` model, but you can swap to any OpenAI-compatible endpoint).
 *   **Codex (CLI):** `codex-cli` installed via NPM and authenticated via `codex login`.
 *   **OpenAI-Compat:** A valid endpoint URL and API Key.
 

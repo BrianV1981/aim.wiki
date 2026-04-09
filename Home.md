@@ -22,6 +22,7 @@
 
 📖 **Full Documentation:** [Read the Official GitHub Wiki](https://github.com/BrianV1981/aim/wiki)
 🚀 **Getting Started:** [Read the Step-by-Step User Guide](https://github.com/BrianV1981/aim/wiki/User-Guide)
+⚙️ **Configuration:** [Configuration & Variables](Configuration-and-Variables)
 🎓 **Day 1 Tutorial:** [Build Your First Feature (Quickstart)](https://github.com/BrianV1981/aim/wiki/Quickstart-Tutorial)
 🛠️ **Engineers:** Hate biological metaphors? [Read the metaphor-free Technical Spec here](https://github.com/BrianV1981/aim/wiki/Technical-Specification).
 
@@ -99,7 +100,7 @@ Cursor and Claude Code force every background task — every file summary, every
 
 - **The Frontal Lobe:** Keep a flagship model (**Gemini 3.1 Pro** or **Opus 4.6**) as your active coding agent for complex reasoning.
 - **The Subconscious:** Offload the heavy, repetitive background tasks (Tier 1 Harvester, Tier 2 Distiller) to fast, inexpensive models like **Gemini Flash**, **Sonnet**, or **Haiku**.
-- **The Free Offline Brain:** Route the entire background memory pipeline to a **Local Ollama (Llama-3)** instance on your GPU. A.I.M. automatically injects explicit guardrails into local models to prevent hallucination, enabling background memory management without incurring API costs.
+- **The Free Offline Brain:** Route the entire background memory pipeline to a local model (**Ollama Llama-3** by default) on your GPU, or swap to any external API provider via `aim tui`. A.I.M. automatically injects explicit guardrails to prevent hallucination.
 
 The result: flagship intelligence at the terminal, fraction-of-a-cent models doing the filing.
 
@@ -221,4 +222,4 @@ For the complete deployment manual including Obsidian Vault setup, see the [Inst
 
 ---
 
-> *"Alcmaeon of Croton, Praxagoras of Kos, and Herophilus of Chalcedon were three Ancient Greek philosophers interested in the relation between the head and the body. Alcmaeon argued that the brain is the seat of intelligence, connected to the extremities of the body by poroi. Praxagoras suggested that the brain controls movement in the body, and posed the existence of neurons responsible for sending brain signals through the body. Herophilus used dissection to demonstrate the existence of a nervous system distinct from the vascular system, discovered nerves connected to inner organs and muscles, and distinguished between sensory and motor nerves."*
+> *"Alcmaeon of Croton, Praxagoras of Kos, and Herophilus of Chalcedon were three Ancient Greek philosophers interested in the relation between the head and the body. Alcmaeon argued that the brain is the seat of intelligence, connected to the extremities of the body by poroi. Praxagoras suggested that the brain controls movement in the body, and posed the existence of neurons responsible for sending brain signals through the body. Herophilus used dissection to demonstrate the existence of a nervous system distinct from the vascular system, discovered nerves connected to inner organs and muscles, and distinguished between sensory and motor nerves."*, and distinguished between sensory and motor nerves."*
