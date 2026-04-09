@@ -100,7 +100,7 @@ Cursor and Claude Code force every background task — every file summary, every
 
 - **The Frontal Lobe:** Keep a flagship model (**Gemini 3.1 Pro** or **Opus 4.6**) as your active coding agent for complex reasoning.
 - **The Subconscious:** Offload the heavy, repetitive background tasks (Tier 1 Harvester, Tier 2 Distiller) to fast, inexpensive models like **Gemini Flash**, **Sonnet**, or **Haiku**.
-- **The Free Offline Brain:** Route the entire background memory pipeline to a local model (**Ollama Llama-3** by default) on your GPU, or swap to any external API provider via `aim tui`. A.I.M. automatically injects explicit guardrails to prevent hallucination.
+- **The Free Offline Brain:** Route the entire background memory pipeline to a local model (**Ollama gemma4:e4b** by default) on your GPU, or swap to any external API provider via `aim tui`. A.I.M. automatically injects explicit guardrails to prevent hallucination.
 
 The result: flagship intelligence at the terminal, fraction-of-a-cent models doing the filing.
 

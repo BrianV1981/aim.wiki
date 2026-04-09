@@ -16,7 +16,7 @@ A.I.M. is completely model-agnostic. The `aim tui` command opens the Sovereign C
 
 ### 2. The Muscle (The Zero-Dollar Brain)
 *   **Assignment:** The Tier 1 Harvester / The Indexer.
-*   **Model:** Local Ollama (Llama-3 8B) or Gemini Flash.
+*   **Model:** Local Ollama (gemma4:e4b) or Gemini Flash.
 *   **Use Case:** Reading 10,000 lines of JSON to extract the "Signal Skeleton."
 *   **The Secret:** Smaller models typically fail at complex RAG pipelines due to hallucination or sequential tool spam. A.I.M. solves this via the **Explicit Guardrails** toggle during `aim init`. 
 

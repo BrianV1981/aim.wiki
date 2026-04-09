@@ -41,7 +41,7 @@ Because your project folder is synced (via Obsidian Sync, Syncthing, or a Git ho
 We absolutely avoid background cron-jobs or infinite file-watching loops (which drain CPU and battery and invite silent hallucinations). The process is strictly **Event-Driven**.
 *   The headless `aim daemon` running on your secondary PC / GPU server exposes a secure local webhook listener.
 *   When you are ready to process the dropped files, you (or your primary agent) simply execute: `aim wiki process`. 
-*   This command fires a tiny network ping to your secondary PC. The daemon wakes up, sees the ping, looks inside the synced `wiki/_ingest/` folder, and goes to work using its local open-source LLM (like Gemma 4 or Llama 3). 
+*   This command fires a tiny network ping to your secondary PC. The daemon wakes up, sees the ping, looks inside the synced `wiki/_ingest/` folder, and goes to work using its local open-source LLM (like gemma4:e4b). 
 
 ### Step D: The Subconscious Execution (The Grunt Work)
 Once the secondary PC wakes up, it executes a highly deterministic pipeline:
