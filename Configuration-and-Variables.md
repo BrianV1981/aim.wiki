@@ -9,7 +9,7 @@ A.I.M. is **Provider-Agnostic**. While Ollama is the default for free, offline l
 *   **Providers:** Local (Ollama/Llama.cpp), Google Gemini API, OpenAI, Anthropic, Custom OAuth.
 *   **Models:** Swappable per role (e.g., `gemini-3.1-pro-preview` for the Conscious Agent, `gemma4:e4b` for the Subconscious Daemon/Tier 1).
 *   **Endpoints & Auth:** Custom API URLs and Auth Types (OAuth, API Key, None).
-*   **Embeddings:** Swappable embedding models and endpoints (e.g., `nomic-embed-text` running locally, or a remote embeddings API).
+*   **Embeddings:** Swappable embedding models and endpoints. While `nomic-embed-text` running locally is the free default, you can completely elevate your RAG performance by swapping to a premium remote API like [Gemini Embedding 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/).
 
 ---
 

@@ -82,7 +82,7 @@ Because the ultimate source of truth is just a physical Markdown file (`MEMORY.m
 
 The permanent memory lives in the **[Engram DB](Layered-Engram-Architecture)** — a local SQLite database with two key properties:
 
-**Hyper-Modular Infrastructure:** The Engram system is not locked to any specific embedding model. It defaults to free local `nomic-embed-text` for zero-cost offline usage, but the architecture is designed to be instantly swappable. You can wire in cutting-edge multimodal models like `gemini-embedding-2-preview` (supporting text, image, video, audio, and PDF) and rebuild your cartridges. The system is a fluid data stream, not a stone tablet.
+**Hyper-Modular Infrastructure:** The Engram system is not locked to any specific embedding model. It defaults to free local `nomic-embed-text` for zero-cost offline usage, but the architecture is designed to be instantly swappable. You can wire in cutting-edge multimodal models like [Gemini Embedding 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/) (supporting text, image, video, audio, and PDF) and rebuild your cartridges to drastically increase retrieval accuracy. The system is a fluid data stream, not a stone tablet.
 
 **The Disposable Database:** The SQLite file is not the source of truth — it's a high-speed cache. The permanent memory lives in raw `.jsonl` files in `archive/sync/`. If the database ever corrupts, `aim sync` rebuilds it from scratch. The database is disposable; the text files are eternal.
 

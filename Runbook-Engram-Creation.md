@@ -34,7 +34,7 @@ aim bake synapse/my-new-plugin my_custom.engram
 ### What Happens in the Background:
 1. **Isolation:** A.I.M. spins up `/tmp/aim_factory_xyz/factory.db`.
 2. **Chunking:** It reads all your raw files and chunks them into semantic blocks.
-3. **Embedding:** It spins up your local Ollama/Nomic engine and mathematically embeds every chunk (this may take a few minutes depending on the size of the documentation).
+3. **Embedding:** It spins up your embedding engine (defaulting to the free local Ollama/Nomic model) and mathematically embeds every chunk. To take the cartridge's accuracy to a whole new level, swap your configuration to use [Gemini Embedding 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/) before baking.
 4. **Compression:** It zips the resulting `.jsonl` math files into a flat binary archive.
 5. **Self-Cleaning:** It instantly deletes the `/tmp/` database so zero cross-contamination occurs with your active workflow.
 
