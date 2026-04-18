@@ -111,7 +111,7 @@ In the original Render benchmark, Cursor scored a 9/10 because a human had to ma
 
 ### Why it worked
 A.I.M. succeeded where the vanilla model failed due to three core mechanisms:
-1. **Engram DB + mandatory searches:** Grounding the model in factual constraints before execution.
+1. **The TDD Reflex (The True Differentiator):** Even when the Engram DB failed to provide the exact Dockerfile boilerplate, A.I.M.'s rigid "compile-and-fix" execution loop forced it to systematically identify and resolve build errors until the code was empirically proven to work.
 2. **Forced lightweight stack:** Avoiding over-engineered ORMs like Prisma unless explicitly requested.
 3. **Autonomous execution loop + directory tools:** Allowing the model to compile, read errors, and physically move files (`mv`) to fix layout issues autonomously.
 
@@ -124,4 +124,4 @@ You can recreate this exact environment and run this benchmark on your own machi
 **The Prompt:**
 > *"Please build a simple url shortener app. Please build it in nextjs with a minimalist style using the mui component library. The app should have a single input field that takes in a URL from the user and returns a shortened/encoded url. For the backend, provide a postgres connection for connecting to a database and storing the shortened urls. The app should be deployable via a dockerfile."*
 
-> *Caveat: This is a single greenfield benchmark on a toy app. Real-world results will vary with codebase size, legacy constraints, and model updates. A.I.M. is not a silver bullet — it is scaffolding that forces better agent behavior.*
+> *Caveat: This is a single greenfield benchmark on a toy app. Real-world results will vary with codebase size, legacy constraints, and model updates. A.I.M. is not a silver bullet — it is scaffolding that forces better agent behavior.*silver bullet — it is scaffolding that forces better agent behavior.*
