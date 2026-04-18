@@ -124,14 +124,4 @@ You can recreate this exact environment and run this benchmark on your own machi
 **The Prompt:**
 > *"Please build a simple url shortener app. Please build it in nextjs with a minimalist style using the mui component library. The app should have a single input field that takes in a URL from the user and returns a shortened/encoded url. For the backend, provide a postgres connection for connecting to a database and storing the shortened urls. The app should be deployable via a dockerfile."*
 
-**To launch Vanilla Gemini:**
-```bash
-gemini --new vanilla_session
-```
-
-**To launch with A.I.M.:**
-```bash
-aim new --exoskeleton render-aim
-```
-
 > *Caveat: This is a single greenfield benchmark on a toy app. Real-world results will vary with codebase size, legacy constraints, and model updates. A.I.M. is not a silver bullet — it is scaffolding that forces better agent behavior.*
