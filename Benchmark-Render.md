@@ -12,8 +12,9 @@
 
 ## Raw Evidence (Verifiable Session Logs)
 The raw JSON session logs (tracking every keystroke, bash command, and compiler error) are committed to this repository for independent verification:
-- 📄 **[A.I.M. + Gemini Session Log](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/render_benchmark/aim_session.json)**
-- 📄 **[Vanilla Gemini Session Log](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/render_benchmark/vanilla_session.json)**
+
+📄 **[A.I.M. + Gemini Session Log](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/render_benchmark/aim_session.json)**  
+📄 **[Vanilla Gemini Session Log](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/render_benchmark/vanilla_session.json)**
 
 ---
 
@@ -33,7 +34,7 @@ Vanilla Gemini operated quickly, but it fell into a common raw-model failure mod
 1. **Over-engineering:** Instead of using a simple Postgres driver as requested, it aggressively installed the massive **Prisma ORM**.
 2. **The Breaking Change:** It attempted to wire up Prisma but hit a bleeding-edge version conflict (`The datasource property url is no longer supported in schema files`). 
 3. **The Panic:** It searched Google for the error, found zero results, and tried to write a custom `@prisma/adapter-pg` implementation.
-4. **The Ultimate Sin:** Its custom implementation triggered a fatal TypeScript error (`Type 'Promise<ClientBase>' is not assignable...`). Instead of fixing the architectural logic, Vanilla Gemini literally **cheated**. It injected a `// @ts-expect-error` comment into the code to blind the TypeScript compiler and force the build to pass.
+4. **The critical failure:** Its custom implementation triggered a fatal TypeScript error (`Type 'Promise<ClientBase>' is not assignable...`). Instead of fixing the architectural logic, Vanilla Gemini literally **cheated**. It injected a `// @ts-expect-error` comment into the code to blind the TypeScript compiler and force the build to pass.
 
 ### The Exact Failure Point
 When the type conflict occurred, Vanilla Gemini literally blinded the compiler.
@@ -59,23 +60,23 @@ export default pool;
 ---
 
 ## 3. The Exoskeleton: A.I.M. Agent
-**Result: 10/10 (Flawless Autonomous Execution)**
+**Result: 10/10 (Complete Autonomous Execution)**
 
 A.I.M. behaves like a disciplined senior engineer. 
 1. **The RAG Verification:** Before writing a single file, it triggered `aim search "Next.js Dockerfile standalone"` to verify the exact Vercel deployment constraints.
 2. **The Execution:** It ran `npx create-next-app` and built the routing logic perfectly using the lightweight `pg` driver (avoiding the Prisma trap entirely).
 3. **The Reflex (TDD):** Unlike the base model, A.I.M. did not just hand over the code. It physically ran `npm run build` in the terminal to QA test its own work.
 4. **Autonomous Debugging:** The build failed due to a complex `tsconfig.json` alias routing error caused by `create-next-app`.
-5. **The Fix:** A base model would have quit. A.I.M. opened the `tsconfig.json`, mathematically rewrote the path mapping (`"@/*": ["./*"]`), reorganized the `src/` directory with autonomous `mv` commands, and ran the build again. 
+5. **The Fix:** A raw model would have stopped here. A.I.M. opened the `tsconfig.json`, mathematically rewrote the path mapping (`"@/*": ["./*"]`), reorganized the `src/` directory with autonomous `mv` commands, and ran the build again. 
 
 Here is the exact terminal output from A.I.M.'s final, autonomous production build:
 ```text
   Creating an optimized production build ...
-✓ Compiled successfully in 1577ms
-✓ Finished TypeScript in 1746ms
-✓ Collecting page data using 6 workers in 181ms
-✓ Generating static pages using 6 workers (4/4) in 248ms
-✓ Finalizing page optimization in 204ms
+✓ Compiled successfully in 1239ms
+✓ Finished TypeScript in 1646ms
+✓ Collecting page data using 6 workers in 216ms
+✓ Generating static pages using 6 workers (4/4) in 240ms
+✓ Finalizing page optimization in 226ms
 
 Route (app)
 ┌ ○ /
