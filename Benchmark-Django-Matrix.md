@@ -8,10 +8,10 @@
 ### 🗄️ Raw Telemetry Data (Independent Verification)
 The raw, unedited JSON session transcripts from the Gemini CLI for all four runs are committed directly to the main A.I.M. repository. You can verify every single API call, tool execution, and token count by reviewing the source logs here:
 
-*   [Control Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_flash_run1_final.json)
-*   [Control Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_pro_run1_final.json)
-*   [Matrix Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_flash_run1_final.json)
-*   [Matrix Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_pro_run4_success.json)
+*   [Control Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_flash.json)
+*   [Control Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/control_pro.json)
+*   [Matrix Flash Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_flash.json)
+*   [Matrix Pro Transcript](https://github.com/BrianV1981/aim/blob/main/docs/benchmarks/raw_logs/matrix_pro.json)
 
 ---
 
@@ -81,4 +81,4 @@ This benchmark empirically demonstrates the "Exoskeleton Hypothesis": **Scaffold
     *   *(Transparency Note: These totals reflect the active terminal session. They do not factor in the background "Brain" tokens used by A.I.M.'s [Cascading Memory](Feature-Cascading-Memory) Engine (e.g., the Tier 1 Harvester), as the test concluded before the first 30-minute/hourly memory distillation cycle fired. Future benchmarks will pit a "1-Month Old A.I.M. Brain" against a "Fresh A.I.M. Brain" to measure the ROI of long-term memory offloading).*
 3.  **Prevention of [Vibe Coding](Benchmark-Vibe-Coding):** The A.I.M. TDD mandate physically prevented the AI from blindly editing code to satisfy a prompt. The Control agents acted as "Yes Men" and broke the cardinal rule of engineering (don't fix what isn't broken). The Matrix agents acted as Principal Engineers, demanding empirical proof before committing.
 
-*To replicate this test, clone the repository, run `aim init`, and deploy the `.engram` cartridges to your own environment.*ironment.*
+*To replicate this test, clone the repository, run `aim init`, and deploy the `.engram` cartridges to your own environment.*ironment.*.*
