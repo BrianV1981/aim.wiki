@@ -7,7 +7,6 @@
 **The Hypothesis:** An AI agent operating inside the A.I.M. Exoskeleton (with access to the [Engram DB](Layered-Engram-Architecture) and forced into an autonomous TDD loop) will significantly outperform both the Vanilla base model and the industry leader (Cursor) by autonomously debugging its own terminal errors without human intervention.
 
 **The Test Subjects:** Vanilla Gemini 3.1 Pro vs. Gemini 3.1 Pro wrapped in A.I.M. (Targeting Next.js 16.2.1)
-**The Knowledge Cartridge:** `The_Frontend_Architect.engram`
 
 ---
 
