@@ -51,8 +51,19 @@ Once the secondary PC wakes up, it executes a highly deterministic pipeline:
 4.  **Log:** It appends a one-line entry to `wiki/log.md` (e.g., `- [2026-04-08] Ingested competitor analysis PDF. Updated Pricing Strategy page.`).
 5.  **Clean:** It deletes the raw file from `wiki/_ingest/` so it never processes it twice. When the queue is empty, the daemon goes back to sleep.
 
-### Step E: The Return
-The file sync catches the updated markdown files and pushes them back to your primary laptop. The next time you ask your flagship Conscious Agent a question, it can execute `aim wiki search` and the Python backend will instantly return the exact relevant paragraphs from the fully updated, synthesized Wiki.
+### Step E: The Return & The Dual-Search Architecture
+The new system will operate on a "Dual-Search" architecture to maximize speed and semantic understanding:
+- **Obsidian Native Sync:** The entire `wiki/` directory is purely native Markdown. This means you can open the `wiki/` folder directly as an Obsidian Vault. Any changes made by the Subconscious Daemon will instantly appear in your Obsidian knowledge graph.
+- **Fast Lexical Search (`aim wiki search`):** We will keep the `wiki_tools.py` logic which builds an *in-memory* SQLite FTS5 database on the fly. This provides 0ms latency exact-keyword searches of the markdown files without needing to re-index them.
+- **Deep Semantic Search (`aim search`):** To ensure the Conscious Agent can "feel" the architectural decisions via vector embeddings, the synthesized `wiki/*.md` files are ingested into the `archive/project_core.db` vector store alongside the raw session flight recorders.
+
+### Step F: The Reincarnation Hook
+When you execute `/reincarnate`:
+1. The dying agent generates a clean Markdown log of the session (The Flight Recorder).
+2. That log is mathematically embedded into the SQLite `project_core.db` for instant Hybrid RAG search retrieval.
+3. The core takeaways are dropped into `wiki/_ingest/`.
+4. A background (Subconscious) LLM wakes up, reads the ingest folder, updates `wiki/index.md` with the new lore, and goes back to sleep.
+5. The updated Wiki pages are re-embedded into `project_core.db` so the main `aim search` command can find them semantically.
 
 ---
 

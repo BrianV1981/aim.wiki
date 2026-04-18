@@ -62,21 +62,23 @@ Background scripts (`failsafe_context_snapshot.py`) silently index data, capture
 
 **The Executive Guardrails (Anti-Drift):** A.I.M. actively monitors the agent's behavior via the `cognitive_mantra` hook. It tracks autonomous tool calls. At 25 actions, it injects a silent "Subconscious Whisper" to remind the agent of its mandates. At 50 actions, it forcefully halts execution and requires the agent to output a `<MANTRA>` block reciting its GitOps rules, completely washing away "Lost in the Middle" context degradation.
 
-### 2. The Single-Shot Memory Compiler (The Conscious Mind)
+### 2. The Persistent LLM Wiki (The Dual-Search Brain)
 
-The legacy 4-tier cascading memory has been completely demolished. Memory distillation is now strictly event-driven via the **Single-Shot Memory Compiler**. 
+The legacy 4-tier cascading memory and the monolithic `MEMORY.md` file have been completely demolished. Memory is now handled via the **[Persistent LLM Wiki Architecture](The-Persistent-LLM-Wiki-Architecture)** and a Dual-Search engine.
 
-When a coding session concludes, a specialized LLM hook ([`hooks/session_summarizer.py`](https://github.com/BrianV1981/aim/blob/main/hooks/session_summarizer.py)) wakes up, analyzes the raw transcript against your absolute guardrails (`GEMINI.md`), and surgically edits the central `MEMORY.md` file in a single pass. No more intermediate logs. No more bloated pipelines. Just instant, distilled Epistemic Certainty.
+When a coding session concludes, the Reincarnation pipeline wakes up and does two things instantly:
+1. **Raw Vector Ingestion:** It mechanically embeds a noise-reduced flight recorder of the session directly into the SQLite `project_core.db` for zero-latency semantic retrieval via Hybrid RAG.
+2. **Subconscious Synthesis:** It drops the core takeaways into a `wiki/_ingest/` drop zone. A background LLM Daemon wakes up, reads the ingested notes, and elegantly synthesizes the new architectural decisions into a multi-file Markdown Wiki. No more monolithic files. Just an ever-evolving, beautifully interlinked knowledge graph.
 
 **The Federated Brain (The Archipelago Model):** 
-To eliminate the scaling bottleneck of a single monolithic database, A.I.M. now segregates memory across a federated fleet of purpose-built SQLite databases:
-*   [`project_core.db`](https://github.com/BrianV1981/aim/tree/main/archive): The live, hyper-local context of your active repository.
+To eliminate the scaling bottleneck of a single monolithic database, A.I.M. segregates memory across a federated fleet of purpose-built SQLite databases:
+*   [`project_core.db`](https://github.com/BrianV1981/aim/tree/main/archive): The live, hyper-local context of your active repository (flight recorders and embedded wiki lore).
 *   [`global_skills.db`](https://github.com/BrianV1981/aim/tree/main/archive): Universal, cross-project scripts and tool definitions.
 *   [`datajack_library.db`](https://github.com/BrianV1981/aim/tree/main/archive): Massive, read-only documentation cartridges (e.g., the entire Django framework).
 *   [`subagent_ephemeral.db`](https://github.com/BrianV1981/aim/tree/main/archive): Isolated scratchpads for disposable subagents.
 
 **The Obsidian Bridge & Remote Fleet:** 
-Because the ultimate source of truth is just a physical Markdown file (`MEMORY.md`), A.I.M. allows you to offload the heavy LLM memory jobs to a secondary server. You simply sync the project folder to an Obsidian Vault, and a headless A.I.M. daemon on your local GPU rig watches for new session logs, compiles the memory, and syncs the updated `MEMORY.md` back to your primary laptop—giving you an infinitely scalable, cross-machine brain.
+Because the ultimate source of truth is a pure, native Markdown Wiki directory (`wiki/`), A.I.M. allows you to offload the heavy LLM memory jobs to a secondary server. You simply sync the project folder to an Obsidian Vault, and a headless A.I.M. daemon on your local GPU rig watches the `wiki/_ingest/` folder, compiles the memory, and syncs the updated Wiki pages back to your primary laptop—giving you a real-time, visual Obsidian knowledge graph across machines.
 
 ### 3. The Subconscious (Modular Hybrid RAG)
 

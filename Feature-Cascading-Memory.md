@@ -2,9 +2,11 @@
 
 > ⚠️ **ARCHITECTURAL UPDATE:** The 5-Tier Cascading Memory Engine described in this document has been officially deprecated and ripped out of the A.I.M. codebase. 
 > 
-> After rigorous testing, we realized that forcing memories through 5 chronological tiers (Hourly -> Daily -> Weekly) created unnecessary latency, leading to a loss of "Epistemic Certainty." If an agent solved a massive bug in Session 2, the next agent in Session 3 wouldn't know about it until the Daily Refiner ran 24 hours later.
+> After rigorous testing, we realized that forcing memories through 5 chronological tiers (Hourly -> Daily -> Weekly) created unnecessary latency, leading to a loss of "Epistemic Certainty." 
 >
-> A.I.M. has transitioned to the **Single-Shot Sovereign Memory Pipeline**. Memory is now distilled and committed *instantly* at the end of every single session, ensuring the next agent wakes up with perfect, up-to-the-minute knowledge of the codebase and strict architectural rules.
+> A.I.M. initially transitioned to a "Single-Shot Sovereign Memory Pipeline" centered around a single `MEMORY.md` file, but this too has now been deprecated. We have officially transitioned to the **[Persistent LLM Wiki Architecture](The-Persistent-LLM-Wiki-Architecture)**.
+>
+> Memory is now handled via a **Dual-Search Architecture**: Raw session flight recorders are mathematically embedded into the SQLite `project_core.db` for instant Hybrid RAG retrieval, while a Subconscious Daemon seamlessly synthesizes architectural decisions into a multi-file, Obsidian-synced `wiki/` directory. 
 > 
 > *This page is preserved purely for historical context regarding the initial design philosophy.*
 
