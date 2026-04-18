@@ -92,7 +92,7 @@ A.I.M. operated as a full-stack developer, QA tester, and DevOps engineer in a s
 ---
 
 ## 4. The Verdict
-In the original Render benchmark, Cursor scored an 8/10 because a human had to manually copy-paste terminal errors back into the chat to fix the Dockerfile.
+In the original Render benchmark, Cursor scored a 9/10 because a human had to manually copy-paste terminal errors back into the chat to fix the Dockerfile.
 
 **A.I.M. scores a 10/10.** It achieved total autonomy. It built the app, QA tested the build, found a module resolution error, debugged the `tsconfig`, fixed the file structure, and verified the final production build entirely on its own. 
 
