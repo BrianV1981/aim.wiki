@@ -46,6 +46,7 @@ ollama pull nomic-embed-text
 chmod +x ~/Obsidian-*.AppImage
 ~/Obsidian-*.AppImage --no-sandbox
 ```
+3. Once A.I.M. is initialized (Step 4), open the generated `aim/wiki/` directory as your active Obsidian Vault to see real-time memory synthesis.
 
 ### 4. A.I.M. Installation
 ```bash
@@ -57,7 +58,7 @@ aim init
 ```
 
 ### 5. Final Configuration
-Launch the interactive dashboard to set your AI providers and secure your vault.
+Launch the interactive dashboard to set your AI providers, configure your Subconscious Wiki Daemon, and secure your vault.
 
 ```bash
 aim tui
