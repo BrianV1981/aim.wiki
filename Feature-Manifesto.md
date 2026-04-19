@@ -7,7 +7,7 @@ The AI industry is currently obsessed with the "Needle in a Haystack" (NIAH) ben
 
 **This is a fundamentally flawed architecture for memory.** It treats data retrieval as a neural network problem when it is actually a solved *data engineering* problem. 
 
-Force-feeding an LLM the entire 1,000-page Bible or a massive codebase just to find the word "Rosebud" is computationally wasteful, slow, and prone to hallucination (Context Rot). A.I.M. takes a pragmatic, engineering-first approach: A simple Python script chunks massive texts based on semantic Markdown headers, compresses them, and injects them into a highly structured `engram.db` SQLite system. 
+Force-feeding an LLM the entire 1,000-page Bible or a massive codebase just to find the word "Rosebud" is computationally wasteful, slow, and prone to hallucination (Context Rot). A.I.M. takes a pragmatic, engineering-first approach: A simple Python script chunks massive texts based on semantic Markdown headers, compresses them, and injects them into a highly structured Federated Archipelago of SQLite databases. 
 
 When the A.I.M. agent needs to find the "needle," it doesn't read the whole haystack. It executes a deterministic [Hybrid RAG](Feature-Hybrid-RAG) (FTS5 + Semantic Vector) database query. The database instantly returns the exact 3 paragraphs needed. **It costs zero API tokens, runs in milliseconds, and it will never fail to find the needle.** A.I.M. replaces the need for massive context windows with structured, deterministic memory retrieval.
 
@@ -31,16 +31,16 @@ When the A.I.M. agent needs to find the "needle," it doesn't read the whole hays
     *   *What it is:* A persistent background process that maintains the A.I.M. heartbeat, manages execution loops, and monitors the environmental state of the workspace.
     *   *Why it is important:* It allows A.I.M. to perform asynchronous work (like memory distillation) while the main agent is actively coding in the terminal.
 
-## 2. The Single-Shot Memory Engine
+## 2. The Persistent LLM Wiki
 
-*   **Single-Shot Memory Compiler**
-    *   *What it is:* A background process that extracts the raw JSON, removes noise, creates a Markdown flight recorder, and then instantly distills the delta into the durable `MEMORY.md` and `GEMINI.md`.
-    *   *Why it is important:* It ensures Epistemic Certainty for the next session, preventing the agent from losing its train of thought without requiring complex scheduled pipelines.
+*   **The Subconscious Wiki Daemon**
+    *   *What it is:* An architecture that completely replaces monolithic RAG dependencies with a native Markdown knowledge graph. The `/reincarnate` loop drops session takeaways into `wiki/_ingest/`, and a background LLM seamlessly weaves them into `wiki/index.md`.
+    *   *Why it is important:* It ensures Epistemic Certainty for the next session, allowing the agent to read perfectly structured, human-readable lore without requiring complex scheduled pipelines or dense vector searches for basic project state.
 
-## 3. The Engram Database & DataJack
+## 3. The Federated Database & DataJack
 
 *   **[Hybrid RAG](Feature-Hybrid-RAG) Retrieval (`retriever.py` & `forensic_utils.py`)**
-    *   *What it is:* A local SQLite database utilizing the `sqlite-vec` extension. When the agent uses `aim search`, it queries the database using both Dense Vectors (Nomic Cosine Similarity for abstract concepts) and FTS5 (BM25 Lexical matching for exact variable names).
+    *   *What it is:* A fleet of local SQLite databases (e.g., `project_core.db`, `datajack_library.db`) utilizing the `sqlite-vec` extension. When the agent uses `aim search`, it queries the databases using both Dense Vectors (Nomic Cosine Similarity) and FTS5 (BM25 Lexical matching).
     *   *Why it is important:* It guarantees perfect recall. If an agent needs to know why a specific function was written 3 months ago, it finds it instantly.
 
 *   **The [DataJack Foundry](The-DataJack-Protocol) (`aim_bake.py` & `aim_exchange.py`)**
@@ -72,7 +72,7 @@ When the A.I.M. agent needs to find the "needle," it doesn't read the whole hays
     *   *Why it is important:* Autonomous agents will destroy codebases if left unconstrained. This ensures every change is isolated, reviewed, and cleanly merged.
 
 *   **Decoupled Sovereign Sync (`sovereign_sync.py`)**
-    *   *What it is:* Translates the binary SQLite database into plain-text JSONL files so the agent's memory can be committed to GitHub and synced across machines. This process spawns as a non-blocking background daemon.
+    *   *What it is:* Translates the binary SQLite databases into plain-text JSONL files so the agent's memory can be committed to GitHub and synced across machines. This process spawns as a non-blocking background daemon.
     *   *Why it is important:* It prevents database locks from freezing deployments, ensuring you can push your code to GitHub instantly while the OS manages memory backups in the background.
 
 *   **The Secret Shield (`secret_shield.py`)**
@@ -82,11 +82,11 @@ When the A.I.M. agent needs to find the "needle," it doesn't read the whole hays
 ## 6. Integrations & Extensions
 
 *   **The Universal MCP Server (`mcp_server.py`)**
-    *   *What it is:* A Model Context Protocol server that runs in the background. It allows IDEs like Cursor or VS Code Copilot to natively query the A.I.M. Engram database.
+    *   *What it is:* A Model Context Protocol server that runs in the background. It allows IDEs like Cursor or VS Code Copilot to natively query the A.I.M. Federated databases.
     *   *Why it is important:* It breaks A.I.M. out of the terminal. If you prefer to write code by hand in VS Code, your IDE's AI assistant can still access your project's permanent memory.
 
 *   **The Obsidan Bridge (`obsidian_sync.py`)**
-    *   *What it is:* Synchronizes local A.I.M. data directly into a local Obsidian vault.
+    *   *What it is:* Synchronizes local A.I.M. knowledge directly into a local Obsidian vault. Because the Persistent LLM Wiki is entirely Markdown, the `wiki/` directory functions as a native Vault out-of-the-box.
     *   *Why it is important:* Allows human operators to read, search, and visualize the AI's memories in a beautiful markdown interface.
 
 *   **The "Clean Sweep" Installer (`aim_init.py`)**

@@ -17,7 +17,7 @@
 ## 🎬 2. The Unified Reincarnation Pipeline (The Blueprint)
 
 ### Phase 1: The Trigger (The Living Agent)
-*   The Operator types `/reincarnation`.
+*   The Operator types `/reincarnate`.
 *   The active agent writes `continuity/REINCARNATION_GAMEPLAN.md` directly to the disk using its live context (**Zero Python LLM calls**).
 *   The agent executes the mechanical script: `python3 scripts/aim_reincarnate.py "<Commander's Intent>"`.
 
@@ -36,23 +36,23 @@ The script takes that single Markdown string and drops it into 4 designated pipe
     *   *Destination:* `continuity/CURRENT_PULSE.md`
     *   *Action:* The script slices the last 5 conversational turns off the bottom of the Markdown string.
     *   *Purpose:* Gives the newly spawned agent instant, token-cheap awareness of the exact conversation that just ended.
-3.  **Pipeline 3: The Historical Archive (Permanent Storage)**
-    *   *Destination:* `archive/history/YYYY-MM-DD_HHMM_SessionID.md`
-    *   *Purpose:* The master ledger. These Markdown files sit safely in the archive until `aim index` sweeps them up and embeds them into the SQLite FTS5/Vector database (`engram.db`).
-4.  **Pipeline 4: Memory Distillation (The Brain)**
-    *   *Action:* The script checks `CONFIG.json` for the `cognitive_mode` to determine where the "Brain" lives.
-    *   *Path A (Monolithic):* If local, it instantly triggers `session_summarizer.py` to distill the Markdown into core memories and axioms.
-    *   *Path B (Decoupled/Frontline):* If offloaded, it physically drops the Markdown file into the Obsidian Vault (`AIM_Inbox/`). The script ends. The background [Subconscious Node](Subconscious-Node-Setup) will detect the file later and process it.
+3.  **Pipeline 3: The Historical Archive & Vector Ingestion**
+    *   *Destination:* `archive/history/YYYY-MM-DD_HHMM_SessionID.md` and `archive/project_core.db`
+    *   *Purpose:* The master ledger. The Markdown file is saved to history and instantly embedded into the local SQLite vector database for Hybrid RAG retrieval.
+4.  **Pipeline 4: Memory Distillation (The Persistent LLM Wiki)**
+    *   *Action:* The script triggers `hooks/session_summarizer.py`.
+    *   *Process:* The LLM extracts a concise "Signal Skeleton" of the session's core takeaways and drops it into `wiki/_ingest/`. It then triggers the Subconscious Wiki Daemon to synthesize those takeaways into the human-readable Markdown Wiki.
 
 ### Phase 4: Agent 2 (The Fresh Mind)
 1.  **The Wake-up:** Agent 2 wakes up in a fresh `tmux` pane.
 2.  **[Epistemic Certainty](Benchmark-Epistemic-Certainty):** It refuses to act until it reads:
     *   `GEMINI.md` (Operating Rules)
     *   `HANDOFF.md` (The "Front Door")
+    *   `wiki/index.md` (The Persistent Project Lore)
     *   `continuity/REINCARNATION_GAMEPLAN.md` (The "Will" of the previous agent)
     *   `continuity/CURRENT_PULSE.md` (The technical "Edge")
     *   `continuity/ISSUE_TRACKER.md` (The task list)
-3.  **(Optional) Forensic Recall:** If the Gameplan or Operator requires historical context, Agent 2 consults the `continuity/LAST_SESSION_FLIGHT_RECORDER.md`.
+3.  **(Optional) Forensic Recall:** If the Gameplan or Operator requires historical context, Agent 2 executes `aim search` to query the vectorized flight recorders.
 4.  **Execution:** Agent 2 begins the first task on the Gameplan.
 
 ---
@@ -65,8 +65,8 @@ graph TD
     B[Raw Session JSON] -->|extract_signal.py| D(Clean Markdown String)
     D -->|handoff_pulse_generator.py| E[LAST_SESSION_FLIGHT_RECORDER.md]
     D -->|handoff_pulse_generator.py| F[CURRENT_PULSE.md]
-    D -->|handoff_pulse_generator.py| G[archive/history/Session.md]
-    D -->|handoff_pulse_generator.py| H[Memory Distillation Engine]
+    D -->|handoff_pulse_generator.py| G[archive/history/Session.md & Vector Ingestion]
+    D -->|handoff_pulse_generator.py| H[wiki/_ingest/ Drop Zone]
     C -->|aim_reincarnate.py| I[New Agent Vessel]
     E --> I
     F --> I
