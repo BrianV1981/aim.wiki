@@ -86,7 +86,7 @@ The permanent memory lives in the **[Engram DB](Layered-Engram-Architecture)** �
 
 **Hyper-Modular Infrastructure:** The Engram system is not locked to any specific embedding model. It defaults to free local `nomic-embed-text` for zero-cost offline usage, but the architecture is designed to be instantly swappable. You can wire in cutting-edge multimodal models like [Gemini Embedding 2](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-embedding-2/) (supporting text, image, video, audio, and PDF) and rebuild your cartridges to drastically increase retrieval accuracy. The system is a fluid data stream, not a stone tablet.
 
-**The Disposable Database:** The SQLite file is not the source of truth — it's a high-speed cache. The permanent memory lives in raw `.jsonl` files in `archive/sync/`. If the database ever corrupts, `aim sync` rebuilds it from scratch. The database is disposable; the text files are eternal.
+**The Disposable Database:** The SQLite databases (like `project_core.db`) are not the sole source of truth — they are high-speed caches. The permanent memory lives in raw `.md` session logs in `archive/history/` and human-readable synthesized documents in the `wiki/` folder. If the database ever corrupts, `aim sync` rebuilds the vector index from scratch. The databases are disposable; the text files are eternal.
 
 **The "Photograph" Effect:** A.I.M. uses Hybrid Retrieval — dense vector embeddings for abstract "vibe" searches, paired with FTS5 lexical matching for exact variable names and error codes. When you hit the database with a specific string, the full context floods back.
 
@@ -163,8 +163,9 @@ The built-in MCP Server exposes the [Engram DB](Layered-Engram-Architecture) to 
 - `aim export` — Seeds a local `.engram` cartridge to the P2P [Sovereign Swarm](The-Sovereign-Swarm).
 - `aim jack-in` — Downloads and securely ingests an `.engram` magnet link.
 - `aim ingest` — Pulls human edits from your Obsidian Vault back into the AI's Brain.
-- `aim memory` — Run the memory distillation pipeline.
-- `aim commit` — Apply the latest memory proposal to the active architecture.
+- `aim status` — Show current project momentum and open issues.
+- `aim map` — See a lightweight index of all loaded documentation titles.
+- `aim wiki` — Manage the Persistent LLM Wiki (search/process).
 - `aim reincarnate` — Triggers the automated Context Handoff protocol for bloated agents.
 - `aim crash` — Interactive Crash Recovery Protocol to salvage an interrupted V8 heap.
 - `aim update` — Safe one-command update without losing local memory.
