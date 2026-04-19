@@ -9,23 +9,19 @@ These prompts manage the transition of "Will" and "State" between agent vessels.
 
 | Script | Injection Point | Persona / Objective |
 | :--- | :--- | :--- |
-| `src/handoff_pulse_generator.py` | `generate_reincarnation_gameplan` | **The [Reincarnation](Reincarnation-Map) Strategist:** Analyzes the full session history tail (50k chars) to distill the project's heartbeat and draft rigid battle plans. |
+| `src/handoff_pulse_generator.py` | `generate_reincarnation_gameplan` | **The [Reincarnation](Reincarnation-Map) Strategist:** Analyzes the full session history tail to distill the project's heartbeat and draft rigid battle plans. |
 | `src/handoff_pulse_generator.py` | `generate_handoff_pulse` | **The Continuity Engine:** Surgical technical scribe that identifies the "Project Edge" (What's finished, broken, or next). |
 | `scripts/aim_reincarnate.py` | `wake_up_prompt` | **The Wake-up Mandate:** The first thing a new agent hears. Forces the reading of `GEMINI.md`, `HANDOFF.md`, and the `REINCARNATION_GAMEPLAN.md`. |
 
 ---
 
-## 2. The Waterfall Memory Pipeline
-These prompts govern the refinement of raw data into Durable Truth.
+## 2. The Persistent LLM Wiki Pipeline
+These prompts govern the refinement of raw session data into Durable Lore.
 
-| Tier | Script | Persona / Objective |
+| Component | Script/File | Persona / Objective |
 | :--- | :--- | :--- |
-| **Tier 1** | `hooks/session_summarizer.py` | **The Memory Proposer:** Analyzes technical deltas turn-by-turn to identify Adds, Removes, and Contradictions for `MEMORY.md`. |
-| **Tier 2** | `src/memory_proposer.py` | **The Memory Architect:** Consolidates multiple hourly technical narratives into structured reasoning-backed proposals. |
-| **Tier 3** | `src/daily_refiner.py` | **The Daily Cognitive Refiner:** Deduplicates and synthesizes Tier 2 proposals into a cohesive Daily State. |
-| **Tier 4** | `src/weekly_consolidator.py` | **The Strategic Consolidator:** Elevates granular tasks into high-level project milestones and macro technical arcs. |
-| **Tier 5** | `src/monthly_archivist.py` | **The Final Archivist:** Performs extreme context compaction and solidification of architecture into axioms. |
-| **Merge** | `src/monthly_archivist.py` | **The Memory Merger:** Takes an ARC report and the current `MEMORY.md` to produce a full, updated candidate file. |
+| **Signal Extraction** | `hooks/session_summarizer.py` | **The Subconscious Scribe:** Analyzes raw session transcripts to extract a concise "Signal Skeleton" (core takeaways) and drops it into `wiki/_ingest/`. |
+| **Wiki Synthesis** | `wiki/WIKI_SCHEMA.md` | **The Subconscious Wiki Daemon:** Runs in the background, reads the ingested skeletons, and seamlessly weaves the new architectural lore into the native Markdown wiki files. |
 
 ---
 
