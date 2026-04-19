@@ -7,7 +7,7 @@ The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical
 ---
 
 ## 1. Run Cognitive Health Check (Test All)
-- **Logic:** Iterates through all 6 cognitive tiers (Primary, Harvester, Proposer, Refiner, Consolidator, Archivist) defined in `core/CONFIG.json`.
+- **Logic:** Iterates through the active cognitive tiers (Primary Brain and Subconscious Wiki Daemon) defined in `core/CONFIG.json`.
 - **Execution:** Calls `generate_reasoning("Respond with 'OK'")` in `src/reasoning_utils.py` for each active tier.
 - **Associated Files:** `core/CONFIG.json`, `src/reasoning_utils.py`, `scripts/aim_config.py`.
 
@@ -16,15 +16,14 @@ The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical
 - **Execution:** Uses the Python `keyring` library (wrapped in `scripts/aim_vault.py`). 
 - **Associated Files:** `scripts/aim_vault.py`.
 
-## 3 & 4. Configure Brain / Cognitive Pipeline (T1-T5)
-- **Logic:** Configures the `provider`, `model`, `endpoint`, and `auth_type` for the reasoning engine.
-- **Tiers:** 
-  - `default_reasoning`: The primary brain for interactive tasks.
-  - `tier1`: Tier 1: Harvester (`hooks/session_summarizer.py`)
-  - `tier2`: Tier 2: Proposer (`src/memory_proposer.py`)
-  - `tier3`: Tier 3: Daily Refiner
-  - `tier4`: Tier 4: Weekly Consolidator
-  - `tier5`: Tier 5: Monthly Archivist
+## 3. Configure Default Brain
+- **Logic:** Configures the `provider`, `model`, `endpoint`, and `auth_type` for `default_reasoning`.
+- **Role:** The Primary Brain (Conscious Agent) used for interactive coding, reasoning, and terminal execution.
+- **Associated Files:** `core/CONFIG.json`, `src/reasoning_utils.py`.
+
+## 4. Configure Subconscious Wiki Daemon
+- **Logic:** Configures the `provider`, `model`, `endpoint`, and `auth_type` for `tier1`.
+- **Role:** The Subconscious LLM that runs in the background (`hooks/session_summarizer.py`) to synthesize the `wiki/_ingest/` folder into the Persistent LLM Wiki. Can be set to a free local model to save tokens.
 - **Associated Files:** `core/CONFIG.json`, `src/reasoning_utils.py`.
 
 ## 5. Manage MCP Server (IDE Integration)
@@ -49,36 +48,25 @@ The TUI is entirely executed via `scripts/aim_config.py`. Below is the technical
 - **Logic:** Configures how many days the system should keep raw JSON transcripts and old proposals.
 - **Execution:** Writes an integer to `["settings"]["archive_retention_days"]`.
 
-## 10. Auto-Memory Distillation
-- **Logic:** Determines if the system should automatically condense its own memories without human intervention.
-- **Execution:** Writes the target tier (e.g., "tier5") to `["settings"]["auto_distill_tier"]`.
-
-## 11. Set Agent Persona (Specialty Mandate)
+## 10. Set Agent Persona (Specialty Mandate)
 - **Logic:** Injects a specialized mandate (e.g., Frontend Architect) into the top of the AI's system prompt.
 - **Associated Files:** `GEMINI.md`.
 
-## 12. Configure Cognitive Mantra (Anti-Drift)
+## 11. Configure Cognitive Mantra (Anti-Drift)
 - **Logic:** Configures the `cognitive_mantra.py` watchdog timer to prevent behavioral drift during long autonomous runs.
 - **Associated Files:** `core/CONFIG.json`, `hooks/cognitive_mantra.py`.
 
-## 13. Configure Handoff Context Tail
+## 12. Configure LAST_SESSION_FLIGHT_RECORDER.md
 - **Logic:** Determines the maximum number of lines the Continuity Engine preserves during handoff.
 - **Special Case:** Setting to `0` enables **Full Session History** (no truncation).
 - **Associated Files:** `core/CONFIG.json`, `src/handoff_pulse_generator.py`.
 
-## 14. Configure Waterfall Pipeline
-- **Logic:** Manages the "Consume & Clean" memory refinement hierarchy.
-- **Sub-Options:**
-    - **Tier Intervals:** Sets the wait-time (in Hours) for each of the 6 refinement tiers.
-    - **Cleanup Mode:** Toggles between `ARCHIVE` (move files to archive) and `DELETE` (hard purge) for scaffolding files consumed by the pipeline.
-- **Associated Files:** `core/CONFIG.json`, `src/memory_utils.py`.
-
-## 15. Reincarnation Protocol
+## 13. Reincarnation Protocol
 - **Logic:** Toggles the `auto_rebirth` feature.
 - **Execution:** If enabled, A.I.M. will automatically spawn a fresh terminal session when the context limit is breached.
 - **Associated Files:** `core/CONFIG.json`, `scripts/aim_reincarnate.py`.
 
-## 16. BitTorrent Swarm Integration
-- **Logic:** Opts the agent into the decentralized P2P knowledge network (Phase 38).
+## 14. BitTorrent Swarm Integration
+- **Logic:** Opts the agent into the decentralized P2P knowledge network.
 - **Execution:** Configures `swarm_enabled`, `max_download_speed`, `seeding_ratio`, and `rpc_port` inside `core/CONFIG.json` for the `aria2p` daemon.
 - **Associated Files:** `core/CONFIG.json`, `scripts/aim_torrent.py`.

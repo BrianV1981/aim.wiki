@@ -14,7 +14,6 @@
 ## Core Architecture
 * [[The A.I.M. Handbook]] (Operator's Manual)
 * [[The Master Schema]]
-* [[Waterfall Memory Architecture]]
 * [[Technical Specification]]
 * [[Script Map]] (Core Codebase Map)
 * [[Brain Map]] (Memory Architecture)
@@ -36,7 +35,6 @@
 
 ## Key Features
 * [[The Pragmatic Feature Manifesto|Feature-Manifesto]]
-* [[The Cascading Memory Engine|Feature-Cascading-Memory]]
 * [[Hybrid RAG (Semantic + Lexical)|Feature-Hybrid-RAG]]
 * [[Cognitive Routing|Feature-Cognitive-Routing]]
 * [[The DataJack Protocol]]
