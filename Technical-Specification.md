@@ -2,8 +2,8 @@
 
 This document provides the literal, metaphor-free engineering specifications for the A.I.M. exoskeleton.
 
-## 1. Database Schema (`engram.db`)
-The core memory layer is a local SQLite database utilizing parameterized queries to prevent SQL injection. It implements Hybrid Retrieval (Semantic Cosine Similarity + FTS5 BM25).
+## 1. Database Schema (The Federated Archipelago)
+The core memory layer is a federated fleet of local SQLite databases (e.g., `project_core.db`, `global_skills.db`) utilizing parameterized queries to prevent SQL injection. It implements Hybrid Retrieval (Semantic Cosine Similarity + FTS5 BM25).
 
 ### `sessions` Table
 Tracks ingestion sources and provides chronological metadata.
@@ -16,7 +16,7 @@ Tracks ingestion sources and provides chronological metadata.
 Stores the actual semantic chunks.
 *   `id` (INTEGER PRIMARY KEY AUTOINCREMENT)
 *   `session_id` (TEXT NOT NULL) - Foreign Key to `sessions(id)` ON DELETE CASCADE
-*   `type` (TEXT NOT NULL) - e.g., 'foundation_knowledge', 'expert_knowledge', 'user_prompt', 'model_response'
+*   `type` (TEXT NOT NULL) - e.g., 'foundation_knowledge', 'expert_knowledge', 'user_prompt', 'model_response', 'wiki_knowledge', 'session_history'
 *   `content` (TEXT NOT NULL)
 *   `timestamp` (TEXT)
 *   `embedding` (BLOB) - 768-dimensional float array packed via `struct` (Nomic standard).
@@ -60,7 +60,7 @@ When `aim jack-in <file>` is executed:
 1.  **Security Sandbox:** A.I.M. parses the `.jsonl` files natively. It does not execute raw SQL scripts.
 2.  **Parameterized Insertion:** Fragments are loaded via `sqlite3` using explicit parameterization to prevent SQL injection:
     `INSERT INTO fragments (session_id, type, content, timestamp, embedding, metadata) VALUES (?, ?, ?, ?, ?, ?)`
-3.  **Operator Consent:** The operator is presented with the `metadata.json` details and must explicitly type `y` to execute the database write.
+3.  **Operator Consent:** The operator is presented with the `metadata.json` details and must explicitly type `y` to execute the database write into the target database.
 
 ## 4. Source Control & Branching
 A.I.M. uses Timestamped Archive Branching (`archive-<branch>-<datetime>`) instead of Git Tags during the Phase Protocol. This is a deliberate, non-standard design choice. AI CLI agents struggle to navigate detached HEAD states and `git reflog` recovery. Explicit archival branches provide safe, verifiable "Save States" that an AI can easily list, checkout, and restore from without breaking the local git tree.

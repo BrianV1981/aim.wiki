@@ -12,23 +12,24 @@ This document maps the complete anatomical structure of the A.I.M. "Brain."
 *   **Function:** Generates `CURRENT_PULSE.md` (the State) and writes the executive directive to `continuity/REINCARNATION_GAMEPLAN.md`.
 *   **Purpose:** To teleport context to a fresh agent before "System Prompt Fade" occurs.
 
-## 3. The Waterfall Refinement Pipeline (Active Memory)
-*   **Trigger:** Waterfall intervals (1h to 30d).
-*   **Storage:** `core/MEMORY.md` (Durable Core).
-*   **Mechanism:** ARC-only model (Adds/Removes/Contradicts) to minimize token burn.
-*   **Consume & Clean:** Higher tiers automatically archive/delete consumed reports from lower tiers to keep the workspace pristine.
+## 3. The Persistent LLM Wiki (Synthesized Lore)
+*   **Trigger:** The Subconscious Daemon runs automatically after `/reincarnate` or via `aim wiki process`.
+*   **Storage:** `wiki/` directory (Native Markdown).
+*   **Mechanism:** Drops "Signal Skeletons" into `wiki/_ingest/` and uses a background LLM to weave the new knowledge into the existing Markdown wiki files.
+*   **Purpose:** Human-readable, auto-maintaining architectural memory.
 
-## 4. The Central Engram DB (The Subconscious)
-*   **Trigger:** Automatic re-indexing via `src/bootstrap_brain.py` and `aim ingest`.
-*   **Storage:** `archive/engram.db` (Local SQLite).
+## 4. The Federated Archipelago (The Subconscious)
+*   **Trigger:** Automatic vector ingestion during reincarnation and `aim ingest`.
+*   **Storage:** Local SQLite databases in `archive/` (`project_core.db`, `global_skills.db`, `datajack_library.db`, `subagent_ephemeral.db`).
 *   **Function:** [Hybrid RAG](Feature-Hybrid-RAG) (Semantic Vectors + Lexical FTS5).
+*   **Purpose:** Token-efficient semantic retrieval for the Conscious Agent via `aim search`.
 
 ## 5. Eternal Recall (History Search)
 *   **Trigger:** Event-driven handoff pulse generator (`src/handoff_pulse_generator.py`).
-*   **Storage:** `archive/history/` (Markdown) and `archive/history.db` (SQLite).
+*   **Storage:** `archive/history/` (Markdown) and embedded into `archive/project_core.db`.
 *   **Function:** Dedicated keyword search across the entire project history.
 
 ## 6. Sovereign Synchronization (The Export Layer)
 *   **Trigger:** `src/sovereign_sync.py` running during `aim push`.
-*   **Function:** Translates the `engram.db` into deterministic `.jsonl` files in `archive/sync/`.
+*   **Function:** Translates the SQLite databases into deterministic `.jsonl` files in `archive/sync/`.
 *   **Purpose:** Git-friendly, mergeable brain backups.
