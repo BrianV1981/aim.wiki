@@ -41,15 +41,17 @@ Because your project folder is synced (via Obsidian Sync, Syncthing, or a Git ho
 We absolutely avoid background cron-jobs or infinite file-watching loops (which drain CPU and battery and invite silent hallucinations). The process is strictly **Event-Driven**.
 *   The headless `aim daemon` running on your secondary PC / GPU server exposes a secure local webhook listener.
 *   When you are ready to process the dropped files, you (or your primary agent) simply execute: `aim wiki process`. 
-*   This command fires a tiny network ping to your secondary PC. The daemon wakes up, sees the ping, looks inside the synced `wiki/_ingest/` folder, and goes to work using its local open-source LLM (like gemma4:e4b). 
+*   This command fires a tiny network ping to your secondary PC. The daemon wakes up, sees the ping, looks inside the synced `wiki/_ingest/` folder, and goes to work using a dedicated `wiki_agent` tmux session.
 
-### Step D: The Subconscious Execution (The Grunt Work)
-Once the secondary PC wakes up, it executes a highly deterministic pipeline:
-1.  **Read:** It reads the first file in `wiki/_ingest/`.
+### Step D: The Subconscious Execution (The Native Tmux Agent)
+Instead of forcing a local LLM to output massive formatted text strings and parsing them with fragile Python regex, the daemon leverages the A.I.M. Swarm philosophy. It automatically spins up a background `tmux` session named `wiki_agent` running `gemini --yolo` and pastes in a directive to update the wiki.
+Because the official `gemini-cli` core maintainers have explicitly rejected PRs to add native OpenAI-compatible local model routing (see [PR #1975](https://github.com/google-gemini/gemini-cli/pull/1975) and [PR #5362](https://github.com/google-gemini/gemini-cli/pull/5362)), we intentionally keep the Subconscious Node within the native Gemini ecosystem to avoid parsing fragility.
+Once the `wiki_agent` wakes up, it executes a highly deterministic pipeline using native tools:
+1.  **Read:** It uses `read_file` to read the first file in `wiki/_ingest/`.
 2.  **Lint/Map:** It reads the `wiki/index.md` to see what concepts already exist.
-3.  **Synthesize:** It writes a new markdown page (or updates existing ones) to seamlessly weave the new knowledge into the project's lore/architecture.
-4.  **Log:** It appends a one-line entry to `wiki/log.md` (e.g., `- [2026-04-08] Ingested competitor analysis PDF. Updated Pricing Strategy page.`).
-5.  **Clean:** It deletes the raw file from `wiki/_ingest/` so it never processes it twice. When the queue is empty, the daemon goes back to sleep.
+3.  **Synthesize:** It uses `write_file` or `replace` to natively edit the markdown pages, seamlessly weaving the new knowledge into the project's lore/architecture.
+4.  **Log:** It natively appends a one-line entry to `wiki/log.md`.
+5.  **Clean:** It uses `run_shell_command` to delete the raw file from `wiki/_ingest/` so it never processes it twice. When the queue is empty, the agent waits for the next buffer paste.
 
 ### Step E: The Return & The Dual-Search Architecture
 The new system will operate on a "Dual-Search" architecture to maximize speed and semantic understanding:
