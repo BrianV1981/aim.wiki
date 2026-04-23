@@ -31,7 +31,7 @@ This document is the literal map of every internal script running the A.I.M. OS.
 ## 2. CLI Router & Scripts (`scripts/`)
 *The front-end commands accessible via the `aim` global alias.*
 
-*   **`aim_cli.py`**: The central router. Parses `aim search`, `aim wiki`, `aim update`, etc., and dispatches the corresponding script.
+*   **`aim_cli.py`**: The central router. Parses `aim search`, `aim wiki`, `aim update engine` / `aim update project`, etc., and dispatches the corresponding script.
 *   **`aim_config.py`**: The Interactive TUI (Cockpit). Modifies `CONFIG.json` using the `questionary` library.
 *   **`aim_crash.py`**: The recovery script. Safely extracts the signal from a corrupted V8 heap crash without losing context.
 *   **`aim_delegate.py`**: The sub-agent spin-up protocol for distributed background processing.

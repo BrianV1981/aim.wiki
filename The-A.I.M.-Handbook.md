@@ -82,9 +82,9 @@ Memory is compiled and distilled securely in a continuous loop when `/reincarnat
 
 ## SECTION 6: SYSTEM MAINTENANCE
 
-### 6.1 The Sovereign Update (`aim update`)
+### 6.1 The Decoupled Sovereign Update (`aim update engine` / `aim update project`)
 - **Role:** High-Fidelity Sync.
-- **Function:** Performs safe source pulls from the upstream repo and refreshes internal system hooks while preserving your operator identity, configurations, and Persistent Wiki.
+- **Function:** Safely pulls the latest A.I.M. OS updates (`aim update engine`) or your local target repository (`aim update project`) without wiping your local memory database.
 
 ---
 

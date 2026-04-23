@@ -168,7 +168,7 @@ The built-in MCP Server exposes the [Engram DB](Layered-Engram-Architecture) to 
 - `aim wiki` — Manage the Persistent LLM Wiki (search/process).
 - `aim reincarnate` — Triggers the automated Context Handoff protocol for bloated agents.
 - `aim crash` — Interactive Crash Recovery Protocol to salvage an interrupted V8 heap.
-- `aim update` — Safe one-command update without losing local memory.
+- `aim update engine` / `aim update project` — Safe decoupled updates for the A.I.M. exoskeleton or target project without losing local memory.
 
 ---
 

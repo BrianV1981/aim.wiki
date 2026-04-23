@@ -151,5 +151,5 @@ This pulls the newer files from the vault and instantly re-indexes the [Engram D
 Almost every behavior in A.I.M. is driven by a configurable variable exposed in the TUI (`aim tui`). For a full list of everything you can configure (from LLM providers to Reincarnation thresholds), see the **[Configuration & Variables](Configuration-and-Variables)** guide.
 
 *   **`aim tui`**: Open the configuration cockpit to swap LLM providers, change context routing, and toggle [the Sovereign Swarm](The-Sovereign-Swarm).
-*   **`aim update`**: Safely pull the latest A.I.M. OS updates from GitHub without wiping your local memory database.
+*   **`aim update engine`** / **`aim update project`**: Safely pull the latest A.I.M. OS updates from GitHub or your target project code without wiping your local memory database.
 *   **`aim status`**: View the current `CURRENT_PULSE.md` to see exactly what the active agent is currently trying to achieve.
