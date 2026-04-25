@@ -1,54 +1,49 @@
-# Getting Started with A.I.M. (Native Linux)
+# Getting Started with A.I.M.
 
-Welcome to **Actual Intelligent Memory**, your sovereign context layer for the Gemini CLI.
+Welcome to **Actual Intelligent Memory**, your context layer for the Gemini CLI. A.I.M. currently supports Linux and WSL (Ubuntu). macOS support is on the roadmap.
 
-## 🚀 The Sovereign Deployment Manual
+## 🚀 Installation & Setup
 
-### 1. Environment Hardening
-Remove restricted "Snap" utilities and install native tools to ensure full system permissions.
+### 1. Prerequisites
+Ensure you have the following basic tools installed on your system:
+- **Git**
+- **Python 3** (with `python3-venv`)
+- **curl**
 
-```bash
-sudo snap remove curl
-sudo apt update && sudo apt install -y curl git python3-venv libfuse2t64 xdg-utils
-```
+*(Note: See the **Ubuntu/WSL Specifics** section at the bottom if you are setting this up on a fresh Ubuntu installation).*
 
 ### 2. Node.js & Gemini CLI
-We use `nvm` to manage Node.js versions, ensuring we stay on v20+.
+A.I.M. requires Node.js v20+ and the official Google Gemini CLI.
 
 ```bash
-curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.40.1/install.sh | bash
-source ~/.bashrc
+# 1. Install Node (using nvm or your preferred package manager)
 nvm install 20 && nvm use 20
+
+# 2. Install Gemini CLI
 npm install -g @google/gemini-cli
-```
 
-**🚨 CRITICAL: Log into GEMINI CLI before going any further 🚨**
-
-```bash
+# 3. Authenticate (CRITICAL)
 gemini login
 ```
-*OAuth Troubleshooting:* If `gemini login` fails to open a browser (common in WSL/Headless), use the direct API key method:
+*OAuth Troubleshooting:* If `gemini login` fails to open a browser (common in headless servers or WSL), use the direct API key method:
 1. Get a key from [Google AI Studio](https://aistudio.google.com/).
 2. Run `gemini --auth` and select "Use a Gemini API key".
 
-### 3. Sovereign Infrastructure
+### 3. Local Infrastructure (Optional but Recommended)
 
-**Ollama (Local Embeddings)**
+**Ollama (For Free Local Embeddings)**
+By default, A.I.M. uses `nomic-embed-text` via Ollama for zero-cost, private memory indexing.
 ```bash
 curl -fsSL https://ollama.com/install.sh | sh
 ollama pull nomic-embed-text
 ```
 
-**Obsidian (The Vault)**
-1. Download the Obsidian `.AppImage` to your Home (`~`) folder from [obsidian.md](https://obsidian.md/).
-2. Grant execution permissions and launch:
-```bash
-chmod +x ~/Obsidian-*.AppImage
-~/Obsidian-*.AppImage --no-sandbox
-```
-3. Once A.I.M. is initialized (Step 4), open the generated `aim/wiki/` directory as your active Obsidian Vault to see real-time memory synthesis.
+**Obsidian (For Visualizing the Knowledge Graph)**
+A.I.M. synthesizes its memory into a standard Markdown folder (`memory-wiki/`) designed to be read as an Obsidian vault.
+1. Download and install [Obsidian](https://obsidian.md/) for your OS.
+2. Once A.I.M. is initialized (Step 4), open the generated `memory-wiki/` directory in Obsidian using "Open folder as vault".
 
-### 4. A.I.M. Installation
+### 4. Install A.I.M.
 
 You have two options for installing A.I.M. depending on your use case:
 
@@ -92,5 +87,37 @@ aim tui
 *   **OpenAI-Compat:** A valid endpoint URL and API Key.
 
 ---
+
+## 🛠️ Ubuntu/WSL Specifics & Troubleshooting
+
+If you are running a fresh installation of Ubuntu (or WSL), you may need to apply these specific environment tweaks to get everything running smoothly:
+
+<details>
+<summary><b>1. Fixing the "Snap" Curl Bug</b></summary>
+Ubuntu often ships with a sandboxed "Snap" version of `curl` that can interfere with installation scripts.
+Remove it and install the native version alongside the required dependencies:
+
+```bash
+sudo snap remove curl
+sudo apt update && sudo apt install -y curl git python3-venv libfuse2t64 xdg-utils
+```
+</details>
+
+<details>
+<summary><b>2. Running Obsidian AppImages in WSL</b></summary>
+If you downloaded the `.AppImage` version of Obsidian on Linux/WSL, you must make it executable and run it with the `--no-sandbox` flag:
+
+```bash
+chmod +x ~/Downloads/Obsidian-*.AppImage
+~/Downloads/Obsidian-*.AppImage --no-sandbox
+```
+*Note: If the AppImage fails to launch with a `libfuse.so.2` error, ensure you installed `libfuse2t64` in the step above.*
+</details>
+
+---
+
+## 📖 Deep Dives & Philosophy
+Looking for our raw benchmark logs, deep architectural maps, or the design history of A.I.M.? 
+👉 **[Explore the A.I.M. Knowledge Base (Public Obsidian Vault)](https://github.com/BrianV1981/aim-wiki)**
 
 "I believe I've made my point." — **A.I.M.**
