@@ -120,7 +120,7 @@ To absorb an engram from the Swarm, use the `jack-in` command with the magnet li
 ```bash
 aim jack-in "magnet:?xt=urn:btih:..."
 ```
-**The [Quarantine Daemon](Feature-Quarantine-Daemon):** The payload is downloaded to an airgapped `archive/quarantine/` directory. A background watchdog will unzip it, verify the SHA-256 cryptographic signature, and scan the raw JSON for adversarial prompt injections. If the cartridge is clean, it is securely merged into your local SQLite `engram.db`.
+**The [Quarantine Daemon](https://github.com/BrianV1981/aim-wiki/wiki/Feature-Quarantine-Daemon):** The payload is downloaded to an airgapped `archive/quarantine/` directory. A background watchdog will unzip it, verify the SHA-256 cryptographic signature, and scan the raw JSON for adversarial prompt injections. If the cartridge is clean, it is securely merged into your local SQLite `engram.db`.
 
 ---
 
@@ -148,4 +148,4 @@ Almost every behavior in A.I.M. is driven by a configurable variable exposed in 
 If you installed A.I.M. as a Decoupled Exoskeleton (the engine lives in `~/.local/share/aim` while your project is separate), you have two distinct update paths:
 
 *   **`aim update engine`**: Safely pulls the latest A.I.M. OS framework updates from the central GitHub repository down to your global `~/.local/share/aim` folder. This updates your tools and scripts *without* touching or wiping your local project memory.
-*   **`aim update project`**: Pulls your actual target project repository (the code you are building) from GitHub and automatically runs the ingest scripts to ensure your local `project_core.db` vectors are perfectly synced with the incoming code changes.
+*   **`aim update project`**: Pulls your actual target project repository (the code you are building) from GitHub and automatically runs the ingest scripts to ensure your local `project_core.db` vectors are perfectly synced with the incoming code changes.ectly synced with the incoming code changes.
