@@ -130,3 +130,14 @@ Looking for our raw benchmark logs, deep architectural maps, or the design histo
 👉 **[A.I.M. Knowledge Base (Public Obsidian Vault)](https://github.com/BrianV1981/aim-wiki)**
 
 "I believe I've made my point." — **A.I.M.**
+
+# Navigation
+
+- [Home](/BrianV1981/aim/wiki/Home)
+- [Installation Guide](/BrianV1981/aim/wiki/Installation-Guide)
+- [Quickstart Tutorial](/BrianV1981/aim/wiki/Quickstart-Tutorial)
+- [User Guide](/BrianV1981/aim/wiki/User-Guide)
+- [Configuration and Variables](/BrianV1981/aim/wiki/Configuration-and-Variables)
+- [Architecture Overview](/BrianV1981/aim/wiki/Architecture-Overview)
+- [Roadmap](/BrianV1981/aim/wiki/Roadmap)
+- [Contributing and Philosophy](/BrianV1981/aim/wiki/Contributing-and-Philosophy)
