@@ -49,6 +49,26 @@ chmod +x ~/Obsidian-*.AppImage
 3. Once A.I.M. is initialized (Step 4), open the generated `aim/wiki/` directory as your active Obsidian Vault to see real-time memory synthesis.
 
 ### 4. A.I.M. Installation
+
+You have two options for installing A.I.M. depending on your use case:
+
+**Option A: The Decoupled Exoskeleton (Recommended for New Projects)**
+This installs the A.I.M. engine globally so you can wrap it around *any* unique project without polluting your target repository.
+```bash
+# 1. Install the global engine
+git clone https://github.com/BrianV1981/aim.git ~/.local/share/aim
+cd ~/.local/share/aim
+./setup.sh
+source ~/.bashrc
+
+# 2. Wrap your unique project
+mkdir ~/my-new-project && cd ~/my-new-project
+aim init
+# (Select 'y' to perform a Clean Sweep to sever git history and wipe internal docs)
+```
+
+**Option B: Core Framework Development (For Contributing to A.I.M.)**
+If you intend to contribute directly to the A.I.M. open-source codebase, clone it normally.
 ```bash
 git clone https://github.com/BrianV1981/aim.git
 cd aim
@@ -69,7 +89,6 @@ aim tui
 ## 🏗️ Provider Pre-requisites
 *   **Google (Cloud):** A valid Gemini API Key stored in your System Vault.
 *   **Local (Ollama):** Provider-Agnostic (Ollama is the default with the `nomic-embed-text` model, but you can swap to any OpenAI-compatible endpoint).
-*   **Codex (CLI):** `codex-cli` installed via NPM and authenticated via `codex login`.
 *   **OpenAI-Compat:** A valid endpoint URL and API Key.
 
 ---
