@@ -133,12 +133,12 @@ aim jack-in "magnet:?xt=urn:btih:..."
 
 ---
 
-## 4. The Decoupled Brain (Obsidian Bridge)
+## 4. The Decoupled Brain (Syncthing / Obsidian Bridge)
 
-If you configured an Obsidian Vault in `aim tui`, A.I.M. mirrors your cognitive database (`memory/`, `docs/`, `continuity/`, `core/`) to Obsidian so you can read it beautifully formatted.
+If you configured a Synced Knowledge Vault Path in `aim tui`, A.I.M. mirrors your cognitive database (`memory/`, `docs/`, `continuity/`, `core/`) so you can sync it via Syncthing and read it beautifully formatted in Obsidian.
 
 ### Two-Way Sync
-If you manually edit a file inside your Obsidian Vault (for example, updating `docs/ROADMAP.md`), you can force A.I.M. to ingest your human edits back into its active context:
+If you manually edit a file inside your Synced Vault (for example, updating `docs/ROADMAP.md`), you can force A.I.M. to ingest your human edits back into its active context:
 ```bash
 aim ingest
 ```

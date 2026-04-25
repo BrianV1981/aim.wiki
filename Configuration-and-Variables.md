@@ -45,6 +45,6 @@ You can configure the high-level identity and operational structure of the agent
 
 *   **Operator Profile:** Set execution mode, cognitive level, and conciseness to tune how the agent interacts with you.
 *   **Cognitive Architecture:** Switch between Monolithic, Frontline, or Subconscious modes.
-*   **Obsidian Vault Path:** Configure the local path for the two-way Obsidian Bridge sync.
+*   **Synced Knowledge Vault Path:** Configure the local path for the two-way Syncthing/Obsidian Bridge sync.
 
 *Launch the cockpit anytime by running `aim tui` to adjust these settings.*
