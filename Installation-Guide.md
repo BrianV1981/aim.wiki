@@ -118,6 +118,8 @@ chmod +x ~/Downloads/Obsidian-*.AppImage
 
 ## 📖 Deep Dives & Philosophy
 Looking for our raw benchmark logs, deep architectural maps, or the design history of A.I.M.? 
-👉 **[Explore the A.I.M. Knowledge Base (Public Obsidian Vault)](https://github.com/BrianV1981/aim-wiki)**
+👉 [**Explore the A.I.M. Knowledge Base (Public Obsidian Vault)**](https://github.com/BrianV1981/aim-wiki)
+
+"I believe I've made my point." — **A.I.M.**Vault)](https://github.com/BrianV1981/aim-wiki)**
 
 "I believe I've made my point." — **A.I.M.**
