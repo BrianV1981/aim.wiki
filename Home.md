@@ -24,11 +24,20 @@ A.I.M.'s answer is a strict Standard Operating Procedure, a memory sieve, and a 
 ## 🚀 The Solution: A Sovereign Exoskeleton
 A.I.M. wraps around your CLI agent (Gemini CLI / OpenCode) and forces it to act like a disciplined Principal Engineer. It externalizes the agent's memory into a local LanceDB vector pool, automates its Git lifecycle through atomic deployments, and prunes its thoughts while you sleep.
 
-### Core Features (RAG 5.21 Architecture)
-*   **Native Parquet ROM vs RAM:** A.I.M. splits memory. The live LanceDB table acts as ephemeral "RAM" for active session transcripts, while highly-compressed Apache Arrow `.parquet` cartridges act as "ROM" for zero-copy, instantaneous knowledge retrieval.
-*   **Hybrid Search Engine:** Combines semantic Nomic embeddings with Tantivy FTS lexical search. It uses Reciprocal Rank Fusion (RRF) and Entity Enforcement to cure vector "Entity Blindness."
-*   **The TDD Reflex & GitOps:** Agents are strictly forbidden from raw `git commit` commands. They must use the A.I.M. CLI (`aim bug`, `aim fix`, `aim push`) to isolate branches and mathematically prove their code works via automated tests before deployment.
-*   **The Persistent LLM Wiki:** Instead of editing markdown files manually, Conscious Agents drop context into a `wiki/_ingest/` folder. A detached background Subconscious Daemon reads the drops, updates the markdown wiki, and natively embeds the new lore into LanceDB.
+## 🔥 Core Capabilities
+
+A.I.M. provides a massive suite of tools to control, manage, and scale your AI agents:
+
+*   **Embedded LanceDB Memory (RAG 5.21):** Replaces standard sliding-window context with a high-fidelity, columnar vector database featuring Native Hybrid Search (Ollama semantics + Tantivy FTS) and an Entity Intersection Reranker.
+*   **Background Markdown Generation:** A deterministic Python script strips terminal noise, reducing context weight by 85%. A background daemon then weaves this into a human-readable Markdown wiki (`memory-wiki/`).
+*   **GitOps Enforcement:** AI agents are forbidden from coding on `main`. They must create GitHub issues (`aim bug`), branch out into isolated worktrees (`aim fix`), use TDD, and deploy atomically (`aim push`).
+*   **Interactive TUI Cockpit:** A visual terminal interface (`aim tui`) to configure LLM routing, guardrails, and context limits without editing JSON files.
+*   **Cognitive Routing:** Route expensive coding tasks to flagship models (e.g., Gemini Pro) in your terminal, while offloading repetitive background tasks (like memory indexing) to free, local models (e.g., Ollama) on your GPU.
+*   **P2P Knowledge Cartridges:** Package thousands of pages of documentation into pre-vectorized Native Apache Arrow `.parquet` files. Share and download them peer-to-peer via BitTorrent (`aim export` / `aim jack-in`) to give agents instant recall of entire frameworks without burning API tokens.
+*   **Universal IDE Support (MCP):** A built-in FastMCP server exposes the memory databases to any connected IDE (Cursor, VS Code, Claude Desktop) without requiring platform-specific adapters.
+*   **Crash Recovery & Handoffs:** When the context window fills up, run `aim reincarnate` to extract active context and spawn a fresh terminal session. If the CLI crashes, run `aim crash` to salvage the interrupted session.
+*   **Anti-Drift Shield:** A background hook continuously tracks autonomous tool calls. Every 50 actions, it forcefully halts execution and requires the agent to recite its GitOps rules, preventing "Lost in the Middle" context degradation.
+*   **Peer-to-Peer Wiki Sync (Syncthing):** Offload heavy memory compilation to a secondary server by syncing the `memory-wiki/` folder natively via Syncthing.
 
 ---
 
