@@ -1,3 +1,5 @@
+
+
 # A.I.M. User Guide & Daily Operations
 
 Welcome to the definitive guide on how to actually use the A.I.M. exoskeleton in your daily development workflow. This document provides step-by-step instructions for utilizing A.I.M.'s core features: GitOps Worktrees, [Reincarnation](Reincarnation-Map), [the Sovereign Swarm](The-Sovereign-Swarm), and the [Obsidian Bridge](Obsidian-Bridge-Architecture).
@@ -36,36 +38,43 @@ If you are already very familiar with the project and have a working setup, you 
 
 ---
 
-## 1. The Agent-Driven GitOps Bridge (The Factory Floor)
+## 1. The GitOps Bridge & The Factory Floor
 
 A.I.M. strictly prohibits you and your AI agents from coding directly on the `main` branch or dumping files loosely into your root directory. All work must be tied to an issue and performed in an isolated Git Worktree.
 
-**CRITICAL PARADIGM SHIFT:** Do not manually run these CLI commands. **Tell your agent to do it.** Your agent is your Principal Engineer; you are the Operator. 
+### Step 1: Report the Issue
+Before writing code, you must declare your intent. Use the `aim bug` command to create a structured ticket on GitHub.
+```bash
+aim bug "Title of your bug or feature" \
+  --context "What you are trying to achieve" \
+  --failure "What is currently broken or missing" \
+  --intent "The exact step-by-step plan to fix it"
+```
+*Note: If you just type `aim bug "Title"`, the CLI will interactively prompt you for the Commander's Intent.*
 
-### Step 1: Tell the Agent to Report the Issue (The Roadmap)
-A.I.M. does not use static `ROADMAP.md` files because they suffer from state drift. **GitHub Issues = Your Roadmap**.
-Simply tell your agent: *"Create a ticket to upgrade the database schema, and make sure you incorporate the new indexing ideas we discussed."*
-
-The agent will autonomously run `aim bug` to create a structured ticket on GitHub, filling out the Context, Failure, and Commander's Intent so the next agent inherits perfect epistemic certainty. The more tickets open, the more your agent will have available to do. The `continuity/ISSUE_TRACKER.md` combined with the Reincarnation Gameplan will tell the agent exactly what is available to work on.
-
-### Step 2: Tell the Agent to Spawn the Factory Floor
-Once the issue is created (e.g., Issue #42), tell your agent to start working on it.
-The agent will execute:
+### Step 2: Spawn the Factory Floor
+Once the issue is created (e.g., Issue #42), you isolate the workspace.
 ```bash
 aim fix 42
 ```
-This physically spawns a new, isolated directory using **Git Worktrees** located at `workspace/issue-42`. The agent will `cd` into that directory and begin executing TDD (Test-Driven Development). Because you are in a Worktree, you can have 5 different agents working on 5 different issues in 5 different folders simultaneously without any file lock or `git stash` collisions.
+This does **not** just change your branch. It physically spawns a new, isolated directory using **Git Worktrees** located at `workspace/issue-42`. 
 
-### Step 3: Tell the Agent to Deploy (Semantic Release)
-When the tests are green and the work is complete, tell the agent to wrap it up.
-The agent will run:
+### Step 3: Do the Work
+Change directory into your new isolated workspace:
+```bash
+cd workspace/issue-42
+```
+You can now run your AI agent, write code, and run tests (`pytest`). Because you are in a Worktree, you can have 5 different agents working on 5 different issues in 5 different folders simultaneously without any file lock or `git stash` collisions.
+
+### Step 4: The Semantic Release
+When the tests are green and the work is complete, deploy the fix atomically:
 ```bash
 aim push "Fix: Resolved the database query bug (Closes #42)"
 ```
 This automatically calculates the semantic version bump, updates the `CHANGELOG.md`, and pushes the branch to GitHub.
 
-### Step 4: Phase Promotion
-To merge your isolated feature into the main repository and clean up your workspace, tell your agent to promote the feature:
+### Step 5: Phase Promotion
+To merge your isolated feature into the main repository and clean up your workspace:
 ```bash
 aim promote
 ```
@@ -99,19 +108,19 @@ Paste the "Wake up" prompt you copied. The new agent will read its Gameplan, pul
 
 ## 3. Knowledge Sharing (The Sovereign Swarm & DataJack)
 
-A.I.M. allows you to package massive documentation sets into portable `.engram` cartridges and share them globally via a decentralized BitTorrent swarm.
+A.I.M. allows you to package massive documentation sets into portable `.parquet` cartridges and share them globally via a decentralized BitTorrent swarm.
 
 ### Baking a Cartridge
 1. Drop raw documentation files (`.md`, `.py`, `.txt`) into a folder like `synapse/my-docs`.
 2. Compile them into a vectorized cartridge:
 ```bash
-aim bake synapse/my-docs my_custom_knowledge.engram
+aim bake synapse/my-docs my_custom_knowledge.parquet
 ```
 
 ### Seeding to the Swarm
 If Swarm Peering is enabled in your `aim tui` settings, you can seed your cartridge to the P2P network:
 ```bash
-aim export my_custom_knowledge.engram
+aim export my_custom_knowledge.parquet
 ```
 The CLI will generate a Magnet Link that you can share with other developers.
 
@@ -120,20 +129,20 @@ To absorb an engram from the Swarm, use the `jack-in` command with the magnet li
 ```bash
 aim jack-in "magnet:?xt=urn:btih:..."
 ```
-**The [Quarantine Daemon](https://github.com/BrianV1981/aim-wiki/wiki/Feature-Quarantine-Daemon):** The payload is downloaded to an airgapped `archive/quarantine/` directory. A background watchdog will unzip it, verify the SHA-256 cryptographic signature, and scan the raw JSON for adversarial prompt injections. If the cartridge is clean, it is securely merged into your local SQLite `engram.db`.
+**The [Quarantine Daemon](Feature-Quarantine-Daemon):** The payload is downloaded to an airgapped `archive/quarantine/` directory. A background watchdog will verify the SHA-256 cryptographic signature and scan the Parquet metadata for adversarial prompt injections. If the cartridge is clean, it is securely mounted as a zero-copy ROM in your `archive/cartridges/` directory.
 
 ---
 
-## 4. The Decoupled Brain (Syncthing / Obsidian Bridge)
+## 4. The Decoupled Brain (Obsidian Bridge)
 
-If you configured a Synced Knowledge Vault Path in `aim tui`, A.I.M. mirrors your cognitive database (`memory/`, `docs/`, `continuity/`, `core/`) so you can sync it via Syncthing and read it beautifully formatted in Obsidian.
+If you configured an Obsidian Vault in `aim tui`, A.I.M. mirrors your cognitive database (`memory/`, `docs/`, `continuity/`, `core/`) to Obsidian so you can read it beautifully formatted.
 
 ### Two-Way Sync
-If you manually edit a file inside your Synced Vault (for example, updating `docs/ROADMAP.md`), you can force A.I.M. to ingest your human edits back into its active context:
+If you manually edit a file inside your Obsidian Vault (for example, updating `docs/ROADMAP.md`), you can force A.I.M. to ingest your human edits back into its active context:
 ```bash
 aim ingest
 ```
-This pulls the newer files from the vault and instantly re-indexes the [Engram DB](Layered-Engram-Architecture) so the AI immediately knows about your changes.
+This pulls the newer files from the vault and instantly re-indexes the LanceDB memory pool so the AI immediately knows about your changes.
 
 ---
 
@@ -141,11 +150,6 @@ This pulls the newer files from the vault and instantly re-indexes the [Engram D
 
 Almost every behavior in A.I.M. is driven by a configurable variable exposed in the TUI (`aim tui`). For a full list of everything you can configure (from LLM providers to Reincarnation thresholds), see the **[Configuration & Variables](Configuration-and-Variables)** guide.
 
-*   **`aim tui`**: Open the configuration cockpit to swap LLM providers, change context routing, and toggle [the Sovereign Swarm](The-Sovereign-Swarm).
+*   **`aim tui`**: Open the configuration cockpit to swap LLM providers, change context routing, and toggle the Sovereign Swarm.
+*   **`aim update engine`** / **`aim update project`**: Safely pull the latest A.I.M. OS updates from GitHub or your target project code without wiping your local memory database.
 *   **`aim status`**: View the current `CURRENT_PULSE.md` to see exactly what the active agent is currently trying to achieve.
-
-### Decoupled Engine Updates
-If you installed A.I.M. as a Decoupled Exoskeleton (the engine lives in `~/.local/share/aim` while your project is separate), you have two distinct update paths:
-
-*   **`aim update engine`**: Safely pulls the latest A.I.M. OS framework updates from the central GitHub repository down to your global `~/.local/share/aim` folder. This updates your tools and scripts *without* touching or wiping your local project memory.
-*   **`aim update project`**: Pulls your actual target project repository (the code you are building) from GitHub and automatically runs the ingest scripts to ensure your local `project_core.db` vectors are perfectly synced with the incoming code changes.ectly synced with the incoming code changes.

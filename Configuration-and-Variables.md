@@ -38,7 +38,7 @@ A.I.M. manages the context window and lifecycle of the agent using configurable 
 ## 🌐 The Sovereign Swarm (P2P)
 Control how your local node interacts with the global decentralized intelligence network.
 
-*   **`swarm_enabled`:** Toggle BitTorrent DataJack tracking to share or download `.engram` cartridges.
+*   **`swarm_enabled`:** Toggle BitTorrent DataJack tracking to share or download `.parquet` cartridges.
 *   **`seeding_ratio` and `max_download_speed`:** Traffic shaping and bandwidth limits for the swarm.
 
 ---
@@ -48,6 +48,6 @@ You can configure the high-level identity and operational structure of the agent
 
 *   **Operator Profile:** Set execution mode, cognitive level, and conciseness to tune how the agent interacts with you.
 *   **Cognitive Architecture:** Switch between Monolithic, Frontline, or Subconscious modes.
-*   **Synced Knowledge Vault Path:** Configure the local path for the two-way Syncthing/Obsidian Bridge sync.
+*   **Obsidian Vault Path:** Configure the local path for the two-way Obsidian Bridge sync.
 
 *Launch the cockpit anytime by running `aim tui` to adjust these settings.*

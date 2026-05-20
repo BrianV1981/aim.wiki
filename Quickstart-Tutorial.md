@@ -105,4 +105,6 @@ When that happens, you need to teleport its brain into a fresh body.
 **Read:** [Context Management (Reincarnation)](User-Guide#2-context-management-reincarnation)
 
 If you want to download expert knowledge from the community into your AI's brain instantly:
-**Read:** [The Sovereign Swarm & DataJack](User-Guide#3-knowledge-sharing-the-sovereign-swarm--datajack)
+**Read:** [Knowledge Sharing (The DataJack Protocol)](User-Guide#3-knowledge-sharing-the-datajack-protocol)
+
+For deep architectural lore and philosophy, visit the [A.I.M. Knowledge Base](https://github.com/BrianV1981/aim-knowledge).
